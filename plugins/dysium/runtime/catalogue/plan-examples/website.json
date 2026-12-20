@@ -1,0 +1,1250 @@
+{
+  "reason": "Plan the website from its message",
+  "kind": "website",
+  "purpose": "A website that makes a bar owner want one shelf counted",
+  "website": {
+    "message": {
+      "statement": "You can stop losing stock without more admin",
+      "action": "Book a walkthrough",
+      "never": [
+        "The name of the bar in the example"
+      ],
+      "mode": "product",
+      "modeWhy": "The thing in use is the argument",
+      "beat": [
+        {
+          "option": "conversion",
+          "why": "leading with the problem repeats what every stock system says"
+        }
+      ],
+      "from": [
+        1,
+        6,
+        7
+      ]
+    },
+    "readers": [
+      {
+        "id": "owner",
+        "name": "Bar owner",
+        "primary": true,
+        "arrivesFrom": [
+          "A friend's recommendation"
+        ],
+        "device": "Phone",
+        "time": "Two minutes between shifts",
+        "knows": "Has tried spreadsheets",
+        "wants": "To stop losing stock",
+        "before": "Every system is more work",
+        "after": "A count fits between two customers",
+        "movedBy": [
+          "Seeing a count done"
+        ],
+        "doubts": [
+          {
+            "id": "more-work",
+            "doubt": "It will be more admin than it saves"
+          },
+          {
+            "id": "staff",
+            "doubt": "My staff will not do it on a busy night"
+          }
+        ],
+        "from": [
+          2,
+          3
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "no-extra-work",
+        "claim": "A full count takes ten minutes",
+        "main": true,
+        "readers": [
+          "owner"
+        ],
+        "before": "A count takes an evening",
+        "after": "It fits in a quiet ten minutes",
+        "doubt": "Every system says it saves time",
+        "proof": [
+          {
+            "id": "count",
+            "kind": "working-thing",
+            "what": "A real count, recorded from the app",
+            "status": "to-make",
+            "owedBy": "the app team"
+          }
+        ],
+        "conveyed": "demonstrate",
+        "conveyedWhy": "Watching it is what convinces",
+        "leadsTo": "Wants to know whether it finds anything",
+        "from": [
+          4
+        ]
+      },
+      {
+        "id": "finds-loss",
+        "claim": "It finds what is missing in the first week",
+        "main": true,
+        "needs": [
+          "no-extra-work"
+        ],
+        "readers": [
+          "owner"
+        ],
+        "before": "Losses are a cost of the trade",
+        "after": "Losses can be seen and stopped",
+        "doubt": "That is one lucky bar",
+        "proof": [
+          {
+            "id": "first-week",
+            "kind": "case",
+            "what": "The first week of a real bar, line by line",
+            "status": "ready"
+          }
+        ],
+        "held": [
+          {
+            "what": "the bar's name",
+            "why": "the owner asked for it"
+          }
+        ],
+        "conveyed": "tell",
+        "conveyedWhy": "How it was found is the point",
+        "leadsTo": "Wants to try it on their own shelf",
+        "from": [
+          5
+        ]
+      }
+    ],
+    "story": {
+      "model": "product in use",
+      "why": "The count is the proof",
+      "beat": [
+        {
+          "option": "problem first",
+          "why": "readers already know the problem"
+        }
+      ],
+      "moments": [
+        {
+          "id": "m1",
+          "question": "Is this for me?",
+          "answer": "A count in ten minutes",
+          "feeling": "Relief",
+          "claims": [
+            "no-extra-work"
+          ]
+        },
+        {
+          "id": "m2",
+          "question": "What is wrong with my sheet?",
+          "answer": "It is right for one evening",
+          "feeling": "Recognised, not scolded",
+          "claims": [
+            "no-extra-work"
+          ]
+        },
+        {
+          "id": "m3",
+          "question": "Does it work on a busy night?",
+          "answer": "It waits when a customer comes in",
+          "feeling": "Calm",
+          "claims": [
+            "no-extra-work"
+          ]
+        },
+        {
+          "id": "m4",
+          "question": "Does it find anything?",
+          "answer": "A case of gin in week one",
+          "feeling": "A small jolt",
+          "claims": [
+            "finds-loss"
+          ]
+        },
+        {
+          "id": "m5",
+          "question": "What do I do now?",
+          "answer": "We count one shelf with you",
+          "feeling": "Easy",
+          "claims": [
+            "no-extra-work"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      {
+        "id": "home",
+        "name": "Home",
+        "path": "/",
+        "landing": true,
+        "job": "Make an owner want to see a count on their own shelf",
+        "readers": [
+          "owner"
+        ],
+        "arrives": "unaware",
+        "leaves": "acting",
+        "arrivesWith": "Curious, a little tired of software",
+        "leavesWith": "Wants one shelf counted",
+        "experience": {
+          "feeling": "Watching someone calm do a job you dread",
+          "how": "One shelf that is counted as the page is read",
+          "beat": [
+            {
+              "option": "urgency about losses",
+              "why": "it makes the reader defensive"
+            }
+          ]
+        },
+        "remembered": "A shelf, counted",
+        "action": {
+          "label": "Book a walkthrough",
+          "to": "book"
+        },
+        "moments": [
+          "m1",
+          "m2",
+          "m3",
+          "m4",
+          "m5"
+        ],
+        "home": [
+          "finds-loss"
+        ],
+        "exits": [
+          {
+            "to": "how",
+            "why": "Wants the detail first"
+          },
+          {
+            "to": "book",
+            "why": "Convinced"
+          }
+        ],
+        "blocks": [
+          "nav",
+          "opening",
+          "spreadsheets",
+          "count",
+          "missing-case",
+          "ask"
+        ],
+        "design": "One shelf line runs down the page; paper turns to ink for the work and back to paper for the ask",
+        "rounds": [
+          {
+            "round": 1,
+            "kind": "draft",
+            "by": "planner"
+          },
+          {
+            "round": 2,
+            "kind": "challenge",
+            "by": "walker",
+            "as": [
+              "Bar owner",
+              "a skimmer",
+              "a sceptic",
+              "a phone",
+              "no motion"
+            ],
+            "findings": []
+          }
+        ]
+      },
+      {
+        "id": "how",
+        "name": "How a count runs",
+        "path": "/how",
+        "job": "Answer the owner who wants to see every step",
+        "readers": [
+          "owner"
+        ],
+        "arrives": "interested",
+        "leaves": "understanding",
+        "experience": {
+          "feeling": "Nothing is hidden",
+          "how": "Every screen, in order",
+          "beat": [
+            {
+              "option": "a video tour",
+              "why": "it cannot be skimmed"
+            }
+          ]
+        },
+        "remembered": "Six steps",
+        "action": {
+          "label": "Book a walkthrough",
+          "to": "book"
+        },
+        "moments": [
+          "m3"
+        ],
+        "home": [
+          "no-extra-work"
+        ],
+        "exits": [
+          {
+            "to": "home",
+            "why": "Back to the story"
+          }
+        ],
+        "blocks": [
+          "nav",
+          "steps"
+        ],
+        "design": "Six rows on paper",
+        "rounds": [
+          {
+            "round": 1,
+            "kind": "draft",
+            "by": "planner"
+          },
+          {
+            "round": 2,
+            "kind": "challenge",
+            "by": "walker",
+            "as": [
+              "Bar owner",
+              "a skimmer"
+            ],
+            "findings": []
+          }
+        ]
+      },
+      {
+        "id": "book",
+        "name": "Book a walkthrough",
+        "path": "/book",
+        "job": "Take a booking in under a minute",
+        "readers": [
+          "owner"
+        ],
+        "arrives": "acting",
+        "leaves": "supported",
+        "experience": {
+          "feeling": "That was all?",
+          "how": "Two fields",
+          "beat": [
+            {
+              "option": "a warm welcome page",
+              "why": "it stands in the way"
+            }
+          ]
+        },
+        "remembered": "It took a minute",
+        "action": {
+          "label": "Book it"
+        },
+        "moments": [
+          "m5"
+        ],
+        "exitsNone": "The booking is the end of the visit",
+        "blocks": [
+          "nav",
+          "slot"
+        ],
+        "design": "Two fields, centred",
+        "rounds": [
+          {
+            "round": 1,
+            "kind": "draft",
+            "by": "planner"
+          },
+          {
+            "round": 2,
+            "kind": "challenge",
+            "by": "walker",
+            "as": [
+              "Bar owner",
+              "a phone"
+            ],
+            "findings": []
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "nav",
+        "name": "Top bar",
+        "frame": true,
+        "type": "global-navigation",
+        "removed": "Nobody finds the proof page or the booking from where they are",
+        "links": [
+          "home",
+          "how"
+        ],
+        "content": [
+          {
+            "part": "Name and two links",
+            "says": "How it works, Book a walkthrough",
+            "status": "ready"
+          }
+        ],
+        "action": {
+          "label": "Book a walkthrough",
+          "to": "book"
+        },
+        "design": {
+          "composition": "One quiet line over the page, name left, links right",
+          "grid": "12 columns",
+          "ground": "paper",
+          "first": "the name",
+          "components": [
+            "SystemNavigation"
+          ],
+          "why": "It never competes with the opening",
+          "beat": [
+            {
+              "option": "a tall header with a menu",
+              "why": "three destinations do not need one"
+            }
+          ]
+        },
+        "motion": {
+          "level": "still",
+          "why": "It is a fixed point"
+        },
+        "reads": [
+          {
+            "kind": "skim",
+            "handling": "The name and the booking"
+          },
+          {
+            "kind": "sceptic",
+            "handling": "Nothing is claimed here"
+          },
+          {
+            "kind": "phone",
+            "handling": "Name and the booking button, the rest in a drawer"
+          },
+          {
+            "kind": "still",
+            "handling": "Nothing moves"
+          },
+          {
+            "kind": "slow",
+            "handling": "Plain links in the page"
+          },
+          {
+            "kind": "unseen",
+            "handling": "A landmark with a list of links, first in order"
+          }
+        ]
+      },
+      {
+        "id": "opening",
+        "name": "The promise",
+        "type": "thesis-hero",
+        "answers": "What is this, and is it for me?",
+        "removed": "The reader never learns what the site is about",
+        "arrives": "unaware",
+        "leaves": "interested",
+        "energy": "peak",
+        "claims": [
+          "no-extra-work"
+        ],
+        "message": "Counting a bar takes ten minutes, not an evening",
+        "says": "Know what is on your shelves in ten minutes",
+        "conveyed": {
+          "how": "show",
+          "detail": "the shelf drawing fills as a count runs",
+          "because": [
+            "no-extra-work",
+            "owner.more-work"
+          ],
+          "beat": [
+            {
+              "option": "a slogan over a photo of a bar",
+              "why": "every stock system says it saves time; the count itself is what is new"
+            }
+          ]
+        },
+        "content": [
+          {
+            "part": "Headline",
+            "says": "Know what is on your shelves in ten minutes",
+            "limit": "9 words",
+            "status": "ready"
+          },
+          {
+            "part": "The shelf, filling",
+            "says": "Twelve bottles counted",
+            "proof": "no-extra-work.count",
+            "status": "to-make"
+          }
+        ],
+        "action": {
+          "label": "Book a walkthrough",
+          "to": "book"
+        },
+        "design": {
+          "composition": "Headline over a full-width shelf drawing that fills from the left",
+          "grid": "Headline on 7 of 12, drawing edge to edge",
+          "ground": "paper",
+          "first": "the headline, then the first bottle filling",
+          "components": [
+            "SystemButton"
+          ],
+          "because": [
+            "no-extra-work"
+          ],
+          "beat": [
+            {
+              "option": "a split screen with a phone mock-up",
+              "why": "a phone in a frame says app; a shelf says bar"
+            }
+          ],
+          "seen": "a shelf filling, bottle by bottle"
+        },
+        "motion": {
+          "level": "scroll",
+          "signature": true,
+          "tells": "a shelf being counted, bottle by bottle",
+          "detail": "gap: no registered experience fills a drawing by count",
+          "reduced": "The shelf is drawn full, with its total",
+          "because": [
+            "shelf"
+          ],
+          "beat": [
+            {
+              "option": "a looping video",
+              "why": "it cannot be read at the reader's pace"
+            }
+          ]
+        },
+        "reads": [
+          {
+            "kind": "skim",
+            "handling": "Ten minutes, shelves"
+          },
+          {
+            "kind": "sceptic",
+            "handling": "The count on screen runs in real time and says so"
+          },
+          {
+            "kind": "phone",
+            "handling": "The shelf turns upright and fills downwards"
+          },
+          {
+            "kind": "still",
+            "handling": "The full shelf with its total"
+          },
+          {
+            "kind": "slow",
+            "handling": "Headline and a drawn outline before the script"
+          },
+          {
+            "kind": "unseen",
+            "handling": "Heading, then a sentence describing the count and its result"
+          }
+        ]
+      },
+      {
+        "id": "spreadsheets",
+        "name": "Why spreadsheets fail",
+        "type": "problem-mechanism",
+        "answers": "I already have a spreadsheet, so why change?",
+        "removed": "The sceptic leaves believing their sheet is enough",
+        "arrives": "interested",
+        "leaves": "interested",
+        "energy": "quiet",
+        "claims": [
+          "no-extra-work"
+        ],
+        "doubts": [
+          "owner.more-work"
+        ],
+        "message": "The sheet is right only on the day it is typed",
+        "says": "A spreadsheet is right for one evening",
+        "conveyed": {
+          "how": "compare",
+          "detail": "the same shelf on Monday and on Friday",
+          "because": [
+            "owner.more-work"
+          ],
+          "beat": [
+            {
+              "option": "a list of features a sheet lacks",
+              "why": "a list argues; two shelves show"
+            }
+          ]
+        },
+        "content": [
+          {
+            "part": "Two shelves",
+            "says": "Monday matches. Friday does not.",
+            "limit": "8 words",
+            "status": "ready"
+          }
+        ],
+        "actionNone": "The reader is not ready to act, and a button would break the pause",
+        "design": {
+          "composition": "Two small shelves side by side with one line under each",
+          "grid": "5 and 5 of 12 with two columns of air",
+          "ground": "paper",
+          "first": "the empty place on Friday",
+          "because": [
+            "owner.more-work"
+          ],
+          "beat": [
+            {
+              "option": "a comparison table",
+              "why": "it reads as a sales sheet"
+            }
+          ],
+          "seen": "two shelves, one with a gap on Friday"
+        },
+        "motion": {
+          "level": "still",
+          "why": "The difference between two still pictures is the point"
+        },
+        "reads": [
+          {
+            "kind": "skim",
+            "handling": "Right for one evening"
+          },
+          {
+            "kind": "sceptic",
+            "handling": "It does not mock the sheet; it says when it is right"
+          },
+          {
+            "kind": "phone",
+            "handling": "Friday under Monday, same scale"
+          },
+          {
+            "kind": "still",
+            "handling": "Nothing moves"
+          },
+          {
+            "kind": "slow",
+            "handling": "Two lines of text say the same"
+          },
+          {
+            "kind": "unseen",
+            "handling": "Two descriptions, Monday then Friday"
+          }
+        ]
+      },
+      {
+        "id": "count",
+        "name": "One count, start to end",
+        "type": "product-demonstration",
+        "answers": "How does it work when the bar is busy?",
+        "removed": "The promise stays a promise",
+        "arrives": "interested",
+        "leaves": "understanding",
+        "energy": "steady",
+        "claims": [
+          "no-extra-work",
+          "finds-loss"
+        ],
+        "doubts": [
+          "owner.staff"
+        ],
+        "message": "One person, one phone, one shelf at a time",
+        "says": "One person, one phone, between two customers",
+        "conveyed": {
+          "how": "demonstrate",
+          "detail": "three steps of one count, interrupted and resumed",
+          "because": [
+            "finds-loss",
+            "owner.staff"
+          ],
+          "beat": [
+            {
+              "option": "a feature grid",
+              "why": "the doubt is about a busy bar, not about features"
+            }
+          ]
+        },
+        "content": [
+          {
+            "part": "Scan, count, carry on",
+            "says": "A customer comes in. The count waits.",
+            "limit": "three steps",
+            "proof": "no-extra-work.count",
+            "status": "to-make"
+          }
+        ],
+        "action": {
+          "label": "See how a count runs",
+          "to": "how"
+        },
+        "design": {
+          "composition": "Three steps down the page beside the shelf, which keeps its place",
+          "grid": "Steps on 5 of 12, shelf on 6",
+          "ground": "ink",
+          "first": "the step in hand",
+          "components": [
+            "SystemSteps"
+          ],
+          "because": [
+            "owner.staff"
+          ],
+          "beat": [
+            {
+              "option": "three cards in a row",
+              "why": "cards are read in any order, and this has one"
+            }
+          ],
+          "seen": "the shelf being counted as the steps go by"
+        },
+        "motion": {
+          "level": "micro",
+          "tells": "which step the shelf is showing",
+          "reduced": "Each step has its own still shelf",
+          "because": [
+            "shelf"
+          ],
+          "beat": [
+            {
+              "option": "an autoplaying clip",
+              "why": "it runs on while the reader is still reading"
+            }
+          ]
+        },
+        "reads": [
+          {
+            "kind": "skim",
+            "handling": "One person, one phone"
+          },
+          {
+            "kind": "sceptic",
+            "handling": "It shows the interruption instead of hiding it"
+          },
+          {
+            "kind": "phone",
+            "handling": "The shelf sits above each step"
+          },
+          {
+            "kind": "still",
+            "handling": "Three stills"
+          },
+          {
+            "kind": "slow",
+            "handling": "Three sentences in order"
+          },
+          {
+            "kind": "unseen",
+            "handling": "An ordered list of three steps"
+          }
+        ]
+      },
+      {
+        "id": "missing-case",
+        "name": "The missing case",
+        "type": "case-study",
+        "answers": "Has this worked for anyone?",
+        "removed": "There is no evidence from a real bar",
+        "arrives": "understanding",
+        "leaves": "deciding",
+        "energy": "peak",
+        "claims": [
+          "finds-loss"
+        ],
+        "doubts": [
+          "owner.staff"
+        ],
+        "message": "A real bar found a missing case in its first week",
+        "says": "Week one: a case of gin nobody had missed",
+        "conveyed": {
+          "how": "tell",
+          "detail": "four dated lines from the bar's first week",
+          "because": [
+            "finds-loss"
+          ],
+          "beat": [
+            {
+              "option": "a quote from the owner",
+              "why": "a quote without a name is worth nothing, and the bar stays unnamed"
+            }
+          ]
+        },
+        "content": [
+          {
+            "part": "Four dated lines",
+            "says": "Tuesday: 11 cases counted, 12 on the invoice.",
+            "limit": "four lines",
+            "proof": "finds-loss.first-week",
+            "status": "ready"
+          }
+        ],
+        "actionNone": "The next block carries the action",
+        "design": {
+          "composition": "A ledger of four lines, the third one lit",
+          "grid": "Centred on 8 of 12",
+          "ground": "ink",
+          "first": "the lit line",
+          "because": [
+            "finds-loss"
+          ],
+          "beat": [
+            {
+              "option": "a big number",
+              "why": "the number alone does not say how it was found"
+            }
+          ],
+          "seen": "the third line of the ledger lit"
+        },
+        "motion": {
+          "level": "micro",
+          "tells": "the line where the loss appears",
+          "reduced": "The third line is lit from the start",
+          "because": [
+            "finds-loss"
+          ],
+          "beat": [
+            {
+              "option": "counting the number up",
+              "why": "it makes a true figure look like an advert"
+            }
+          ]
+        },
+        "reads": [
+          {
+            "kind": "skim",
+            "handling": "A case nobody had missed"
+          },
+          {
+            "kind": "sceptic",
+            "handling": "It says the bar asked not to be named, and why"
+          },
+          {
+            "kind": "phone",
+            "handling": "The ledger keeps its four lines"
+          },
+          {
+            "kind": "still",
+            "handling": "The third line is lit"
+          },
+          {
+            "kind": "slow",
+            "handling": "Plain text"
+          },
+          {
+            "kind": "unseen",
+            "handling": "A list of four dated entries"
+          }
+        ]
+      },
+      {
+        "id": "ask",
+        "name": "Walk through yours",
+        "type": "final-cta",
+        "answers": "What happens if I say yes?",
+        "removed": "A convinced reader has nowhere to go",
+        "arrives": "deciding",
+        "leaves": "acting",
+        "energy": "quiet",
+        "claims": [
+          "no-extra-work"
+        ],
+        "doubts": [
+          "owner.more-work"
+        ],
+        "message": "Booking costs twenty minutes and nothing else",
+        "says": "We count one of your shelves with you",
+        "conveyed": {
+          "how": "say",
+          "because": [
+            "owner.more-work"
+          ],
+          "beat": [
+            {
+              "option": "a pricing table",
+              "why": "the doubt left is effort, not price"
+            }
+          ]
+        },
+        "content": [
+          {
+            "part": "What happens, in three lines",
+            "says": "Twenty minutes, on your phone, at your bar.",
+            "limit": "three lines",
+            "status": "ready"
+          }
+        ],
+        "action": {
+          "label": "Book a walkthrough",
+          "to": "book"
+        },
+        "design": {
+          "composition": "One sentence, one button, the empty shelf waiting",
+          "grid": "Centred on 6 of 12",
+          "ground": "paper",
+          "first": "the button",
+          "components": [
+            "SystemButton"
+          ],
+          "because": [
+            "owner.more-work"
+          ],
+          "beat": [
+            {
+              "option": "a form on the page",
+              "why": "a form asks before it has explained"
+            }
+          ],
+          "seen": "the same shelf, empty and waiting"
+        },
+        "motion": {
+          "level": "still",
+          "why": "The page has come to rest"
+        },
+        "reads": [
+          {
+            "kind": "skim",
+            "handling": "We count one of your shelves"
+          },
+          {
+            "kind": "sceptic",
+            "handling": "It says there is nothing to install first"
+          },
+          {
+            "kind": "phone",
+            "handling": "The button stays in thumb reach"
+          },
+          {
+            "kind": "still",
+            "handling": "Nothing moves"
+          },
+          {
+            "kind": "slow",
+            "handling": "A link in the page"
+          },
+          {
+            "kind": "unseen",
+            "handling": "A heading, three lines and a link"
+          }
+        ]
+      },
+      {
+        "id": "steps",
+        "name": "A count in full",
+        "type": "how-it-works",
+        "answers": "What would I actually do?",
+        "removed": "The how page has no how",
+        "arrives": "interested",
+        "leaves": "understanding",
+        "energy": "steady",
+        "claims": [
+          "no-extra-work"
+        ],
+        "message": "Every step of a count, and what you see at each",
+        "says": "Every step, and what the phone shows you",
+        "conveyed": {
+          "how": "demonstrate",
+          "because": [
+            "no-extra-work"
+          ],
+          "beat": [
+            {
+              "option": "a manual",
+              "why": "nobody reads one before buying"
+            }
+          ]
+        },
+        "content": [
+          {
+            "part": "Six steps",
+            "says": "Pick the shelf. Scan. Type the number.",
+            "limit": "six steps",
+            "proof": "no-extra-work.count",
+            "status": "to-make"
+          }
+        ],
+        "action": {
+          "label": "Book a walkthrough",
+          "to": "book"
+        },
+        "design": {
+          "composition": "Six rows, each with its screen",
+          "grid": "Text on 5, screen on 6 of 12",
+          "ground": "paper",
+          "first": "the first screen",
+          "because": [
+            "no-extra-work"
+          ],
+          "beat": [
+            {
+              "option": "a carousel",
+              "why": "it hides five of the six"
+            }
+          ],
+          "seen": "each screen of the app beside its step"
+        },
+        "motion": {
+          "level": "still",
+          "why": "It is read at the reader's own pace"
+        },
+        "reads": [
+          {
+            "kind": "skim",
+            "handling": "Every step"
+          },
+          {
+            "kind": "sceptic",
+            "handling": "The screens are real ones"
+          },
+          {
+            "kind": "phone",
+            "handling": "Screen above its text"
+          },
+          {
+            "kind": "still",
+            "handling": "Nothing moves"
+          },
+          {
+            "kind": "slow",
+            "handling": "Text first, screens as they arrive"
+          },
+          {
+            "kind": "unseen",
+            "handling": "An ordered list of six steps"
+          }
+        ]
+      },
+      {
+        "id": "slot",
+        "name": "Pick a time",
+        "type": "contact-lead-form",
+        "answers": "When, and what do you need from me?",
+        "removed": "Nobody can book",
+        "arrives": "acting",
+        "leaves": "supported",
+        "energy": "steady",
+        "claims": [
+          "no-extra-work"
+        ],
+        "message": "A time and a phone number is all we need",
+        "says": "Pick a time. That is all we need.",
+        "conveyed": {
+          "how": "try",
+          "because": [
+            "owner.more-work"
+          ],
+          "beat": [
+            {
+              "option": "a long enquiry form",
+              "why": "it proves the doubt right"
+            }
+          ]
+        },
+        "content": [
+          {
+            "part": "A time and a phone number",
+            "says": "Two fields",
+            "limit": "two fields",
+            "status": "ready"
+          }
+        ],
+        "action": {
+          "label": "Book it"
+        },
+        "design": {
+          "composition": "Two fields and what happens next beside them",
+          "grid": "5 and 5 of 12",
+          "ground": "paper",
+          "first": "the first free time",
+          "components": [
+            "SystemForm"
+          ],
+          "because": [
+            "owner.more-work"
+          ],
+          "beat": [
+            {
+              "option": "a calendar for the month",
+              "why": "three free times are enough to choose from"
+            }
+          ],
+          "seenNone": "a form is filled in, and a picture would stand in its way"
+        },
+        "motion": {
+          "level": "still",
+          "why": "Nothing should move while someone types"
+        },
+        "reads": [
+          {
+            "kind": "skim",
+            "handling": "Pick a time"
+          },
+          {
+            "kind": "sceptic",
+            "handling": "It says what the number is used for"
+          },
+          {
+            "kind": "phone",
+            "handling": "The fields fill the width"
+          },
+          {
+            "kind": "still",
+            "handling": "Nothing moves"
+          },
+          {
+            "kind": "slow",
+            "handling": "A phone number to call instead"
+          },
+          {
+            "kind": "unseen",
+            "handling": "Labelled fields, errors read out"
+          }
+        ]
+      }
+    ],
+    "joins": [
+      {
+        "id": "opening-to-spreadsheets",
+        "from": "opening",
+        "to": "spreadsheets",
+        "hands": "A count is quick",
+        "picksUp": "So why is the sheet not enough?",
+        "connection": "quiet-boundary",
+        "why": "The pause is the point",
+        "beat": [
+          {
+            "option": "a light carried across",
+            "why": "it would hurry the reader past the question"
+          }
+        ],
+        "phone": "The same space, smaller"
+      },
+      {
+        "id": "spreadsheets-to-count",
+        "from": "spreadsheets",
+        "to": "count",
+        "hands": "Friday's empty place",
+        "picksUp": "The count that would have found it",
+        "connection": "parchment-to-pine",
+        "why": "The page turns from the problem to the work",
+        "beat": [
+          {
+            "option": "a hairline",
+            "why": "it says end, not turn"
+          }
+        ],
+        "phone": "The same cut, full width",
+        "still": "The same cut, at rest"
+      },
+      {
+        "id": "count-to-missing-case",
+        "from": "count",
+        "to": "missing-case",
+        "hands": "The shelf as it was counted",
+        "picksUp": "One line of that count, from a real bar",
+        "connection": "same-material-continuity",
+        "why": "Both stand on the same ground, so the demonstration becomes the evidence",
+        "beat": [
+          {
+            "option": "a quiet boundary",
+            "why": "it would separate the proof from what it proves"
+          }
+        ],
+        "phone": "One ground through both",
+        "still": "One ground through both"
+      },
+      {
+        "id": "missing-case-to-ask",
+        "from": "missing-case",
+        "to": "ask",
+        "hands": "It worked there",
+        "picksUp": "It could be your shelf",
+        "connection": "pine-to-parchment",
+        "why": "Back to paper: the reader's own turn",
+        "beat": [
+          {
+            "option": "staying on ink",
+            "why": "the ask would feel like more argument"
+          }
+        ],
+        "phone": "The same cut",
+        "still": "The same cut, at rest"
+      }
+    ],
+    "threads": [
+      {
+        "id": "shelf",
+        "name": "The shelf",
+        "carries": "One drawn shelf that is empty, counted and waiting as the page goes on",
+        "driver": "the reader's scroll, through one clock",
+        "touches": [
+          {
+            "block": "opening",
+            "does": "Fills bottle by bottle"
+          },
+          {
+            "block": "count",
+            "does": "Holds the step being read"
+          },
+          {
+            "block": "ask",
+            "does": "Waits, empty"
+          }
+        ],
+        "why": "It is the app's own drawing, so the site and the app are one thing",
+        "beat": [
+          {
+            "option": "a different picture in each block",
+            "why": "nothing would be remembered"
+          }
+        ],
+        "phone": "The shelf stands upright",
+        "still": "Each block has its own still shelf",
+        "from": [
+          8
+        ]
+      }
+    ]
+  },
+  "globals": [
+    {
+      "part": "brand",
+      "answer": "The same calm, working brand as the app",
+      "basis": "assumed"
+    },
+    {
+      "part": "ui",
+      "answer": "Calm and plain: one action that matters most on each screen",
+      "basis": "assumed"
+    },
+    {
+      "part": "components",
+      "answer": "Catalogue components from @/desyium; anything else says why",
+      "basis": "assumed"
+    },
+    {
+      "part": "routing",
+      "answer": "One address per page; an address nobody planned goes home",
+      "basis": "assumed"
+    },
+    {
+      "part": "layout",
+      "answer": "The Dysium page templates, twelve columns down to one on a phone",
+      "basis": "assumed"
+    },
+    {
+      "part": "typography",
+      "answer": "One family, sizes from the fluid scale",
+      "basis": "assumed"
+    },
+    {
+      "part": "forms",
+      "answer": "The Dysium form standard: a name and a number, no more",
+      "basis": "assumed"
+    },
+    {
+      "part": "seo",
+      "answer": "Every page can be found, with its own title and description",
+      "basis": "assumed"
+    },
+    {
+      "part": "mobile",
+      "answer": "Read on a phone first",
+      "basis": "assumed"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "evidence": {
+    "desyium-recipe-contract": {
+      "title": "Desyium visual recipe contract",
+      "url": "https://www.npmjs.com/package/@keenium86x/desyium",
+      "supports": "Code-owned compositions assembled from registered primitive operations."
+    },
+    "w3c-motion": {
+      "title": "W3C Media Queries Level 5: prefers-reduced-motion",
+      "url": "https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion",
+      "supports": "Reduced-motion recipe forms."
+    },
+    "wcag-contrast": {
+      "title": "WCAG: Non-text Contrast",
+      "url": "https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html",
+      "supports": "Readable boundaries and controls over visual fields."
+    }
+  },
+  "recipes": [
+    {
+      "id": "quiet-cinematic-focus",
+      "name": "Quiet cinematic focus",
+      "status": "ready",
+      "category": "Editorial and luxury",
+      "purpose": "Create a dark restrained focal field with one quiet pool of light and tactile grain.",
+      "useWhen": "A hero, manifesto, editorial chapter, or premium product moment needs controlled atmosphere around one subject.",
+      "avoidWhen": "Avoid behind dense operational UI, multiple equal subjects, or imagery whose natural color must remain untouched.",
+      "layerBudget": 3,
+      "requiredPrimitives": ["tonal-radial", "focal-glow", "grain"],
+    "recipe": {
+      "placement": "background",
+      "scope": "full-owner-field",
+      "edgeTreatment": "fade",
+      "concept": "Concentrate a quiet tonal mass and restrained light around one subject while grain breaks digital flatness.",
+        "topology": "radial",
+        "at": [64, 34],
+        "layers": [
+          "tonal-radial",
+          ["focal-glow", { "intensity": 0.18, "radius": 48 }],
+          ["grain", { "density": 12, "opacity": 0.05 }]
+        ],
+        "motion": {
+          "preset": "none",
+          "reduced": { "layers": { "grain": { "values": { "density": 8 } } } }
+        },
+        "responsive": {
+          "intermediate": {
+            "maxWidth": 1024,
+            "composition": { "origin": { "x": 58, "y": 36 } },
+            "layers": {
+              "tonal-radial": { "values": { "originX": 58, "originY": 36 } },
+              "focal-glow": {
+                "values": { "originX": 58, "originY": 36, "radius": 44 }
+              }
+            }
+          },
+          "mobile": {
+            "maxWidth": 640,
+            "composition": { "origin": { "x": 50, "y": 28 } },
+            "layers": {
+              "tonal-radial": {
+                "values": { "originX": 50, "originY": 28, "falloff": 78 }
+              },
+              "focal-glow": {
+                "values": { "originX": 50, "originY": 28, "intensity": 0.12 }
+              },
+              "grain": { "values": { "density": 8, "opacity": 0.04 } }
+            }
+          }
+        }
+      },
+      "failureModes": [
+        "Several focal glows are added.",
+        "The field is mistaken for luxury without matching content and typography."
+      ],
+      "sourceIds": ["desyium-recipe-contract", "w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "architectural-signal",
+      "name": "Architectural signal",
+      "status": "ready",
+      "category": "Technical and institutional",
+      "purpose": "Express measured technical authority through one grid, one controlled signal origin, and restrained material texture.",
+      "useWhen": "A technical, finance, infrastructure, science, or operational story benefits from precision and direction.",
+      "avoidWhen": "Avoid for organic, handcrafted, child-focused, or highly emotional brand moments unless deliberately contrasted.",
+      "layerBudget": 4,
+      "requiredPrimitives": [
+        "tonal-linear",
+        "cartesian-grid",
+        "focal-glow",
+        "grain"
+      ],
+    "recipe": {
+      "placement": "background",
+      "scope": "full-owner-field",
+      "edgeTreatment": "fade",
+      "concept": "Align a measured grid and one signal light to the content axis over a directional tonal foundation.",
+        "topology": "cartesian",
+        "at": [72, 34],
+        "layers": [
+          ["tonal-linear", { "rotation": -8, "opacity": 0.18 }],
+          [
+            "cartesian-grid",
+            { "spacing": 36, "opacity": 0.11, "majorInterval": 4 }
+          ],
+          ["focal-glow", { "intensity": 0.14, "radius": 36 }],
+          ["grain", { "density": 8, "opacity": 0.035 }]
+        ],
+        "motion": {
+          "preset": "none",
+          "reduced": {
+            "layers": { "focal-glow": { "values": { "intensity": 0.1 } } }
+          }
+        },
+        "responsive": {
+          "intermediate": {
+            "maxWidth": 1024,
+            "layers": {
+              "cartesian-grid": {
+                "values": { "spacing": 42, "opacity": 0.09 }
+              },
+              "focal-glow": { "values": { "originX": 66, "originY": 34 } }
+            }
+          },
+          "mobile": {
+            "maxWidth": 640,
+            "layers": {
+              "cartesian-grid": {
+                "values": { "spacing": 48, "opacity": 0.07 }
+              },
+              "focal-glow": { "enabled": false },
+              "grain": { "values": { "density": 6, "opacity": 0.03 } }
+            }
+          }
+        }
+      },
+      "failureModes": [
+        "Decorative grid conflicts with the actual content grid.",
+        "Technical vocabulary is applied to a brand that does not own it."
+      ],
+      "sourceIds": ["desyium-recipe-contract", "w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "radiant-orbit",
+      "name": "Radiant orbit",
+      "status": "ready",
+      "category": "Focal technology",
+      "purpose": "Build a controlled radial technology motif around one focal subject without becoming a generic sci-fi background.",
+      "useWhen": "A product, concept, or data subject genuinely benefits from radial relationship and signal language.",
+      "avoidWhen": "Avoid when the subject has no central relationship or when rings would imply targeting, surveillance, or radar inappropriately.",
+      "layerBudget": 3,
+      "requiredPrimitives": ["conic-field", "concentric-rings", "focal-glow"],
+    "recipe": {
+      "placement": "background",
+      "scope": "full-owner-field",
+      "edgeTreatment": "fade",
+      "concept": "Use a restrained angular color field, sparse rings, and one light origin to express a single related system.",
+        "topology": "radial",
+        "at": [60, 40],
+        "layers": [
+          ["conic-field", { "opacity": 0.12, "rotation": -24 }],
+          [
+            "concentric-rings",
+            { "density": 6, "spacing": 38, "opacity": 0.12 }
+          ],
+          ["focal-glow", { "radius": 34, "intensity": 0.16 }]
+        ],
+        "motion": {
+          "preset": "none",
+          "reduced": {
+            "layers": { "conic-field": { "values": { "rotation": -24 } } }
+          }
+        },
+        "responsive": {
+          "intermediate": {
+            "maxWidth": 1024,
+            "layers": {
+              "concentric-rings": { "values": { "density": 5, "spacing": 42 } }
+            }
+          },
+          "mobile": {
+            "maxWidth": 640,
+            "composition": { "origin": { "x": 50, "y": 32 } },
+            "layers": {
+              "conic-field": {
+                "values": { "originX": 50, "originY": 32, "opacity": 0.09 }
+              },
+              "concentric-rings": {
+                "values": {
+                  "originX": 50,
+                  "originY": 32,
+                  "density": 4,
+                  "spacing": 46,
+                  "opacity": 0.08
+                }
+              },
+              "focal-glow": {
+                "values": { "originX": 50, "originY": 32, "intensity": 0.11 }
+              }
+            }
+          }
+        }
+      },
+      "failureModes": [
+        "Rings read as an arbitrary target.",
+        "Conic color becomes a rainbow wheel."
+      ],
+      "sourceIds": ["desyium-recipe-contract", "w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "editorial-horizon",
+      "name": "Editorial horizon",
+      "status": "ready",
+      "category": "Story and landscape",
+      "purpose": "Create a calm spatial division with a horizon, organic line rhythm, and sparse tactile flecks.",
+      "useWhen": "A story, place, sustainability, architecture, or long-form section benefits from grounded spatial calm.",
+      "avoidWhen": "Avoid when a horizontal division would cut across required media or suggest a landscape metaphor the content does not own.",
+      "layerBudget": 3,
+      "requiredPrimitives": ["horizon-field", "wave-lines", "speckle"],
+    "recipe": {
+      "placement": "background",
+      "scope": "full-owner-field",
+      "edgeTreatment": "continuous",
+      "concept": "Ground the composition with a quiet horizon while sparse wave lines and flecks add natural rhythm.",
+        "topology": "horizontal",
+        "layers": [
+          [
+            "horizon-field",
+            { "position": 64, "softness": 22, "opacity": 0.16 }
+          ],
+          [
+            "wave-lines",
+            { "spacing": 30, "amplitude": 10, "frequency": 3, "opacity": 0.08 }
+          ],
+          ["speckle", { "density": 5, "opacity": 0.05 }]
+        ],
+        "motion": {
+          "preset": "none",
+          "reduced": {
+            "layers": { "wave-lines": { "values": { "opacity": 0.06 } } }
+          }
+        },
+        "responsive": {
+          "intermediate": {
+            "maxWidth": 1024,
+            "layers": {
+              "horizon-field": { "values": { "position": 68 } },
+              "wave-lines": { "values": { "spacing": 34 } }
+            }
+          },
+          "mobile": {
+            "maxWidth": 640,
+            "layers": {
+              "horizon-field": { "values": { "position": 72, "softness": 26 } },
+              "wave-lines": {
+                "values": {
+                  "spacing": 38,
+                  "amplitude": 7,
+                  "frequency": 2,
+                  "opacity": 0.055
+                }
+              },
+              "speckle": { "values": { "density": 3, "opacity": 0.035 } }
+            }
+          }
+        }
+      },
+      "failureModes": [
+        "The horizon cuts through primary copy.",
+        "Organic rhythm is used as generic sustainability styling."
+      ],
+      "sourceIds": ["desyium-recipe-contract", "w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "precision-frame",
+      "name": "Precision frame",
+      "status": "ready",
+      "category": "Product and data framing",
+      "purpose": "Define a focal territory through restrained frame, corner, and edge-light signals without turning content into another card.",
+      "useWhen": "A demo, product media, chart, or proof surface needs a measured boundary distinct from normal content containers.",
+      "avoidWhen": "Avoid around every card or when the component already owns a strong border and elevation treatment.",
+      "layerBudget": 3,
+      "requiredPrimitives": ["surface-frame", "corner-marks", "edge-light"],
+    "recipe": {
+      "placement": "inset",
+      "scope": "bounded-object",
+      "edgeTreatment": "bounded",
+      "boundaryReason": "This recipe frames one semantically bounded instrument, media stage, chart, or proof object.",
+      "concept": "Use one subtle frame, four measured corners, and a single lit edge to establish a focal instrument-like territory.",
+        "topology": "perimeter",
+        "layers": [
+          ["surface-frame", { "inset": 10, "radius": 18, "opacity": 0.24 }],
+          ["corner-marks", { "inset": 10, "length": 22, "opacity": 0.32 }],
+          ["edge-light", { "edge": "top", "size": 22, "intensity": 0.12 }]
+        ],
+        "motion": {
+          "preset": "none",
+          "reduced": {
+            "layers": { "edge-light": { "values": { "intensity": 0.09 } } }
+          }
+        },
+        "responsive": {
+          "intermediate": {
+            "maxWidth": 1024,
+            "layers": {
+              "surface-frame": { "values": { "inset": 8 } },
+              "corner-marks": { "values": { "inset": 8, "length": 18 } }
+            }
+          },
+          "mobile": {
+            "maxWidth": 640,
+            "layers": {
+              "surface-frame": { "values": { "inset": 5, "radius": 14 } },
+              "corner-marks": {
+                "values": { "inset": 5, "length": 14, "opacity": 0.24 }
+              },
+              "edge-light": { "values": { "size": 16, "intensity": 0.08 } }
+            }
+          }
+        }
+      },
+      "failureModes": [
+        "Duplicates component containment.",
+        "Viewfinder language is applied without a measurement or product reason."
+      ],
+      "sourceIds": ["desyium-recipe-contract", "w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "architectural-blueprint-stage",
+      "name": "Architectural blueprint stage",
+      "status": "ready",
+      "category": "Luxury corporate architecture",
+      "purpose": "Compose a deep architectural field with restrained technical linework, one studio-light axis, and matte material grain around a real proof mechanism.",
+      "useWhen": "A showcase hero, mechanism view, case-study chapter, or conversion view needs bold structural presence and the content includes a real system, process, artifact, or spatial relationship.",
+      "avoidWhen": "Avoid behind dense operational UI, unrelated lifestyle content, or any claim without a demonstrative object that gives the linework meaning.",
+      "layerBudget": 5,
+      "requiredPrimitives": ["tonal-linear", "perspective-grid", "parallel-lines", "directional-beam", "grain"],
+      "recipe": {
+        "placement": "background",
+        "scope": "full-owner-field",
+        "edgeTreatment": "continuous",
+        "concept": "Establish one graphite architectural plane, align technical elevation and perspective lines to the proof object, then use a single champagne studio beam and quiet grain to reveal depth.",
+        "topology": "architectural-diagonal",
+        "at": [72, 28],
+        "layers": [
+          ["tonal-linear", { "rotation": -12, "opacity": 0.28, "color": "var(--theme-field)", "colorB": "var(--theme-surface-raised)" }],
+          ["perspective-grid", { "originX": 70, "originY": 30, "density": 7, "opacity": 0.08, "color": "var(--theme-border)" }],
+          ["parallel-lines", { "spacing": 34, "rotation": -12, "opacity": 0.08, "color": "var(--theme-secondary)" }],
+          ["directional-beam", { "originX": 76, "originY": 14, "rotation": 22, "width": 20, "intensity": 0.12, "color": "var(--theme-primary)" }],
+          ["grain", { "density": 9, "opacity": 0.035, "blendMode": "soft-light" }]
+        ],
+        "motion": {
+          "preset": "none",
+          "reduced": {
+            "layers": {
+              "directional-beam": { "values": { "intensity": 0.09 } },
+              "grain": { "values": { "density": 6, "opacity": 0.03 } }
+            }
+          }
+        },
+        "responsive": {
+          "intermediate": {
+            "maxWidth": 1024,
+            "composition": { "origin": { "x": 66, "y": 28 } },
+            "layers": {
+              "perspective-grid": { "values": { "originX": 66, "density": 6, "opacity": 0.065 } },
+              "parallel-lines": { "values": { "spacing": 38, "opacity": 0.065 } },
+              "directional-beam": { "values": { "originX": 70, "width": 24, "intensity": 0.1 } }
+            }
+          },
+          "mobile": {
+            "maxWidth": 640,
+            "composition": { "origin": { "x": 50, "y": 24 } },
+            "layers": {
+              "tonal-linear": { "values": { "rotation": -6, "opacity": 0.24 } },
+              "perspective-grid": { "values": { "originX": 50, "originY": 26, "density": 4, "opacity": 0.05 } },
+              "parallel-lines": { "enabled": false },
+              "directional-beam": { "values": { "originX": 58, "originY": 10, "rotation": 16, "width": 30, "intensity": 0.08 } },
+              "grain": { "values": { "density": 6, "opacity": 0.025 } }
+            }
+          }
+        }
+      },
+      "failureModes": [
+        "Blueprint linework becomes decorative wallpaper instead of describing the proof object.",
+        "Several lighting origins create generic cinematic glow.",
+        "Metallic color occupies more than a restrained accent role.",
+        "The field competes with the complete message or action."
+      ],
+      "sourceIds": ["desyium-recipe-contract", "w3c-motion", "wcag-contrast"]
+    }
+  ]
+}

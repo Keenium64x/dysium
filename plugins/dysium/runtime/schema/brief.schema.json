@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brief.schema.json",
+  "title": "Desyium project brief",
+  "type": "object",
+  "required": ["schemaVersion", "status", "project", "company", "audience"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "status": { "enum": ["draft", "approved"] },
+    "project": { "type": "object" },
+    "company": { "type": "object" },
+    "audience": { "type": "object" },
+    "constraints": { "type": "array" },
+    "openQuestions": { "type": "array" }
+  }
+}

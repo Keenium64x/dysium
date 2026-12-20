@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brand.schema.json",
+  "title": "Desyium project brand authority",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "status", "truth", "positioning", "identity", "messaging", "selectedTerritory", "interpretations", "proofPlan"],
+  "properties": {
+    "schemaVersion": { "const": 1 }, "id": { "type": "string" }, "name": { "type": "string" },
+    "status": { "enum": ["draft", "approved"] }, "truth": { "type": "object" },
+    "positioning": { "type": "object" }, "identity": { "type": "object" }, "messaging": { "type": "object" },
+    "selectedTerritory": { "type": "object" }, "interpretations": { "type": "array", "minItems": 1 },
+    "proofPlan": { "type": "array", "minItems": 1 }
+  }
+}

@@ -1,0 +1,16 @@
+export {
+  BLOCK_CONNECTION_SCHEMA_VERSION,
+  blockConnectionCapabilities,
+  blockConnectionTreatments,
+  compileBlockConnection,
+  compileSharedFieldHost,
+  createConnectionRendererAdapter,
+  measureBlockConnection,
+  mountBlockConnection,
+  normalizeConnectionContract,
+  proveBoundaryContinuity,
+  proveMountedConnection,
+  resolveConnectionCoordinateSpace,
+  validateCompiledConnection,
+  validateConnectionContract,
+} from "../assets/runtime/block-connection-runtime.js"

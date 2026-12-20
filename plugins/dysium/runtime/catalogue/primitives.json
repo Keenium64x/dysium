@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 2,
+  "evidence": {
+    "desyium-contract": { "title": "Desyium visual-operation contract", "url": "https://www.npmjs.com/package/@keenium86x/desyium", "supports": "Project-owned composition, registry readiness, and code-controlled surface recipes." },
+    "mdn-gradients": { "title": "MDN: Using CSS gradients", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Images/Using_gradients", "supports": "Linear, radial, conic, repeating, and layered gradient fields." },
+    "mdn-blend": { "title": "MDN: background-blend-mode", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-blend-mode", "supports": "Layer compositing and blend behavior." },
+    "mdn-mask": { "title": "MDN: CSS masking", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Masking/Introduction", "supports": "Alpha masks, fades, and content-safe reveal regions." },
+    "mdn-clip": { "title": "MDN: clip-path", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path", "supports": "Geometric clipping and seam shapes." },
+    "mdn-svg-filter": { "title": "MDN: SVG filters", "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_filters", "supports": "Filter graphs, turbulence, displacement, blur, and color operations." },
+    "mdn-canvas": { "title": "MDN: Canvas API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API", "supports": "Scripted bitmap drawing and procedural fields." },
+    "three-shader": { "title": "Three.js: ShaderMaterial", "url": "https://threejs.org/docs/pages/ShaderMaterial.html", "supports": "Shader uniforms and GPU-rendered procedural fields." },
+    "three-material": { "title": "Three.js: Material", "url": "https://threejs.org/docs/pages/Material.html", "supports": "3D material lifecycle and rendering properties." },
+    "gsap-timeline": { "title": "GSAP Timeline", "url": "https://gsap.com/docs/v3/GSAP/Timeline", "supports": "Sequenced motion recipes; motion remains separate from primitive identity." },
+    "w3c-motion": { "title": "W3C Media Queries Level 5: prefers-reduced-motion", "url": "https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion", "supports": "Reduced-motion alternatives." },
+    "wcag-contrast": { "title": "WCAG: Non-text Contrast", "url": "https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html", "supports": "Visibility and contrast constraints for meaningful visual boundaries." }
+  },
+  "renderers": [
+    { "id": "css", "status": "ready", "owns": ["gradients", "lighting", "masks", "blend fields"] },
+    { "id": "svg", "status": "ready", "owns": ["grids", "paths", "frames", "vector motifs"] },
+    { "id": "canvas", "status": "ready", "owns": ["grain", "noise", "procedural pixel maps"] },
+    { "id": "svg-filter", "status": "partial", "owns": ["portable turbulence", "filter graphs"] },
+    { "id": "webgl", "status": "planned", "owns": ["shader fields", "volumetric light", "GPU distortion"] },
+    { "id": "three", "status": "planned", "owns": ["3D scenes", "geometry", "materials", "lights"] },
+    { "id": "media", "status": "planned", "owns": ["image maps", "video textures", "Lottie"] }
+  ],
+  "operations": {
+    "css": ["solid-field", "tonal-linear", "tonal-radial", "conic-field", "atmospheric-field", "horizon-field", "vignette-field", "focal-glow", "directional-beam", "edge-light", "color-wash", "gradient-seam", "checker-field", "scanlines"],
+    "svg": ["cartesian-grid", "perspective-grid", "concentric-rings", "radial-rays", "parallel-lines", "diagonal-lines", "dot-matrix", "wave-lines", "surface-frame", "corner-marks", "polar-grid", "crosshatch", "isometric-grid", "wave-seam"],
+    "canvas": ["grain", "speckle", "dither"],
+    "svg-filter": [],
+    "webgl": [],
+    "three": [],
+    "media": []
+  },
+  "primitives": [
+    {
+      "id": "solid-field", "name": "Solid field", "category": "Foundation fields", "status": "ready", "role": "foundation", "purpose": "Establish one semantic base color before any layered treatment.", "topology": "field", "weight": "foundation", "renderer": "css", "operation": "solid-field",
+      "defaults": { "color": "var(--theme-surface)", "opacity": 1, "mask": "none" }, "parameters": { "color": { "type": "color" }, "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "top", "bottom", "safe-zone"] } },
+      "fallback": "Use the containing surface background.", "performance": { "class": "low", "budget": "One CSS color layer." }, "responsiveBehaviour": "No recomposition is normally required.", "reducedMotionBehaviour": "Static by definition.", "affinities": ["grain", "cartesian-grid", "focal-glow"], "conflicts": ["tonal-linear", "tonal-radial", "atmospheric-field"], "failureModes": ["Duplicates the container background without purpose.", "Uses a raw color instead of a brand-semantic value without reason."], "sourceIds": ["desyium-contract", "wcag-contrast"]
+    },
+    {
+      "id": "tonal-linear",
+      "name": "Linear tonal field",
+      "category": "Foundation fields",
+      "status": "ready", "role": "foundation",
+      "purpose": "Establish one large directional light-to-dark mass.",
+      "topology": "diagonal",
+      "weight": "foundation",
+      "renderer": "css",
+      "operation": "tonal-linear",
+      "defaults": { "rotation": 0, "opacity": 0.22, "color": "var(--theme-primary)", "colorB": "var(--theme-secondary)", "mask": "none" },
+      "parameters": {
+        "rotation": { "type": "number", "min": -180, "max": 180, "step": 1 },
+        "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 },
+        "color": { "type": "color" }, "colorB": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "top", "bottom", "safe-zone"] }
+      },
+      "fallback": "Use a solid semantic surface color.", "performance": { "class": "low", "budget": "One CSS background layer; no continuous animation." },
+      "responsiveBehaviour": "Keep the dominant direction but adjust rotation or stops when reading order changes.", "reducedMotionBehaviour": "Static by default.",
+      "affinities": ["parallel-lines", "grain", "edge-light"], "conflicts": ["tonal-radial", "atmospheric-field"],
+      "failureModes": ["Competes with text contrast.", "Adds a second unrelated directional axis."], "sourceIds": ["mdn-gradients", "mdn-blend", "wcag-contrast"]
+    },
+    {
+      "id": "tonal-radial",
+      "name": "Radial tonal field",
+      "category": "Foundation fields",
+      "status": "ready", "role": "foundation",
+      "purpose": "Build a large tonal mass around the master focal point.",
+      "topology": "radial",
+      "weight": "foundation",
+      "renderer": "css",
+      "operation": "tonal-radial",
+      "defaults": { "originX": 50, "originY": 38, "falloff": 68, "opacity": 0.22, "color": "var(--theme-primary)", "mask": "none" },
+      "parameters": {
+        "originX": { "type": "number", "min": 0, "max": 100, "step": 1 }, "originY": { "type": "number", "min": 0, "max": 100, "step": 1 },
+        "falloff": { "type": "number", "min": 20, "max": 100, "step": 1 }, "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 },
+        "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "top", "bottom", "safe-zone"] }
+      },
+      "fallback": "Use a solid semantic surface color.", "performance": { "class": "low", "budget": "One CSS radial gradient; no continuous animation." },
+      "responsiveBehaviour": "Move the origin with the subject and mobile reading zone rather than retaining desktop coordinates.", "reducedMotionBehaviour": "Static by default.",
+      "affinities": ["concentric-rings", "focal-glow", "grain"], "conflicts": ["tonal-linear", "atmospheric-field"],
+      "failureModes": ["Origin is unrelated to content.", "The bright mass sits behind body copy."], "sourceIds": ["mdn-gradients", "wcag-contrast"]
+    },
+    {
+      "id": "conic-field", "name": "Conic field", "category": "Foundation fields", "status": "ready", "role": "foundation", "purpose": "Organize color around a controlled angular origin.", "topology": "radial", "weight": "foundation", "renderer": "css", "operation": "conic-field",
+      "defaults": { "originX": 50, "originY": 50, "rotation": 0, "opacity": 0.18, "color": "var(--theme-primary)", "colorB": "var(--theme-secondary)", "mask": "none" }, "parameters": { "originX": { "type": "number", "min": 0, "max": 100 }, "originY": { "type": "number", "min": 0, "max": 100 }, "rotation": { "type": "number", "min": -180, "max": 180 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "colorB": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Use tonal-radial.", "performance": { "class": "low", "budget": "One CSS conic gradient." }, "responsiveBehaviour": "Move the origin with the composition and simplify angular contrast on mobile.", "reducedMotionBehaviour": "Use a static angle.", "affinities": ["radial-rays", "grain"], "conflicts": ["tonal-radial", "atmospheric-field"], "failureModes": ["Creates a color wheel rather than a coherent field.", "Angular seam becomes an unintended focal line."], "sourceIds": ["mdn-gradients", "wcag-contrast"]
+    },
+    {
+      "id": "atmospheric-field",
+      "name": "Atmospheric field",
+      "category": "Foundation fields",
+      "status": "ready", "role": "foundation",
+      "purpose": "Balance two quiet color masses while preserving a reading zone.",
+      "topology": "organic",
+      "weight": "foundation",
+      "renderer": "css",
+      "operation": "atmospheric-field",
+      "defaults": { "originX": 42, "originY": 32, "falloff": 70, "opacity": 0.2, "color": "var(--theme-primary)", "colorB": "var(--theme-secondary)", "mask": "none" },
+      "parameters": {
+        "originX": { "type": "number", "min": 0, "max": 100, "step": 1 }, "originY": { "type": "number", "min": 0, "max": 100, "step": 1 },
+        "falloff": { "type": "number", "min": 20, "max": 100, "step": 1 }, "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 },
+        "color": { "type": "color" }, "colorB": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "top", "bottom", "safe-zone"] }
+      },
+      "fallback": "Use one tonal-radial field or a solid semantic surface.", "performance": { "class": "low", "budget": "Two CSS radial gradients; no filter animation." },
+      "responsiveBehaviour": "Rebalance both masses around the content safe zone at each composition change.", "reducedMotionBehaviour": "Static by default.",
+      "affinities": ["grain", "edge-light"], "conflicts": ["tonal-linear", "tonal-radial"],
+      "failureModes": ["Two color masses become unrelated decoration.", "Saturated fields reduce hierarchy."], "sourceIds": ["mdn-gradients", "mdn-blend", "wcag-contrast"]
+    },
+    {
+      "id": "horizon-field", "name": "Horizon field", "category": "Foundation fields", "status": "ready", "role": "foundation", "purpose": "Create a restrained horizon or ground-plane division.", "topology": "horizontal", "weight": "foundation", "renderer": "css", "operation": "horizon-field",
+      "defaults": { "position": 62, "softness": 18, "opacity": 0.2, "color": "var(--theme-primary)", "colorB": "var(--theme-canvas)", "mask": "none" }, "parameters": { "position": { "type": "number", "min": 10, "max": 90 }, "softness": { "type": "number", "min": 2, "max": 40 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "colorB": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Use tonal-linear or a solid field.", "performance": { "class": "low", "budget": "One CSS linear gradient." }, "responsiveBehaviour": "Place the horizon relative to content and media, not a fixed viewport coordinate.", "reducedMotionBehaviour": "Static by default.", "affinities": ["perspective-grid", "directional-beam", "grain"], "conflicts": ["tonal-linear"], "failureModes": ["Horizon cuts through text.", "Implies spatial depth unrelated to the block."], "sourceIds": ["mdn-gradients", "wcag-contrast"]
+    },
+    {
+      "id": "vignette-field",
+      "name": "Vignette field",
+      "category": "Foundation fields",
+      "status": "ready", "role": "post-process",
+      "purpose": "Concentrate contrast around the focal region and quieten the perimeter.",
+      "topology": "radial",
+      "weight": "supporting",
+      "renderer": "css",
+      "operation": "vignette-field",
+      "defaults": { "originX": 50, "originY": 38, "falloff": 70, "opacity": 0.2, "mask": "none" },
+      "parameters": {
+        "originX": { "type": "number", "min": 0, "max": 100, "step": 1 }, "originY": { "type": "number", "min": 0, "max": 100, "step": 1 },
+        "falloff": { "type": "number", "min": 20, "max": 100, "step": 1 }, "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 }, "mask": { "type": "select", "options": ["none"] }
+      },
+      "fallback": "Omit the vignette.", "performance": { "class": "low", "budget": "One CSS radial gradient." },
+      "responsiveBehaviour": "Recenter the clear region around the mobile content and subject.", "reducedMotionBehaviour": "Static by default.",
+      "affinities": ["focal-glow", "grain"], "conflicts": ["edge-fade"],
+      "failureModes": ["Makes the perimeter visibly dirty.", "Simulates importance without a true focal subject."], "sourceIds": ["mdn-gradients", "wcag-contrast"]
+    },
+    {
+      "id": "focal-glow",
+      "name": "Focal glow",
+      "category": "Lighting",
+      "status": "ready", "role": "lighting",
+      "purpose": "Create one restrained pool of light around the focal subject.",
+      "topology": "radial",
+      "weight": "dominant",
+      "renderer": "css",
+      "operation": "focal-glow",
+      "defaults": { "originX": 50, "originY": 38, "radius": 42, "intensity": 0.28, "color": "var(--theme-primary)", "mask": "none" },
+      "parameters": {
+        "originX": { "type": "number", "min": 0, "max": 100, "step": 1 }, "originY": { "type": "number", "min": 0, "max": 100, "step": 1 },
+        "radius": { "type": "number", "min": 10, "max": 90, "step": 1 }, "intensity": { "type": "number", "min": 0, "max": 1, "step": 0.05 },
+        "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] }
+      },
+      "fallback": "Omit the glow while preserving the foundation field.", "performance": { "class": "low", "budget": "One CSS radial gradient; animate transform or opacity only." },
+      "responsiveBehaviour": "Follow the focal subject and keep the glow out of the primary reading zone.", "reducedMotionBehaviour": "Use the same static glow without pulsing or tracking.",
+      "affinities": ["tonal-radial", "concentric-rings", "vignette-field"], "conflicts": ["ambient-bloom", "spotlight-field"],
+      "failureModes": ["Multiple glows flatten hierarchy.", "Intensity blooms behind text."], "sourceIds": ["mdn-gradients", "w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "directional-beam", "name": "Directional beam", "category": "Lighting", "status": "ready", "role": "lighting", "purpose": "Direct attention along one narrow axis of light.", "topology": "directional", "weight": "dominant", "renderer": "css", "operation": "directional-beam",
+      "defaults": { "originX": 50, "originY": 20, "rotation": 18, "width": 24, "intensity": 0.18, "color": "var(--theme-primary)", "mask": "none" }, "parameters": { "originX": { "type": "number", "min": 0, "max": 100 }, "originY": { "type": "number", "min": 0, "max": 100 }, "rotation": { "type": "number", "min": -180, "max": 180 }, "width": { "type": "number", "min": 4, "max": 80 }, "intensity": { "type": "number", "min": 0, "max": 0.6 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Use focal-glow or omit the lighting layer.", "performance": { "class": "low", "budget": "One CSS linear gradient transformed as a layer." }, "responsiveBehaviour": "Rotate and reposition the beam to preserve the subject-to-action path.", "reducedMotionBehaviour": "Keep the beam static.", "affinities": ["horizon-field", "parallel-lines", "vignette-field"], "conflicts": ["focal-glow", "edge-light"], "failureModes": ["Beam points away from the intended action.", "Hard edges resemble an accidental overlay."], "sourceIds": ["mdn-gradients", "w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "edge-light", "name": "Edge light", "category": "Lighting", "status": "ready", "role": "lighting", "purpose": "Define one surface edge with restrained reflected light.", "topology": "perimeter", "weight": "supporting", "renderer": "css", "operation": "edge-light",
+      "defaults": { "edge": "top", "size": 24, "intensity": 0.16, "color": "var(--theme-primary)", "mask": "none" }, "parameters": { "edge": { "type": "select", "options": ["top", "right", "bottom", "left"] }, "size": { "type": "number", "min": 4, "max": 60 }, "intensity": { "type": "number", "min": 0, "max": 0.5 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Use a semantic border or omit it.", "performance": { "class": "low", "budget": "One CSS linear gradient." }, "responsiveBehaviour": "Choose the edge that still describes containment after recomposition.", "reducedMotionBehaviour": "Static by default.", "affinities": ["surface-frame", "solid-field", "atmospheric-field"], "conflicts": ["directional-beam", "gradient-seam"], "failureModes": ["Every edge is lit and the hierarchy disappears.", "Light is disconnected from the scene direction."], "sourceIds": ["mdn-gradients", "wcag-contrast"]
+    },
+    {
+      "id": "color-wash", "name": "Color wash", "category": "Media treatment", "status": "ready", "role": "post-process", "purpose": "Tint a surface or media region toward one semantic brand color.", "topology": "field", "weight": "supporting", "renderer": "css", "operation": "color-wash",
+      "defaults": { "color": "var(--theme-primary)", "opacity": 0.16, "blendMode": "color", "mask": "none" }, "parameters": { "color": { "type": "color" }, "opacity": { "type": "number", "min": 0, "max": 0.8 }, "blendMode": { "type": "select", "options": ["normal", "color", "multiply", "soft-light", "overlay"] }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] } },
+      "fallback": "Omit the wash and retain original media color.", "performance": { "class": "low", "budget": "One composited CSS color layer." }, "responsiveBehaviour": "Preserve subject legibility and adjust opacity for each crop.", "reducedMotionBehaviour": "Static by default.", "affinities": ["grain", "vignette-field"], "conflicts": ["duotone", "desaturate"], "failureModes": ["Destroys meaningful media color.", "Reduces text or subject contrast."], "sourceIds": ["mdn-blend", "wcag-contrast"]
+    },
+    {
+      "id": "gradient-seam", "name": "Gradient seam", "category": "Transitions", "status": "ready", "role": "transition", "purpose": "Blend the color handoff between adjacent blocks without imposing a shape.", "topology": "horizontal", "weight": "supporting", "renderer": "css", "operation": "gradient-seam",
+      "defaults": { "edge": "bottom", "size": 20, "opacity": 1, "color": "var(--theme-canvas)", "mask": "none" }, "parameters": { "edge": { "type": "select", "options": ["top", "bottom", "left", "right"] }, "size": { "type": "number", "min": 4, "max": 50 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none"] } },
+      "fallback": "Use the normal block boundary.", "performance": { "class": "low", "budget": "One CSS gradient at a block edge." }, "responsiveBehaviour": "Keep the seam attached to the true incoming or outgoing edge.", "reducedMotionBehaviour": "Static by default.", "affinities": ["solid-field", "color-wash"], "conflicts": ["edge-light", "angled-seam"], "failureModes": ["Blends unrelated block colors into mud.", "Hides a boundary that should remain explicit."], "sourceIds": ["mdn-gradients"]
+    },
+    {
+      "id": "cartesian-grid",
+      "name": "Architectural grid",
+      "category": "Structural geometry",
+      "status": "ready", "role": "structure",
+      "purpose": "Establish measured Cartesian order and alignment tracks.",
+      "topology": "cartesian",
+      "weight": "supporting",
+      "renderer": "svg",
+      "operation": "cartesian-grid",
+      "defaults": { "spacing": 32, "majorInterval": 4, "lineWidth": 1, "opacity": 0.18, "color": "var(--theme-primary)", "rotation": 0, "mask": "radial" },
+      "parameters": {
+        "spacing": { "type": "number", "min": 8, "max": 96, "step": 1 }, "majorInterval": { "type": "number", "min": 2, "max": 8, "step": 1 },
+        "lineWidth": { "type": "number", "min": 0.25, "max": 4, "step": 0.25 }, "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 },
+        "color": { "type": "color" }, "rotation": { "type": "number", "min": -180, "max": 180, "step": 1 }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] }
+      },
+      "fallback": "Omit the grid; layout structure remains in the content grid.", "performance": { "class": "low", "budget": "Bounded SVG paths with non-scaling strokes." },
+      "responsiveBehaviour": "Increase spacing or reduce density as the surface narrows; do not squeeze the desktop grid.", "reducedMotionBehaviour": "Static by default.",
+      "affinities": ["tonal-linear", "dot-matrix", "grain"], "conflicts": ["perspective-grid", "isometric-grid"],
+      "failureModes": ["Decorative grid disagrees with the content grid.", "Line density produces moire or visual noise."], "sourceIds": ["wcag-contrast"]
+    },
+    {
+      "id": "perspective-grid",
+      "name": "Perspective field",
+      "category": "Structural geometry",
+      "status": "ready", "role": "structure",
+      "purpose": "Lead structural lines toward one controlled vanishing point.",
+      "topology": "perspective",
+      "weight": "supporting",
+      "renderer": "svg",
+      "operation": "perspective-grid",
+      "defaults": { "originX": 50, "originY": 38, "density": 10, "lineWidth": 1, "opacity": 0.18, "color": "var(--theme-primary)", "mask": "radial" },
+      "parameters": {
+        "originX": { "type": "number", "min": 0, "max": 100, "step": 1 }, "originY": { "type": "number", "min": 0, "max": 100, "step": 1 },
+        "density": { "type": "number", "min": 3, "max": 18, "step": 1 }, "lineWidth": { "type": "number", "min": 0.25, "max": 4, "step": 0.25 },
+        "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] }
+      },
+      "fallback": "Use parallel-lines or omit the structural layer.", "performance": { "class": "low", "budget": "At most 18 SVG guide paths." },
+      "responsiveBehaviour": "Move the vanishing point with the composition and lower density on mobile.", "reducedMotionBehaviour": "Use the static field; disable travel through the grid.",
+      "affinities": ["focal-glow", "vignette-field"], "conflicts": ["cartesian-grid", "concentric-rings"],
+      "failureModes": ["Vanishing point competes with the true focal subject.", "Creates false depth behind dense copy."], "sourceIds": ["w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "concentric-rings",
+      "name": "Concentric rings",
+      "category": "Structural geometry",
+      "status": "ready", "role": "structure",
+      "purpose": "Reinforce a radial focal relationship without becoming illustration.",
+      "topology": "radial",
+      "weight": "supporting",
+      "renderer": "svg",
+      "operation": "concentric-rings",
+      "defaults": { "originX": 50, "originY": 38, "density": 8, "spacing": 30, "lineWidth": 1, "opacity": 0.2, "color": "var(--theme-primary)", "mask": "radial" },
+      "parameters": {
+        "originX": { "type": "number", "min": 0, "max": 100, "step": 1 }, "originY": { "type": "number", "min": 0, "max": 100, "step": 1 },
+        "density": { "type": "number", "min": 2, "max": 12, "step": 1 }, "spacing": { "type": "number", "min": 8, "max": 96, "step": 1 },
+        "lineWidth": { "type": "number", "min": 0.25, "max": 4, "step": 0.25 }, "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 },
+        "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] }
+      },
+      "fallback": "Use one tonal-radial foundation without rings.", "performance": { "class": "low", "budget": "At most 12 SVG circles." },
+      "responsiveBehaviour": "Recenter on the subject and reduce visible rings on narrow surfaces.", "reducedMotionBehaviour": "Use static rings; disable rotation or scale loops.",
+      "affinities": ["tonal-radial", "focal-glow", "dot-matrix"], "conflicts": ["perspective-grid", "radial-rays"],
+      "failureModes": ["Rings resemble a target without semantic reason.", "Crowded rings interfere with text shapes."], "sourceIds": ["w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "radial-rays", "name": "Radial rays", "category": "Structural geometry", "status": "ready", "role": "structure", "purpose": "Organize fine guide lines around one focal origin.", "topology": "radial", "weight": "supporting", "renderer": "svg", "operation": "radial-rays",
+      "defaults": { "originX": 50, "originY": 38, "density": 12, "lineWidth": 1, "opacity": 0.14, "color": "var(--theme-primary)", "rotation": 0, "mask": "radial" }, "parameters": { "originX": { "type": "number", "min": 0, "max": 100 }, "originY": { "type": "number", "min": 0, "max": 100 }, "density": { "type": "number", "min": 4, "max": 32 }, "lineWidth": { "type": "number", "min": 0.25, "max": 4 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "rotation": { "type": "number", "min": -180, "max": 180 }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Use concentric-rings or omit the structure.", "performance": { "class": "low", "budget": "At most 32 SVG paths." }, "responsiveBehaviour": "Recenter and reduce density on narrow surfaces.", "reducedMotionBehaviour": "Use static rays.", "affinities": ["conic-field", "focal-glow"], "conflicts": ["concentric-rings", "perspective-grid"], "failureModes": ["Rays become a sunburst illustration.", "Strong lines compete with copy."], "sourceIds": ["w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "parallel-lines", "name": "Parallel lines", "category": "Structural geometry", "status": "ready", "role": "structure", "purpose": "Establish one measured directional rhythm.", "topology": "directional", "weight": "supporting", "renderer": "svg", "operation": "parallel-lines",
+      "defaults": { "spacing": 24, "lineWidth": 1, "opacity": 0.14, "color": "var(--theme-primary)", "rotation": 0, "mask": "radial" }, "parameters": { "spacing": { "type": "number", "min": 6, "max": 96 }, "lineWidth": { "type": "number", "min": 0.25, "max": 4 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "rotation": { "type": "number", "min": -180, "max": 180 }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] } },
+      "fallback": "Omit the structural layer.", "performance": { "class": "low", "budget": "Bounded SVG paths." }, "responsiveBehaviour": "Increase spacing as the region narrows and preserve the intended direction.", "reducedMotionBehaviour": "Static by default.", "affinities": ["tonal-linear", "directional-beam"], "conflicts": ["cartesian-grid", "diagonal-lines"], "failureModes": ["Lines clash with content alignment.", "Density causes moire."], "sourceIds": ["wcag-contrast"]
+    },
+    {
+      "id": "diagonal-lines", "name": "Diagonal lines", "category": "Patterns", "status": "ready", "role": "pattern", "purpose": "Add restrained directional hatching to a bounded region.", "topology": "diagonal", "weight": "supporting", "renderer": "svg", "operation": "diagonal-lines",
+      "defaults": { "spacing": 18, "lineWidth": 1, "opacity": 0.12, "color": "var(--theme-primary)", "rotation": 35, "mask": "radial" }, "parameters": { "spacing": { "type": "number", "min": 6, "max": 64 }, "lineWidth": { "type": "number", "min": 0.25, "max": 4 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "rotation": { "type": "number", "min": -80, "max": 80 }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] } },
+      "fallback": "Omit the pattern.", "performance": { "class": "low", "budget": "Bounded SVG paths." }, "responsiveBehaviour": "Reduce density and keep the direction compatible with reading flow.", "reducedMotionBehaviour": "Static by default.", "affinities": ["tonal-linear", "surface-frame"], "conflicts": ["parallel-lines", "crosshatch"], "failureModes": ["Suggests hazard striping unintentionally.", "Pattern becomes louder than content."], "sourceIds": ["wcag-contrast"]
+    },
+    {
+      "id": "wave-lines", "name": "Wave lines", "category": "Patterns", "status": "ready", "role": "pattern", "purpose": "Create an organic but ordered line rhythm across a surface.", "topology": "flow", "weight": "supporting", "renderer": "svg", "operation": "wave-lines",
+      "defaults": { "spacing": 24, "amplitude": 12, "frequency": 3, "lineWidth": 1, "opacity": 0.12, "color": "var(--theme-primary)", "mask": "radial" }, "parameters": { "spacing": { "type": "number", "min": 8, "max": 64 }, "amplitude": { "type": "number", "min": 2, "max": 40 }, "frequency": { "type": "number", "min": 1, "max": 8 }, "lineWidth": { "type": "number", "min": 0.25, "max": 4 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Use parallel-lines or omit it.", "performance": { "class": "low", "budget": "At most 30 SVG paths." }, "responsiveBehaviour": "Reduce frequency or visible lines on mobile.", "reducedMotionBehaviour": "Keep paths static.", "affinities": ["atmospheric-field", "grain"], "conflicts": ["flow-lines", "topographic-lines"], "failureModes": ["Looks illustrative without a compositional job.", "Fine curves shimmer during scroll."], "sourceIds": ["w3c-motion", "wcag-contrast"]
+    },
+    {
+      "id": "dot-matrix",
+      "name": "Dot matrix",
+      "category": "Patterns",
+      "status": "ready", "role": "pattern",
+      "purpose": "Add a measured technical halftone field tied to one axis.",
+      "topology": "cartesian",
+      "weight": "supporting",
+      "renderer": "svg",
+      "operation": "dot-matrix",
+      "defaults": { "spacing": 20, "dotSize": 1.5, "opacity": 0.16, "color": "var(--theme-primary)", "mask": "radial" },
+      "parameters": {
+        "spacing": { "type": "number", "min": 8, "max": 48, "step": 1 }, "dotSize": { "type": "number", "min": 0.5, "max": 5, "step": 0.25 },
+        "opacity": { "type": "number", "min": 0, "max": 1, "step": 0.05 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] }
+      },
+      "fallback": "Omit the pattern.", "performance": { "class": "low", "budget": "Bounded SVG dots derived from a 400 by 240 view box." },
+      "responsiveBehaviour": "Increase spacing or mask the field so dots never collapse into noise.", "reducedMotionBehaviour": "Static by default.",
+      "affinities": ["cartesian-grid", "tonal-radial", "grain"], "conflicts": ["halftone-dots", "speckle"],
+      "failureModes": ["Creates moire at small sizes.", "Reads as random decoration rather than measured structure."], "sourceIds": ["wcag-contrast"]
+    },
+    {
+      "id": "surface-frame", "name": "Surface frame", "category": "Framing", "status": "ready", "role": "structure", "purpose": "Define a bounded visual territory without introducing a content card.", "topology": "perimeter", "weight": "supporting", "renderer": "svg", "operation": "surface-frame",
+      "defaults": { "inset": 12, "radius": 18, "lineWidth": 1, "opacity": 0.3, "color": "var(--theme-border)", "mask": "none" }, "parameters": { "inset": { "type": "number", "min": 0, "max": 60 }, "radius": { "type": "number", "min": 0, "max": 80 }, "lineWidth": { "type": "number", "min": 0.25, "max": 4 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Use the container border or omit the frame.", "performance": { "class": "low", "budget": "One SVG rect." }, "responsiveBehaviour": "Reduce inset while preserving breathing room on mobile.", "reducedMotionBehaviour": "Static by default.", "affinities": ["corner-marks", "edge-light", "diagonal-lines"], "conflicts": ["cartesian-grid"], "failureModes": ["Duplicates an existing card boundary.", "Frame traps content without enough inset."], "sourceIds": ["wcag-contrast"]
+    },
+    {
+      "id": "corner-marks", "name": "Corner marks", "category": "Framing", "status": "ready", "role": "structure", "purpose": "Suggest a measured frame through four restrained corner indicators.", "topology": "perimeter", "weight": "micro", "renderer": "svg", "operation": "corner-marks",
+      "defaults": { "inset": 12, "length": 24, "lineWidth": 1, "opacity": 0.35, "color": "var(--theme-primary)", "mask": "none" }, "parameters": { "inset": { "type": "number", "min": 0, "max": 60 }, "length": { "type": "number", "min": 4, "max": 80 }, "lineWidth": { "type": "number", "min": 0.25, "max": 4 }, "opacity": { "type": "number", "min": 0, "max": 1 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial"] } },
+      "fallback": "Use surface-frame or omit framing.", "performance": { "class": "low", "budget": "Eight short SVG segments." }, "responsiveBehaviour": "Shorten marks and reduce inset on narrow surfaces.", "reducedMotionBehaviour": "Static by default.", "affinities": ["surface-frame", "dot-matrix"], "conflicts": [], "failureModes": ["Reads as a camera viewfinder unintentionally.", "Corner marks collide with controls."], "sourceIds": ["wcag-contrast"]
+    },
+    {
+      "id": "grain",
+      "name": "Film grain",
+      "category": "Material and texture",
+      "status": "ready", "role": "material",
+      "purpose": "Break digital flatness with restrained monochrome texture.",
+      "topology": "material",
+      "weight": "micro",
+      "renderer": "canvas",
+      "operation": "grain",
+      "defaults": { "seed": 17, "density": 18, "opacity": 0.08, "blendMode": "soft-light", "mask": "none" },
+      "parameters": {
+        "seed": { "type": "number", "min": 1, "max": 9999, "step": 1 }, "density": { "type": "number", "min": 2, "max": 100, "step": 1 },
+        "opacity": { "type": "number", "min": 0, "max": 0.4, "step": 0.01 }, "blendMode": { "type": "select", "options": ["normal", "soft-light", "overlay", "multiply"] }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] }
+      },
+      "fallback": "Omit the texture.", "performance": { "class": "medium", "budget": "Deterministic Canvas draw, DPR capped at 2, and particle count capped at 24000." },
+      "responsiveBehaviour": "Redraw at actual container size and keep perceived density restrained.", "reducedMotionBehaviour": "Use one deterministic static draw; never animate noise frames.",
+      "affinities": ["tonal-linear", "tonal-radial", "atmospheric-field"], "conflicts": ["speckle", "paper-fiber"],
+      "failureModes": ["Animated noise wastes power and distracts.", "High opacity makes the surface look dirty."], "sourceIds": ["mdn-canvas", "mdn-blend", "w3c-motion"]
+    },
+    {
+      "id": "speckle", "name": "Speckle texture", "category": "Material and texture", "status": "ready", "role": "material", "purpose": "Add sparse deterministic pigment-like flecks to a surface.", "topology": "material", "weight": "micro", "renderer": "canvas", "operation": "speckle",
+      "defaults": { "seed": 29, "density": 8, "minSize": 0.5, "maxSize": 2.5, "opacity": 0.1, "color": "var(--theme-text)", "blendMode": "soft-light", "mask": "none" }, "parameters": { "seed": { "type": "number", "min": 1, "max": 9999 }, "density": { "type": "number", "min": 1, "max": 40 }, "minSize": { "type": "number", "min": 0.25, "max": 4 }, "maxSize": { "type": "number", "min": 0.5, "max": 8 }, "opacity": { "type": "number", "min": 0, "max": 0.4 }, "color": { "type": "color" }, "blendMode": { "type": "select", "options": ["normal", "soft-light", "overlay", "multiply"] }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Omit the texture.", "performance": { "class": "medium", "budget": "Static deterministic Canvas draw capped at 12000 flecks and DPR 2." }, "responsiveBehaviour": "Redraw at container size and retain sparse density.", "reducedMotionBehaviour": "Never animate flecks.", "affinities": ["solid-field", "paper-fiber"], "conflicts": ["grain", "dot-matrix"], "failureModes": ["Flecks resemble dirt or compression artifacts.", "Density competes with small text."], "sourceIds": ["mdn-canvas", "w3c-motion"]
+    },
+    {
+      "id": "dither", "name": "Dither texture", "category": "Material and texture", "status": "ready", "role": "material", "purpose": "Create a controlled ordered-dot tonal transition with a deliberately digital character.", "topology": "cartesian", "weight": "supporting", "renderer": "canvas", "operation": "dither",
+      "defaults": { "cellSize": 6, "threshold": 0.52, "opacity": 0.12, "color": "var(--theme-primary)", "rotation": 0, "blendMode": "soft-light", "mask": "radial" }, "parameters": { "cellSize": { "type": "number", "min": 3, "max": 20 }, "threshold": { "type": "number", "min": 0.05, "max": 0.95 }, "opacity": { "type": "number", "min": 0, "max": 0.5 }, "color": { "type": "color" }, "rotation": { "type": "number", "min": -180, "max": 180 }, "blendMode": { "type": "select", "options": ["normal", "soft-light", "overlay", "multiply"] }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] } },
+      "fallback": "Use dot-matrix or omit the texture.", "performance": { "class": "medium", "budget": "Static Canvas cell grid capped at 18000 cells and DPR 2." }, "responsiveBehaviour": "Increase cell size on smaller or lower-density surfaces.", "reducedMotionBehaviour": "Static by definition.", "affinities": ["tonal-linear", "color-wash"], "conflicts": ["dot-matrix", "halftone-dots"], "failureModes": ["Creates moire at small cell sizes.", "Digital character conflicts with the brand theme."], "sourceIds": ["mdn-canvas", "wcag-contrast"]
+    },
+    {
+      "id": "polar-grid", "name": "Polar grid", "category": "Structural geometry", "status": "ready", "role": "structure", "purpose": "Combine sparse radial and circular guides around one meaningful origin.", "topology": "radial", "weight": "supporting", "renderer": "svg", "operation": "polar-grid",
+      "defaults": { "originX": 62, "originY": 38, "density": 8, "spacing": 32, "rotation": 0, "lineWidth": 1, "opacity": 0.12, "color": "var(--theme-primary)", "mask": "radial" }, "parameters": { "originX": { "type": "number", "min": 0, "max": 100 }, "originY": { "type": "number", "min": 0, "max": 100 }, "density": { "type": "number", "min": 2, "max": 20 }, "spacing": { "type": "number", "min": 16, "max": 72 }, "rotation": { "type": "number", "min": -180, "max": 180 }, "lineWidth": { "type": "number", "min": 0.25, "max": 4 }, "opacity": { "type": "number", "min": 0, "max": 0.5 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Use either radial-rays or concentric-rings, not both.", "performance": { "class": "low", "budget": "At most twenty bounded rays and rings in one SVG." }, "responsiveBehaviour": "Reduce density and move the origin with the focal subject.", "reducedMotionBehaviour": "Static by definition.", "affinities": ["focal-glow"], "conflicts": ["radial-rays", "concentric-rings"], "failureModes": ["Becomes a radar illustration.", "Line intersections create noise."], "sourceIds": ["desyium-contract", "wcag-contrast"]
+    },
+    {
+      "id": "checker-field", "name": "Checker field", "category": "Patterns", "status": "ready", "role": "pattern", "purpose": "Create a restrained alternating modular field for a brand that deliberately owns strict geometry.", "topology": "cartesian", "weight": "dominant", "renderer": "css", "operation": "checker-field",
+      "defaults": { "spacing": 32, "rotation": 0, "opacity": 0.06, "color": "var(--theme-primary)", "blendMode": "normal", "mask": "safe-zone" }, "parameters": { "spacing": { "type": "number", "min": 8, "max": 80 }, "rotation": { "type": "number", "min": -180, "max": 180 }, "opacity": { "type": "number", "min": 0, "max": 0.3 }, "color": { "type": "color" }, "blendMode": { "type": "select", "options": ["normal", "soft-light", "overlay", "multiply"] }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] } },
+      "fallback": "Use cartesian-grid.", "performance": { "class": "low", "budget": "One static repeating conic gradient." }, "responsiveBehaviour": "Increase cell size on narrow surfaces to avoid visual vibration.", "reducedMotionBehaviour": "Static by definition.", "affinities": ["solid-field"], "conflicts": ["cartesian-grid"], "failureModes": ["High contrast overwhelms content.", "Pattern implies racing or gaming unintentionally."], "sourceIds": ["mdn-gradients", "wcag-contrast"]
+    },
+    {
+      "id": "crosshatch", "name": "Crosshatch", "category": "Patterns", "status": "ready", "role": "pattern", "purpose": "Add two restrained intersecting hatch directions as a controlled material tone.", "topology": "diagonal", "weight": "supporting", "renderer": "svg", "operation": "crosshatch",
+      "defaults": { "spacing": 24, "rotation": 0, "lineWidth": 0.75, "opacity": 0.08, "color": "var(--theme-text)", "mask": "safe-zone" }, "parameters": { "spacing": { "type": "number", "min": 8, "max": 64 }, "rotation": { "type": "number", "min": -180, "max": 180 }, "lineWidth": { "type": "number", "min": 0.25, "max": 3 }, "opacity": { "type": "number", "min": 0, "max": 0.3 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] } },
+      "fallback": "Use diagonal-lines.", "performance": { "class": "low", "budget": "Two bounded groups with at most forty lines each." }, "responsiveBehaviour": "Increase spacing on mobile and preserve the content safe zone.", "reducedMotionBehaviour": "Static by definition.", "affinities": ["speckle"], "conflicts": ["diagonal-lines"], "failureModes": ["Looks like accidental aliasing.", "Intersections compete with type."], "sourceIds": ["desyium-contract", "wcag-contrast"]
+    },
+    {
+      "id": "isometric-grid", "name": "Isometric grid", "category": "Patterns", "status": "ready", "role": "structure", "purpose": "Establish a restrained three-axis modular plane for an intrinsically technical spatial theme.", "topology": "isometric", "weight": "supporting", "renderer": "svg", "operation": "isometric-grid",
+      "defaults": { "spacing": 36, "rotation": 0, "lineWidth": 0.75, "opacity": 0.09, "color": "var(--theme-primary)", "mask": "safe-zone" }, "parameters": { "spacing": { "type": "number", "min": 12, "max": 96 }, "rotation": { "type": "number", "min": -180, "max": 180 }, "lineWidth": { "type": "number", "min": 0.25, "max": 3 }, "opacity": { "type": "number", "min": 0, "max": 0.35 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "radial", "left", "right", "safe-zone"] } },
+      "fallback": "Use cartesian-grid.", "performance": { "class": "low", "budget": "Three bounded line groups with a shared capped line count." }, "responsiveBehaviour": "Increase spacing and mask more aggressively on mobile.", "reducedMotionBehaviour": "Static by definition.", "affinities": ["solid-field"], "conflicts": ["cartesian-grid", "perspective-grid"], "failureModes": ["Creates false 3D without a subject.", "Intersections cause noise."], "sourceIds": ["desyium-contract", "wcag-contrast"]
+    },
+    {
+      "id": "scanlines", "name": "Scanlines", "category": "Material and texture", "status": "ready", "role": "material", "purpose": "Add restrained horizontal display lines for a deliberate screen-derived character.", "topology": "horizontal", "weight": "micro", "renderer": "css", "operation": "scanlines",
+      "defaults": { "spacing": 6, "lineWidth": 1, "opacity": 0.055, "color": "var(--theme-text)", "blendMode": "soft-light", "mask": "none" }, "parameters": { "spacing": { "type": "number", "min": 3, "max": 16 }, "lineWidth": { "type": "number", "min": 0.5, "max": 3 }, "opacity": { "type": "number", "min": 0, "max": 0.2 }, "color": { "type": "color" }, "blendMode": { "type": "select", "options": ["normal", "soft-light", "overlay", "multiply"] }, "mask": { "type": "select", "options": ["none", "radial", "safe-zone"] } },
+      "fallback": "Omit the texture.", "performance": { "class": "low", "budget": "One static repeating linear gradient with a minimum three-pixel period." }, "responsiveBehaviour": "Keep the period above device-pixel shimmer thresholds.", "reducedMotionBehaviour": "Static by definition.", "affinities": ["solid-field", "color-wash"], "conflicts": ["grain"], "failureModes": ["Fine lines shimmer.", "Retro display metaphor conflicts with brand."], "sourceIds": ["mdn-gradients", "wcag-contrast"]
+    },
+    {
+      "id": "wave-seam", "name": "Wave seam", "category": "Transitions", "status": "ready", "role": "transition", "purpose": "Connect adjacent blocks with one controlled organic boundary line.", "topology": "flow", "weight": "supporting", "renderer": "svg", "operation": "wave-seam",
+      "defaults": { "position": 68, "amplitude": 12, "frequency": 2, "lineWidth": 1.5, "opacity": 0.18, "color": "var(--theme-primary)", "mask": "none" }, "parameters": { "position": { "type": "number", "min": 5, "max": 95 }, "amplitude": { "type": "number", "min": 2, "max": 40 }, "frequency": { "type": "number", "min": 1, "max": 8 }, "lineWidth": { "type": "number", "min": 0.5, "max": 6 }, "opacity": { "type": "number", "min": 0, "max": 0.6 }, "color": { "type": "color" }, "mask": { "type": "select", "options": ["none", "left", "right", "safe-zone"] } },
+      "fallback": "Use gradient-seam.", "performance": { "class": "low", "budget": "One static SVG path." }, "responsiveBehaviour": "Lower amplitude and move the boundary away from mobile reading zones.", "reducedMotionBehaviour": "Static by definition.", "affinities": ["wave-lines"], "conflicts": ["angled-seam", "gradient-seam"], "failureModes": ["Feels playful in an incompatible brand.", "Adds an unrelated curve vocabulary."], "sourceIds": ["desyium-contract", "wcag-contrast"]
+    }
+  ],
+  "candidates": [
+    { "id": "mesh-gradient-field", "name": "Mesh gradient field", "category": "Foundation fields", "status": "candidate", "role": "foundation", "purpose": "Blend several controlled color anchors into one continuous field.", "topology": "organic", "weight": "foundation", "renderer": "css", "operation": "mesh-gradient-field", "defaults": { "opacity": 0.2 }, "parameters": { "opacity": { "type": "number", "min": 0, "max": 1 } }, "fallback": "Use atmospheric-field.", "performance": { "class": "medium", "budget": "Bounded layered gradients or one shader; proof pending." }, "responsiveBehaviour": "Move anchors around the content safe zone.", "reducedMotionBehaviour": "Use a static field.", "affinities": ["grain"], "conflicts": ["atmospheric-field"], "failureModes": ["Uncontrolled anchors create muddy color.", "Too many masses erase hierarchy."], "sourceIds": ["mdn-gradients"] },
+    { "id": "ambient-bloom", "name": "Ambient bloom", "category": "Lighting", "status": "candidate", "role": "lighting", "purpose": "Add broad diffused light without a hard focal center.", "topology": "organic", "weight": "supporting", "renderer": "svg-filter", "operation": "soft-bloom", "defaults": { "intensity": 0.15 }, "parameters": { "intensity": { "type": "number", "min": 0, "max": 0.5 } }, "fallback": "Use focal-glow at a large radius.", "performance": { "class": "medium", "budget": "One bounded filter region; browser proof pending." }, "responsiveBehaviour": "Preserve the reading safe zone.", "reducedMotionBehaviour": "Static bloom.", "affinities": ["atmospheric-field"], "conflicts": ["focal-glow"], "failureModes": ["Everything appears equally illuminated.", "Blur expands beyond its intended region."], "sourceIds": ["mdn-svg-filter"] },
+    { "id": "spotlight-field", "name": "Spotlight field", "category": "Lighting", "status": "candidate", "role": "lighting", "purpose": "Model a more directional pool of light with controllable edge softness.", "topology": "directional", "weight": "dominant", "renderer": "svg-filter", "operation": "spotlight-field", "defaults": { "intensity": 0.2 }, "parameters": { "intensity": { "type": "number", "min": 0, "max": 0.7 } }, "fallback": "Use focal-glow.", "performance": { "class": "medium", "budget": "One bounded filter graph; proof pending." }, "responsiveBehaviour": "Track the focal subject.", "reducedMotionBehaviour": "Static spotlight.", "affinities": ["vignette-field"], "conflicts": ["focal-glow", "directional-beam"], "failureModes": ["Artificial stage-light appearance.", "Light falls behind copy."], "sourceIds": ["mdn-svg-filter"] },
+    { "id": "contour-lines", "name": "Contour lines", "category": "Structural geometry", "status": "candidate", "role": "structure", "purpose": "Describe nested irregular levels around one or more masses.", "topology": "organic", "weight": "supporting", "renderer": "canvas", "operation": "contour-lines", "defaults": { "density": 8 }, "parameters": { "density": { "type": "number", "min": 2, "max": 20 } }, "fallback": "Use concentric-rings.", "performance": { "class": "medium", "budget": "Deterministic static paths; algorithm proof pending." }, "responsiveBehaviour": "Regenerate contours for the actual surface.", "reducedMotionBehaviour": "Static contours only.", "affinities": ["atmospheric-field"], "conflicts": ["topographic-lines"], "failureModes": ["Looks like a map without meaning.", "Complex intersections distract."], "sourceIds": ["mdn-canvas"] },
+    { "id": "flow-lines", "name": "Flow field lines", "category": "Procedural Canvas", "status": "candidate", "role": "structure", "purpose": "Reveal a deterministic directional field through sparse streamlines.", "topology": "flow", "weight": "supporting", "renderer": "canvas", "operation": "flow-field-lines", "defaults": { "density": 12 }, "parameters": { "density": { "type": "number", "min": 2, "max": 30 } }, "fallback": "Use wave-lines.", "performance": { "class": "high", "budget": "Static generation with capped paths; visibility and timing proof pending." }, "responsiveBehaviour": "Regenerate field around the composition.", "reducedMotionBehaviour": "Never advect particles; use static lines.", "affinities": ["atmospheric-field"], "conflicts": ["wave-lines"], "failureModes": ["Dense field resembles hair.", "Animation consumes power without meaning."], "sourceIds": ["mdn-canvas", "w3c-motion"] },
+    { "id": "halftone-dots", "name": "Halftone dots", "category": "Patterns", "status": "candidate", "role": "pattern", "purpose": "Vary dot size across a tonal field for a print-derived treatment.", "topology": "cartesian", "weight": "supporting", "renderer": "canvas", "operation": "halftone-dots", "defaults": { "cellSize": 8 }, "parameters": { "cellSize": { "type": "number", "min": 4, "max": 24 } }, "fallback": "Use dot-matrix.", "performance": { "class": "medium", "budget": "Static capped cell grid; proof pending." }, "responsiveBehaviour": "Increase cell size on narrow surfaces.", "reducedMotionBehaviour": "Static pattern.", "affinities": ["color-wash"], "conflicts": ["dot-matrix", "dither"], "failureModes": ["Moire at small scales.", "Retro print style conflicts with brand."], "sourceIds": ["mdn-canvas"] },
+    { "id": "topographic-lines", "name": "Topographic lines", "category": "Patterns", "status": "candidate", "role": "pattern", "purpose": "Use nested organic lines as a controlled map-like brand motif.", "topology": "organic", "weight": "supporting", "renderer": "canvas", "operation": "topographic-lines", "defaults": { "density": 10 }, "parameters": { "density": { "type": "number", "min": 3, "max": 24 } }, "fallback": "Use contour-lines or concentric-rings.", "performance": { "class": "medium", "budget": "Deterministic static paths; implementation pending." }, "responsiveBehaviour": "Regenerate around safe zones.", "reducedMotionBehaviour": "Static lines.", "affinities": ["atmospheric-field"], "conflicts": ["contour-lines", "wave-lines"], "failureModes": ["Map metaphor is inappropriate.", "Lines become noisy behind text."], "sourceIds": ["mdn-canvas"] },
+    { "id": "paper-fiber", "name": "Paper fiber", "category": "Material and texture", "status": "candidate", "role": "material", "purpose": "Suggest restrained fibrous paper character through sparse short strands.", "topology": "material", "weight": "micro", "renderer": "canvas", "operation": "paper-fiber", "defaults": { "density": 8 }, "parameters": { "density": { "type": "number", "min": 1, "max": 30 } }, "fallback": "Use speckle or omit texture.", "performance": { "class": "medium", "budget": "Static capped strokes; implementation pending." }, "responsiveBehaviour": "Maintain sparse perceived density.", "reducedMotionBehaviour": "Static texture.", "affinities": ["speckle"], "conflicts": ["grain"], "failureModes": ["Looks dirty rather than tactile.", "Inappropriate for a precise digital brand."], "sourceIds": ["mdn-canvas"] },
+    { "id": "brushed-lines", "name": "Brushed lines", "category": "Material and texture", "status": "candidate", "role": "material", "purpose": "Suggest one directional brushed material through irregular fine strokes.", "topology": "directional", "weight": "micro", "renderer": "canvas", "operation": "brushed-lines", "defaults": { "density": 12 }, "parameters": { "density": { "type": "number", "min": 2, "max": 30 } }, "fallback": "Use parallel-lines at very low opacity.", "performance": { "class": "medium", "budget": "Static capped strokes; implementation pending." }, "responsiveBehaviour": "Preserve direction and reduce stroke count.", "reducedMotionBehaviour": "Static texture.", "affinities": ["tonal-linear"], "conflicts": ["parallel-lines"], "failureModes": ["Looks scratched rather than brushed.", "Material metaphor is unearned."], "sourceIds": ["mdn-canvas"] },
+    { "id": "edge-fade", "name": "Edge fade", "category": "Masking", "status": "candidate", "role": "post-process", "purpose": "Fade one or more surface edges without changing the underlying operation.", "topology": "perimeter", "weight": "supporting", "renderer": "css", "operation": "edge-fade", "defaults": { "size": 20 }, "parameters": { "size": { "type": "number", "min": 2, "max": 50 } }, "fallback": "Use an existing layer mask option.", "performance": { "class": "low", "budget": "One CSS mask; standalone implementation pending." }, "responsiveBehaviour": "Attach fades to true content boundaries.", "reducedMotionBehaviour": "Static mask.", "affinities": ["parallel-lines", "dot-matrix"], "conflicts": ["vignette-field"], "failureModes": ["Hides meaningful edges.", "Multiple masks make content appear washed out."], "sourceIds": ["mdn-mask"] },
+    { "id": "spotlight-mask", "name": "Spotlight mask", "category": "Masking", "status": "candidate", "role": "post-process", "purpose": "Reveal a controlled elliptical region of another primitive.", "topology": "radial", "weight": "supporting", "renderer": "css", "operation": "spotlight-mask", "defaults": { "radius": 40 }, "parameters": { "radius": { "type": "number", "min": 10, "max": 90 } }, "fallback": "Use the built-in radial mask option.", "performance": { "class": "low", "budget": "One CSS mask; standalone implementation pending." }, "responsiveBehaviour": "Follow the focal subject.", "reducedMotionBehaviour": "Static mask.", "affinities": ["cartesian-grid", "dot-matrix"], "conflicts": ["edge-fade"], "failureModes": ["Reveal center is unrelated to content.", "Hard falloff looks cut out."], "sourceIds": ["mdn-mask"] },
+    { "id": "angled-seam", "name": "Angled seam", "category": "Transitions", "status": "candidate", "role": "transition", "purpose": "Connect adjacent blocks with one restrained angled boundary.", "topology": "diagonal", "weight": "supporting", "renderer": "css", "operation": "angled-seam", "defaults": { "angle": 4 }, "parameters": { "angle": { "type": "number", "min": -16, "max": 16 } }, "fallback": "Use gradient-seam or a normal boundary.", "performance": { "class": "low", "budget": "One clip path; implementation pending." }, "responsiveBehaviour": "Reduce depth on mobile and preserve reading order.", "reducedMotionBehaviour": "Static shape.", "affinities": ["tonal-linear"], "conflicts": ["gradient-seam", "wave-seam"], "failureModes": ["Creates wasted vertical space.", "Angle fights the page composition."], "sourceIds": ["mdn-clip"] },
+    { "id": "mask-reveal", "name": "Mask reveal", "category": "Transitions", "status": "candidate", "role": "transition", "purpose": "Reveal a visual layer through an explicit mask progression.", "topology": "directional", "weight": "dominant", "renderer": "css", "operation": "mask-reveal", "defaults": { "progress": 1 }, "parameters": { "progress": { "type": "number", "min": 0, "max": 1 } }, "fallback": "Render the fully revealed static layer.", "performance": { "class": "medium", "budget": "Animate mask or transform only after browser proof." }, "responsiveBehaviour": "Recompose the reveal direction with reading order.", "reducedMotionBehaviour": "Render the final static state.", "affinities": ["color-wash"], "conflicts": ["line-wipe", "iris-reveal"], "failureModes": ["Hides required content before script runs.", "Reveal has no narrative trigger."], "sourceIds": ["mdn-mask", "w3c-motion", "gsap-timeline"] },
+    { "id": "duotone", "name": "Duotone", "category": "Media treatment", "status": "candidate", "role": "post-process", "purpose": "Map media luminance into two controlled brand colors.", "topology": "field", "weight": "dominant", "renderer": "svg-filter", "operation": "duotone", "defaults": { "intensity": 1 }, "parameters": { "intensity": { "type": "number", "min": 0, "max": 1 } }, "fallback": "Use color-wash.", "performance": { "class": "medium", "budget": "One filter graph; cross-browser media proof pending." }, "responsiveBehaviour": "Retest contrast for every media crop.", "reducedMotionBehaviour": "Static treatment.", "affinities": ["grain"], "conflicts": ["color-wash", "desaturate"], "failureModes": ["Destroys meaningful source colors.", "Faces or products become unnatural."], "sourceIds": ["mdn-svg-filter", "wcag-contrast"] },
+    { "id": "desaturate", "name": "Desaturate", "category": "Media treatment", "status": "candidate", "role": "post-process", "purpose": "Reduce media saturation to support a restrained brand hierarchy.", "topology": "field", "weight": "supporting", "renderer": "css", "operation": "desaturate", "defaults": { "amount": 0.7 }, "parameters": { "amount": { "type": "number", "min": 0, "max": 1 } }, "fallback": "Use untreated media.", "performance": { "class": "low", "budget": "One CSS filter; implementation pending." }, "responsiveBehaviour": "Retest important color meaning in every crop.", "reducedMotionBehaviour": "Static treatment.", "affinities": ["color-wash"], "conflicts": ["duotone"], "failureModes": ["Removes semantic status or product color.", "Makes all imagery emotionally flat."], "sourceIds": ["wcag-contrast"] },
+    { "id": "blur-field", "name": "Blur field", "category": "Post-process", "status": "candidate", "role": "post-process", "purpose": "Apply bounded spatial softness to subordinate an existing layer.", "topology": "field", "weight": "supporting", "renderer": "css", "operation": "blur-field", "defaults": { "radius": 8 }, "parameters": { "radius": { "type": "number", "min": 0, "max": 30 } }, "fallback": "Use the unblurred layer at lower opacity.", "performance": { "class": "medium", "budget": "Bounded static filter; implementation pending." }, "responsiveBehaviour": "Avoid blur over content and limit filter area.", "reducedMotionBehaviour": "Static blur.", "affinities": ["atmospheric-field"], "conflicts": ["grain"], "failureModes": ["Large blur region hurts rendering performance.", "Softness destroys visual clarity."], "sourceIds": ["mdn-svg-filter"] },
+    { "id": "channel-split", "name": "Channel split", "category": "Post-process", "status": "candidate", "role": "post-process", "purpose": "Offset color channels slightly for a controlled signal-distortion accent.", "topology": "directional", "weight": "dominant", "renderer": "svg-filter", "operation": "channel-split", "defaults": { "offset": 2 }, "parameters": { "offset": { "type": "number", "min": 0, "max": 12 } }, "fallback": "Render the unsplit source.", "performance": { "class": "medium", "budget": "One bounded filter graph; browser proof pending." }, "responsiveBehaviour": "Lower offset on small text and compact media.", "reducedMotionBehaviour": "Static minimal offset or none.", "affinities": ["scanlines"], "conflicts": ["chromatic-fringe"], "failureModes": ["Reduces legibility.", "Generic glitch styling replaces brand meaning."], "sourceIds": ["mdn-svg-filter", "wcag-contrast"] },
+    { "id": "turbulence-field", "name": "Turbulence field", "category": "SVG filters", "status": "candidate", "role": "material", "purpose": "Generate a reusable procedural noise map for masks and displacement.", "topology": "organic", "weight": "supporting", "renderer": "svg-filter", "operation": "turbulence-field", "defaults": { "frequency": 0.02 }, "parameters": { "frequency": { "type": "number", "min": 0.001, "max": 0.2 } }, "fallback": "Use static grain or omit the noise map.", "performance": { "class": "high", "budget": "Bounded filter region; device and browser proof pending." }, "responsiveBehaviour": "Tune frequency to surface scale.", "reducedMotionBehaviour": "Freeze seed and time.", "affinities": ["displacement-map"], "conflicts": ["grain"], "failureModes": ["Expensive full-surface filter.", "Noise is used without a material or mask job."], "sourceIds": ["mdn-svg-filter", "w3c-motion"] },
+    { "id": "displacement-map", "name": "Displacement map", "category": "SVG filters", "status": "candidate", "role": "post-process", "purpose": "Distort an existing source through a controlled map and bounded scale.", "topology": "organic", "weight": "dominant", "renderer": "svg-filter", "operation": "displacement-map", "defaults": { "scale": 8 }, "parameters": { "scale": { "type": "number", "min": 0, "max": 40 } }, "fallback": "Render the undistorted source.", "performance": { "class": "high", "budget": "One bounded filter chain; proof pending." }, "responsiveBehaviour": "Reduce scale on compact content.", "reducedMotionBehaviour": "Use static low displacement or none.", "affinities": ["turbulence-field"], "conflicts": ["blur-field"], "failureModes": ["Text and controls are distorted.", "Filter bounds clip the source."], "sourceIds": ["mdn-svg-filter", "w3c-motion"] },
+    { "id": "particle-dust", "name": "Particle dust", "category": "Procedural Canvas", "status": "candidate", "role": "material", "purpose": "Place sparse depth-like dust motes around a media or focal subject.", "topology": "spatial", "weight": "micro", "renderer": "canvas", "operation": "particle-dust", "defaults": { "count": 40 }, "parameters": { "count": { "type": "number", "min": 4, "max": 160 } }, "fallback": "Use static speckle or omit particles.", "performance": { "class": "medium", "budget": "Capped particles, visibility pause, and DPR cap; runtime pending." }, "responsiveBehaviour": "Reduce count and avoid content safe zones.", "reducedMotionBehaviour": "Use static particles or omit them.", "affinities": ["focal-glow"], "conflicts": ["speckle"], "failureModes": ["Particles resemble dirt.", "Continuous motion distracts from action."], "sourceIds": ["mdn-canvas", "w3c-motion"] },
+    { "id": "shader-gradient-field", "name": "Shader gradient field", "category": "WebGL shader fields", "status": "planned", "role": "foundation", "purpose": "Render a GPU gradient field when CSS cannot express the required controlled interpolation.", "topology": "organic", "weight": "foundation", "renderer": "webgl", "operation": "shader-gradient-field", "defaults": { "intensity": 0.2 }, "parameters": { "intensity": { "type": "number", "min": 0, "max": 1 } }, "fallback": "Use atmospheric-field or mesh-gradient-field.", "performance": { "class": "high", "budget": "Context lifecycle, DPR cap, visibility pause, and fallback required." }, "responsiveBehaviour": "Update uniforms for actual bounds and safe zones.", "reducedMotionBehaviour": "Freeze time uniform or use CSS fallback.", "affinities": ["grain"], "conflicts": ["atmospheric-field"], "failureModes": ["WebGL is used where CSS is sufficient.", "Context loss leaves an empty surface."], "sourceIds": ["three-shader", "w3c-motion"] },
+    { "id": "fluid-displacement", "name": "Fluid displacement", "category": "WebGL shader fields", "status": "planned", "role": "post-process", "purpose": "Apply a bounded fluid-like displacement to media or color fields.", "topology": "flow", "weight": "dominant", "renderer": "webgl", "operation": "fluid-displacement", "defaults": { "intensity": 0.1 }, "parameters": { "intensity": { "type": "number", "min": 0, "max": 0.5 } }, "fallback": "Render the source without displacement.", "performance": { "class": "high", "budget": "GPU pass with context loss, pause, cleanup, and fallback contracts." }, "responsiveBehaviour": "Lower intensity and resolution on compact or constrained devices.", "reducedMotionBehaviour": "Freeze the simulation or use fallback.", "affinities": ["shader-gradient-field"], "conflicts": ["displacement-map"], "failureModes": ["Simulation consumes resources offscreen.", "Distortion harms content comprehension."], "sourceIds": ["three-shader", "w3c-motion"] },
+    { "id": "volumetric-beam", "name": "Volumetric beam", "category": "WebGL shader fields", "status": "planned", "role": "lighting", "purpose": "Model depth-aware light volume around a spatial subject.", "topology": "spatial", "weight": "dominant", "renderer": "webgl", "operation": "volumetric-beam", "defaults": { "intensity": 0.2 }, "parameters": { "intensity": { "type": "number", "min": 0, "max": 0.8 } }, "fallback": "Use directional-beam.", "performance": { "class": "high", "budget": "GPU effect with resolution scaling and static fallback." }, "responsiveBehaviour": "Reframe beam with the spatial subject.", "reducedMotionBehaviour": "Use a static CSS beam fallback.", "affinities": ["particle-volume"], "conflicts": ["directional-beam"], "failureModes": ["Expensive light without a 3D subject.", "Bloom obscures controls."], "sourceIds": ["three-shader", "w3c-motion"] },
+    { "id": "refractive-surface", "name": "Refractive surface", "category": "Three.js spatial", "status": "planned", "role": "post-process", "purpose": "Create one brand-controlled transparent or refractive spatial object.", "topology": "spatial", "weight": "dominant", "renderer": "three", "operation": "refractive-surface", "defaults": { "opacity": 0.7 }, "parameters": { "opacity": { "type": "number", "min": 0, "max": 1 } }, "fallback": "Use a static transparent media asset or omit it.", "performance": { "class": "high", "budget": "Capped geometry, texture, DPR, visibility, disposal, and fallback." }, "responsiveBehaviour": "Reframe or replace with static media on mobile.", "reducedMotionBehaviour": "Freeze camera and object or use fallback.", "affinities": ["volumetric-beam"], "conflicts": ["color-wash"], "failureModes": ["Generic glass object has no brand meaning.", "Refraction destroys content readability."], "sourceIds": ["three-material", "w3c-motion"] },
+    { "id": "particle-volume", "name": "Particle volume", "category": "Three.js spatial", "status": "planned", "role": "material", "purpose": "Place a sparse depth-aware particle field around a spatial focal object.", "topology": "spatial", "weight": "supporting", "renderer": "three", "operation": "particle-volume", "defaults": { "count": 300 }, "parameters": { "count": { "type": "number", "min": 20, "max": 1200 } }, "fallback": "Use particle-dust or static speckle.", "performance": { "class": "high", "budget": "Instanced/buffer geometry, capped count, pause, and disposal required." }, "responsiveBehaviour": "Reduce count or replace on mobile.", "reducedMotionBehaviour": "Freeze particles or use a static fallback.", "affinities": ["volumetric-beam"], "conflicts": ["particle-dust"], "failureModes": ["Particles run offscreen.", "Depth clutter hides the subject."], "sourceIds": ["three-material", "w3c-motion"] },
+    { "id": "wireframe-object", "name": "Wireframe object", "category": "Three.js spatial", "status": "planned", "role": "structure", "purpose": "Express one meaningful spatial form through brand-controlled wire geometry.", "topology": "spatial", "weight": "dominant", "renderer": "three", "operation": "wireframe-object", "defaults": { "opacity": 0.3 }, "parameters": { "opacity": { "type": "number", "min": 0, "max": 1 } }, "fallback": "Use a static SVG or image of the object.", "performance": { "class": "high", "budget": "Capped geometry, visibility pause, and disposal required." }, "responsiveBehaviour": "Reframe or use a simplified static asset.", "reducedMotionBehaviour": "Freeze rotation and camera.", "affinities": ["spatial-grid"], "conflicts": ["refractive-surface"], "failureModes": ["Decorative 3D object lacks relevance.", "Fine wires alias and shimmer."], "sourceIds": ["three-material", "w3c-motion"] },
+    { "id": "spatial-grid", "name": "Spatial grid", "category": "Three.js spatial", "status": "planned", "role": "structure", "purpose": "Establish a bounded three-dimensional reference plane for a real spatial subject.", "topology": "spatial", "weight": "supporting", "renderer": "three", "operation": "spatial-grid", "defaults": { "spacing": 1 }, "parameters": { "spacing": { "type": "number", "min": 0.2, "max": 10 } }, "fallback": "Use perspective-grid.", "performance": { "class": "high", "budget": "Capped line geometry, DPR, visibility, and disposal required." }, "responsiveBehaviour": "Reframe or replace with the SVG perspective grid.", "reducedMotionBehaviour": "Freeze camera or use fallback.", "affinities": ["wireframe-object"], "conflicts": ["perspective-grid"], "failureModes": ["Grid exists without a spatial subject.", "Line density aliases."], "sourceIds": ["three-material", "w3c-motion"] }
+  ]
+}

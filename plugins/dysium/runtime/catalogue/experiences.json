@@ -1,0 +1,1201 @@
+{
+  "schemaVersion": 2,
+  "engines": [
+    {
+      "id": "gsap",
+      "role": "Primary DOM, SVG, canvas-value, scroll, and Three.js-property orchestrator."
+    },
+    {
+      "id": "three",
+      "role": "Spatial renderer; GSAP owns choreography while Three.js owns scene resources and rendering."
+    },
+    {
+      "id": "anime",
+      "role": "Optional bounded adapter for a host already standardized on anime.js; never a competing page-wide owner."
+    },
+    {
+      "id": "theatre",
+      "role": "Authoring-only keyframe editor. @theatre/core (Apache-2.0) holds an exported sequence state that GSAP plays; @theatre/studio (AGPL-3.0-only) is the editor and must never reach production output. Candidate until the licence boundary and its bundle check are decided."
+    }
+  ],
+  "categories": [
+    {
+      "id": "element",
+      "scope": "single element or text node",
+      "selectionRule": "Use for one semantic element whose final state remains readable without motion.",
+      "compositionRole": "accent"
+    },
+    {
+      "id": "block",
+      "scope": "one block or bounded component set",
+      "selectionRule": "Use when a complete block needs one entrance, response, or state treatment.",
+      "compositionRole": "section-owner"
+    },
+    {
+      "id": "multi-block",
+      "scope": "ordered neighbouring blocks",
+      "selectionRule": "Use when several blocks form one chapter or continuity sequence.",
+      "compositionRole": "chapter-owner"
+    },
+    {
+      "id": "scroll",
+      "scope": "scroll-driven progress",
+      "selectionRule": "Use when viewport progress is the interaction input and the page still reads in document order.",
+      "compositionRole": "timeline-owner"
+    },
+    {
+      "id": "hover",
+      "scope": "pointer or focus response",
+      "selectionRule": "Use only when keyboard, touch, and reduced-motion alternatives remain complete.",
+      "compositionRole": "micro-interaction"
+    },
+    {
+      "id": "advanced",
+      "scope": "specialized SVG, comparison, inspection, or adapter effect",
+      "selectionRule": "Use when the effect has authored geometry or input rules that normal components cannot express.",
+      "compositionRole": "specialist"
+    },
+    {
+      "id": "spatial",
+      "scope": "3D, WebGL, or Three.js scene",
+      "selectionRule": "Use only when the spatial form is a meaningful product, place, or brand mechanism and a semantic fallback is present.",
+      "compositionRole": "signature-renderer"
+    }
+  ],
+  "compositionRules": [
+    {
+      "id": "one-page-owner",
+      "rule": "Only one multi-block, scroll, or spatial experience may own a page-level narrative region unless a page plan declares separate regions.",
+      "appliesTo": [
+        "multi-block",
+        "scroll",
+        "spatial"
+      ],
+      "proof": "page plan shows region boundaries and teardown scopes"
+    },
+    {
+      "id": "micro-after-owner",
+      "rule": "Element and hover effects may compose inside a block-owned or scroll-owned experience only when they do not change layout, focus order, or semantic state.",
+      "appliesTo": [
+        "element",
+        "hover",
+        "block",
+        "scroll"
+      ],
+      "proof": "focus, reduced motion, and cleanup remain independent"
+    },
+    {
+      "id": "fallback-chain",
+      "rule": "Every composed stack keeps a complete static fallback before any animation, input observer, or renderer initializes.",
+      "appliesTo": [
+        "element",
+        "block",
+        "multi-block",
+        "scroll",
+        "hover",
+        "advanced",
+        "spatial"
+      ],
+      "proof": "static, reduced-motion, and unavailable-engine states are documented"
+    },
+    {
+      "id": "teardown-boundary",
+      "rule": "Each experience declares its own cleanup boundary and cannot depend on another experience's teardown to restore semantic state.",
+      "appliesTo": [
+        "element",
+        "block",
+        "multi-block",
+        "scroll",
+        "hover",
+        "advanced",
+        "spatial"
+      ],
+      "proof": "mount/unmount proof names each owner"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "core-tween",
+      "plugin": null,
+      "family": "core",
+      "jobs": [
+        "animate DOM, SVG, canvas values, JavaScript objects, and Three.js properties",
+        "sequence repeat/yoyo/callback states"
+      ],
+      "selectWhen": "A property must change over time.",
+      "avoidWhen": "A CSS state change is sufficient and carries no choreography.",
+      "registration": "Built into GSAP core.",
+      "motionOff": "Set the final semantic state immediately."
+    },
+    {
+      "id": "timeline",
+      "plugin": null,
+      "family": "core",
+      "jobs": [
+        "sequence labeled beats",
+        "coordinate DOM and spatial state"
+      ],
+      "selectWhen": "Several dependent changes form one narrative beat.",
+      "avoidWhen": "One independent tween is enough.",
+      "registration": "Built into GSAP core.",
+      "motionOff": "Apply the final labeled state."
+    },
+    {
+      "id": "css-attributes",
+      "plugin": "CSSPlugin|AttrPlugin",
+      "family": "core",
+      "jobs": [
+        "transform, opacity, color, CSS variables",
+        "SVG and DOM attributes"
+      ],
+      "selectWhen": "Visual properties or attributes carry the state.",
+      "avoidWhen": "Layout can settle without animation.",
+      "registration": "Core plugins; no separate import required.",
+      "motionOff": "Preserve readable styles and attributes."
+    },
+    {
+      "id": "modifiers-snap",
+      "plugin": "ModifiersPlugin|SnapPlugin",
+      "family": "core",
+      "jobs": [
+        "constrain values",
+        "loop or snap numeric motion"
+      ],
+      "selectWhen": "Motion needs bounded or stepped values.",
+      "avoidWhen": "Snapping would fight user input.",
+      "registration": "Core plugins; no separate import required.",
+      "motionOff": "Use the nearest final value."
+    },
+    {
+      "id": "custom-ease",
+      "plugin": "CustomEase",
+      "family": "timing",
+      "jobs": [
+        "encode brand motion character",
+        "share named timing curves"
+      ],
+      "selectWhen": "Brand motion cannot be represented by a standard ease.",
+      "avoidWhen": "A standard power/expo/back ease already expresses the brand.",
+      "registration": "Import from gsap/CustomEase and registerPlugin.",
+      "motionOff": "Timing is irrelevant when movement is removed."
+    },
+    {
+      "id": "ease-pack",
+      "plugin": "EasePack",
+      "family": "timing",
+      "jobs": [
+        "rough, stepped, slow, expo-scale timing"
+      ],
+      "selectWhen": "The brand calls for a controlled nonstandard timing texture.",
+      "avoidWhen": "Novel easing becomes the focal idea without meaning.",
+      "registration": "Import required for specialized eases.",
+      "motionOff": "Remove oscillation and spatial travel."
+    },
+    {
+      "id": "scroll-trigger",
+      "plugin": "ScrollTrigger",
+      "family": "scroll",
+      "jobs": [
+        "viewport entrances",
+        "scrub, pin, snap, progress, callbacks"
+      ],
+      "selectWhen": "Scroll position legitimately owns a narrative state.",
+      "avoidWhen": "Pinning delays access or the content must be scanned immediately.",
+      "registration": "Import from gsap/ScrollTrigger and registerPlugin.",
+      "motionOff": "Normal document flow with final visible states."
+    },
+    {
+      "id": "scroll-smoother",
+      "plugin": "ScrollSmoother",
+      "family": "scroll",
+      "jobs": [
+        "smooth native-scroll choreography",
+        "bounded speed and lag effects"
+      ],
+      "selectWhen": "The entire project deliberately adopts one smooth-scroll owner.",
+      "avoidWhen": "Operational interfaces, nested scrollers, accessibility/performance risk, or another scroll owner exists.",
+      "registration": "Import ScrollTrigger and ScrollSmoother; register both once at the app boundary.",
+      "motionOff": "Native scrolling."
+    },
+    {
+      "id": "scroll-to",
+      "plugin": "ScrollToPlugin",
+      "family": "scroll",
+      "jobs": [
+        "programmatic navigation to semantic targets"
+      ],
+      "selectWhen": "A control moves focus/viewport to a known station.",
+      "avoidWhen": "Native anchor behavior is sufficient.",
+      "registration": "Import from gsap/ScrollToPlugin and registerPlugin.",
+      "motionOff": "Jump and focus immediately."
+    },
+    {
+      "id": "observer",
+      "plugin": "Observer",
+      "family": "input",
+      "jobs": [
+        "normalize pointer, wheel, touch, and scroll intent",
+        "bounded gesture response"
+      ],
+      "selectWhen": "A signature interaction needs normalized local input.",
+      "avoidWhen": "It would replace expected navigation or scrolling.",
+      "registration": "Import from gsap/Observer and registerPlugin.",
+      "motionOff": "Static or direct-control alternative."
+    },
+    {
+      "id": "draggable",
+      "plugin": "Draggable",
+      "family": "input",
+      "jobs": [
+        "drag, throw, snap, bounded manipulation"
+      ],
+      "selectWhen": "Direct manipulation is the task or clearly improves comparison/exploration.",
+      "avoidWhen": "The interaction is decorative or lacks keyboard alternatives.",
+      "registration": "Import Draggable; pair with Inertia when throwing is selected.",
+      "motionOff": "Keyboard/button controls set discrete states."
+    },
+    {
+      "id": "inertia",
+      "plugin": "InertiaPlugin",
+      "family": "physics",
+      "jobs": [
+        "velocity-aware continuation",
+        "natural throw and settling"
+      ],
+      "selectWhen": "A direct-manipulation object needs momentum.",
+      "avoidWhen": "Momentum reduces control or predictability.",
+      "registration": "Import InertiaPlugin and registerPlugin.",
+      "motionOff": "Immediate bounded settlement."
+    },
+    {
+      "id": "physics",
+      "plugin": "Physics2DPlugin|PhysicsPropsPlugin",
+      "family": "physics",
+      "jobs": [
+        "ballistic and force-like property motion"
+      ],
+      "selectWhen": "The brand/subject has a physical mechanism and the motion communicates it.",
+      "avoidWhen": "Physics is generic spectacle.",
+      "registration": "Import the selected physics plugin and registerPlugin.",
+      "motionOff": "Static final arrangement."
+    },
+    {
+      "id": "flip",
+      "plugin": "Flip",
+      "family": "layout",
+      "jobs": [
+        "preserve object continuity across reorder, filter, expand, and route state"
+      ],
+      "selectWhen": "The same semantic objects change layout.",
+      "avoidWhen": "Objects are unrelated or stable IDs are unavailable.",
+      "registration": "Import from gsap/Flip and registerPlugin.",
+      "motionOff": "Apply final layout immediately."
+    },
+    {
+      "id": "motion-path",
+      "plugin": "MotionPathPlugin",
+      "family": "svg",
+      "jobs": [
+        "move an object along an authored path",
+        "align and auto-rotate along flow"
+      ],
+      "selectWhen": "A path represents actual sequence, route, or mechanism.",
+      "avoidWhen": "The path is ornamental.",
+      "registration": "Import from gsap/MotionPathPlugin and registerPlugin.",
+      "motionOff": "Show complete path and destination state."
+    },
+    {
+      "id": "draw-svg",
+      "plugin": "DrawSVGPlugin",
+      "family": "svg",
+      "jobs": [
+        "reveal SVG strokes and diagrams"
+      ],
+      "selectWhen": "Stroke construction explains sequence or form.",
+      "avoidWhen": "The full diagram must be scanned immediately.",
+      "registration": "Import from gsap/DrawSVGPlugin and registerPlugin.",
+      "motionOff": "Show complete strokes."
+    },
+    {
+      "id": "morph-svg",
+      "plugin": "MorphSVGPlugin",
+      "family": "svg",
+      "jobs": [
+        "morph compatible authored shapes",
+        "express state transformation"
+      ],
+      "selectWhen": "One semantic object genuinely becomes another state.",
+      "avoidWhen": "Unrelated icons/shapes morph for novelty.",
+      "registration": "Import from gsap/MorphSVGPlugin and registerPlugin.",
+      "motionOff": "Swap to the final labeled shape."
+    },
+    {
+      "id": "split-text",
+      "plugin": "SplitText",
+      "family": "typography",
+      "jobs": [
+        "line, word, and character choreography with accessible revert"
+      ],
+      "selectWhen": "Type is a signature brand channel and splitting has semantic/accessibility proof.",
+      "avoidWhen": "Body copy, live editable content, or wrapping cannot be refreshed safely.",
+      "registration": "Import from gsap/SplitText and registerPlugin; revert on cleanup and re-split on layout change.",
+      "motionOff": "Unspl it/revert to normal text."
+    },
+    {
+      "id": "text-effects",
+      "plugin": "TextPlugin|ScrambleTextPlugin",
+      "family": "typography",
+      "jobs": [
+        "controlled text replacement",
+        "bounded decode/scramble expression"
+      ],
+      "selectWhen": "Changing text is part of the product/brand meaning.",
+      "avoidWhen": "It delays comprehension or affects essential labels.",
+      "registration": "Import selected plugin and registerPlugin.",
+      "motionOff": "Show final text immediately."
+    },
+    {
+      "id": "three-property-choreography",
+      "plugin": "ScrollTrigger",
+      "family": "spatial",
+      "jobs": [
+        "animate camera, model, light, material, and shader-uniform values",
+        "coordinate DOM and Three.js beats"
+      ],
+      "selectWhen": "A spatial subject or brand mechanism requires a scene.",
+      "avoidWhen": "A CSS/SVG explanation is clearer or the scene is generic prestige.",
+      "registration": "Three.js renders; GSAP/ScrollTrigger animates ordinary scene properties.",
+      "motionOff": "Do not initialize WebGL or settle a static low-power scene with semantic fallback."
+    },
+    {
+      "id": "quick-setters",
+      "plugin": null,
+      "family": "performance",
+      "jobs": [
+        "high-frequency quickTo/quickSetter response",
+        "bounded pointer and sensor motion"
+      ],
+      "selectWhen": "Input changes frequently and only transform/numeric properties update.",
+      "avoidWhen": "Per-frame layout reads would be required.",
+      "registration": "GSAP core.",
+      "motionOff": "Static rest state."
+    },
+    {
+      "id": "match-media-context",
+      "plugin": null,
+      "family": "lifecycle",
+      "jobs": [
+        "responsive choreography",
+        "reduced-motion branching",
+        "scoped cleanup"
+      ],
+      "selectWhen": "Every production experience.",
+      "avoidWhen": "Never omit for route-owned motion.",
+      "registration": "GSAP core gsap.matchMedia and gsap.context.",
+      "motionOff": "Readable final-state branch and context revert."
+    }
+  ],
+  "experiences": [
+    {
+      "id": "entrance-hierarchy",
+      "name": "Entrance hierarchy reveal",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "block",
+      "semanticJob": "Reveal a block in reading order while preserving immediate access to its content.",
+      "when": [
+        "A new narrative block enters",
+        "Hierarchy benefits from staged emphasis"
+      ],
+      "avoid": [
+        "Dense operational tools",
+        "Content the user must scan instantly"
+      ],
+      "blockTypes": [
+        "hero",
+        "feature",
+        "proof",
+        "call-to-action"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "template": "entrance-hierarchy.js",
+      "mountExport": "mountEntranceHierarchy",
+      "anatomy": {
+        "root": "experience root",
+        "items": "[data-experience-item]"
+      },
+      "beats": [
+        "Set a readable resting state",
+        "Reveal eyebrow",
+        "Reveal heading",
+        "Reveal support and actions"
+      ],
+      "responsive": "Same hierarchy with shorter distance and duration on narrow screens.",
+      "reducedMotion": "All content remains in its final readable state; no translated entrance.",
+      "performanceBudget": "Transform and opacity only; one ScrollTrigger per block.",
+      "cleanup": "Revert gsap.matchMedia/context and all ScrollTriggers scoped to the root.",
+      "fallback": "Normal document flow with visible content.",
+      "proof": [
+        "fresh consumer",
+        "narrow viewport",
+        "prefers-reduced-motion",
+        "mount/unmount cleanup"
+      ]
+    },
+    {
+      "id": "testimonial-horizontal-story",
+      "name": "Horizontal testimonial/card story",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "scroll",
+      "semanticJob": "Turn a sequence of comparable evidence cards into a deliberate chapter without losing mobile readability.",
+      "when": [
+        "Three or more testimonials or cases form a sequence",
+        "The block can justify a pinned desktop chapter"
+      ],
+      "avoid": [
+        "Fewer than three items",
+        "Cards contain essential long-form text",
+        "Pinning would dominate the page"
+      ],
+      "blockTypes": [
+        "testimonial",
+        "case-study",
+        "proof",
+        "gallery"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "template": "testimonial-horizontal-story.js",
+      "mountExport": "mountTestimonialHorizontalStory",
+      "anatomy": {
+        "root": "experience root",
+        "viewport": "[data-experience-viewport]",
+        "track": "[data-experience-track]",
+        "items": "[data-experience-item]"
+      },
+      "beats": [
+        "Introduce proof chapter",
+        "Pin only when horizontal overflow exists",
+        "Scrub track through evidence",
+        "Release into next block"
+      ],
+      "responsive": "Desktop pins and scrubs; mobile returns to vertical or native horizontal flow without pinning.",
+      "reducedMotion": "No pin or scrub; all cards remain normally scrollable.",
+      "performanceBudget": "Transform one track; no per-frame layout reads after refresh.",
+      "cleanup": "Revert scoped matchMedia, trigger, pin spacer, and inline transforms.",
+      "fallback": "Semantic list/grid in normal flow.",
+      "proof": [
+        "overflow and non-overflow cases",
+        "390px flow",
+        "reduced motion",
+        "route teardown"
+      ]
+    },
+    {
+      "id": "pinned-chapter-story",
+      "name": "Pinned chapter story",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "multi-block",
+      "semanticJob": "Keep a stable visual or proposition while successive steps change the audience state.",
+      "when": [
+        "A process or mechanism has ordered chapters",
+        "One stable visual anchors the explanation"
+      ],
+      "avoid": [
+        "Independent cards",
+        "Short pages",
+        "Content cannot survive without pinning"
+      ],
+      "blockTypes": [
+        "how-it-works",
+        "mechanism",
+        "process",
+        "feature"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "template": "pinned-chapter-story.js",
+      "mountExport": "mountPinnedChapterStory",
+      "anatomy": {
+        "root": "experience root",
+        "stage": "[data-experience-stage]",
+        "chapters": "[data-experience-chapter]"
+      },
+      "beats": [
+        "Establish stable stage",
+        "Activate one chapter at a time",
+        "Update visual state",
+        "Release cleanly"
+      ],
+      "responsive": "Pin on capable wide layouts; use ordinary stacked chapters elsewhere.",
+      "reducedMotion": "All chapters visible; state changes use no movement.",
+      "performanceBudget": "One pinned trigger plus chapter triggers; class/opacity/transform changes only.",
+      "cleanup": "Revert scoped media context and remove active-state attributes.",
+      "fallback": "Ordered semantic sections.",
+      "proof": [
+        "keyboard reading order",
+        "mobile stack",
+        "reduced motion",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "timeline-playback",
+      "name": "Timeline playback",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "multi-block",
+      "semanticJob": "Play an ordered process back as a self-running sequence with a transport, so the audience watches each step happen without scrolling.",
+      "when": [
+        "A recorded process has ordered steps worth watching happen",
+        "The audience arrives expecting it to play rather than to scroll",
+        "Every step has a readable final state"
+      ],
+      "avoid": [
+        "Decoration with no recorded sequence behind it",
+        "Content that must be read while it moves",
+        "Pages where scroll progress is the natural input (use pinned-chapter-story)"
+      ],
+      "blockTypes": [
+        "process",
+        "how-it-works",
+        "mechanism",
+        "sticky-scrollytelling",
+        "record-detail"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [],
+      "template": "timeline-playback.js",
+      "mountExport": "mountTimelinePlayback",
+      "anatomy": {
+        "root": "experience root; receives data-experience-playback (playing, paused, ended) and dispatches experience:playback events",
+        "stage": "[data-experience-stage] receives data-experience-step",
+        "chapters": "[data-experience-chapter] in order; the playing one receives data-experience-active",
+        "beats": "[data-experience-beat] inside a chapter, staggered in when its chapter plays",
+        "reveals": "[data-experience-reveal=\"<chapter index>\"] anywhere under root, faded in when that chapter plays",
+        "sweeps": "[data-experience-sweep=\"<chapter index>\"] wiped in from the left when that chapter plays",
+        "transport": "[data-experience-play], [data-experience-prev], [data-experience-next], a native range [data-experience-scrub], and [data-experience-speed] buttons (data-experience-speed=\"2\") or a select",
+        "seeks": "[data-experience-seek=\"<chapter index>\"] jump to a chapter; receive data-experience-active, data-experience-done and aria-current"
+      },
+      "beats": [
+        "Build one timeline with a label per chapter",
+        "Autoplay on arrival",
+        "Reveal each chapter's beats and stage evidence, then hold",
+        "Report state on the root and the stage",
+        "Release cleanly"
+      ],
+      "responsive": "The timeline is layout-independent; the host stacks stage and chapters on narrow screens and the transport keeps native controls at full size.",
+      "reducedMotion": "The same timeline is built at near-zero duration and parked at its final state; the transport still steps between chapters with no travel.",
+      "performanceBudget": "One timeline; opacity, transform and clip-path tweens only; the scrub input is written directly per frame, never through framework state.",
+      "cleanup": "Kill the timeline, remove transport and visibility listeners, clear tweened properties, remove state attributes and the root's playback handle.",
+      "fallback": "Ordered semantic chapters with the stage's final state; the transport is plain buttons and a native range.",
+      "proof": [
+        "autoplay without scroll",
+        "transport keyboard operable",
+        "reduced motion final state",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "spatial-hero-three",
+      "name": "Three.js spatial hero",
+      "status": "ready",
+      "engine": "three",
+      "orchestrator": "gsap",
+      "category": "spatial",
+      "semanticJob": "Give a hero one meaningful spatial signature whose form expresses the brand or product mechanism.",
+      "selectionExamples": {
+        "pages": [
+          "brand homepage",
+          "product story",
+          "immersive case study"
+        ],
+        "blocks": [
+          "hero",
+          "product-story",
+          "immersive-case-study"
+        ]
+      },
+      "spatialContract": {
+        "rendererOwner": "Three.js owns scene, camera, renderer, GPU resources, RAF loop, and context lifecycle.",
+        "orchestratorOwner": "GSAP may choreograph scene values but cannot own renderer allocation or disposal.",
+        "fallbackRequired": true,
+        "webglUnavailable": "Render the semantic hero and CSS primitive field without creating the renderer.",
+        "reducedMotion": "Skip WebGL initialization and keep the semantic fallback visible.",
+        "validationProof": [
+          "webgl unavailable",
+          "semantic fallback",
+          "reduced motion",
+          "resize framing",
+          "context loss",
+          "resource disposal"
+        ]
+      },
+      "when": [
+        "The brand concept has a spatial metaphor",
+        "A signature hero justifies GPU and implementation cost"
+      ],
+      "avoid": [
+        "Decoration without narrative meaning",
+        "The experience displaces the proposition or action",
+        "Performance budget cannot support WebGL"
+      ],
+      "blockTypes": [
+        "hero",
+        "product-story",
+        "immersive-case-study"
+      ],
+      "dependencies": [
+        "gsap",
+        "three"
+      ],
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "template": "spatial-hero-three.js",
+      "mountExport": "mountSpatialHero",
+      "anatomy": {
+        "root": "experience root",
+        "mount": "[data-experience-canvas]",
+        "fallback": "[data-experience-fallback]"
+      },
+      "beats": [
+        "Semantic HTML renders first",
+        "Scene lazy-loads when near viewport",
+        "GSAP choreographs scene values",
+        "Scene pauses and disposes deterministically"
+      ],
+      "responsive": "DPR is capped; complexity and motion reduce on narrow or low-capability devices.",
+      "reducedMotion": "Semantic fallback remains; WebGL scene is not initialized.",
+      "performanceBudget": "Lazy load; DPR <= 1.75; one modest scene; pause while hidden; no unbounded asset allocation.",
+      "cleanup": "Cancel RAF, observers, listeners and GSAP; dispose geometries, materials, textures, renderer, and context.",
+      "fallback": "Visible semantic hero content and optional CSS primitive field.",
+      "proof": [
+        "WebGL unavailable",
+        "semantic fallback",
+        "reduced motion",
+        "visibility pause",
+        "resize framing",
+        "context loss",
+        "resource disposal",
+        "route teardown"
+      ]
+    },
+    {
+      "id": "flip-layout-transition",
+      "name": "FLIP layout transition",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "block",
+      "semanticJob": "Preserve object continuity across filtering, expansion, or reordering.",
+      "blockTypes": [
+        "gallery",
+        "portfolio",
+        "pricing",
+        "comparison"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "Flip"
+      ],
+      "template": "flip-layout-transition.js",
+      "mountExport": "mountFlipLayoutTransition",
+      "anatomy": {
+        "items": "stable data-flip-id targets"
+      },
+      "beats": [
+        "Capture current geometry",
+        "Let the host apply one semantic state change",
+        "Animate visual continuity into the new layout"
+      ],
+      "responsive": "Host layout owns final states.",
+      "reducedMotion": "Apply final state immediately.",
+      "performanceBudget": "Animate transform/opacity from captured state.",
+      "cleanup": "Kill active flips before host teardown.",
+      "fallback": "Immediate layout update.",
+      "proof": [
+        "filter/reorder state",
+        "stable IDs",
+        "reduced motion",
+        "unmount cleanup"
+      ]
+    },
+    {
+      "id": "kinetic-headline",
+      "name": "Kinetic headline",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "element",
+      "semanticJob": "Use restrained word or line choreography to sharpen a hero proposition.",
+      "blockTypes": [
+        "hero",
+        "editorial-feature"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "SplitText",
+        "ScrollTrigger"
+      ],
+      "template": "kinetic-headline.js",
+      "mountExport": "mountKineticHeadline",
+      "anatomy": {
+        "heading": "one semantic [data-experience-heading] element; SplitText manages temporary lines/words and reverts them"
+      },
+      "beats": [
+        "Keep one semantic heading",
+        "Reveal author-marked lines or words",
+        "Settle completely before the next reading task"
+      ],
+      "responsive": "Preserve wrapping and reading order.",
+      "reducedMotion": "Static headline.",
+      "performanceBudget": "One heading; SplitText autoSplit refreshes wrapping and reverts on teardown.",
+      "cleanup": "Revert scoped timeline.",
+      "fallback": "Normal heading text.",
+      "proof": [
+        "semantic heading remains intact",
+        "wrapping",
+        "reduced motion",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "svg-motion-path",
+      "name": "SVG draw and motion path",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "advanced",
+      "semanticJob": "Explain flow, sequence, or connection with an authored vector path.",
+      "blockTypes": [
+        "mechanism",
+        "timeline",
+        "process"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "MotionPathPlugin",
+        "DrawSVGPlugin",
+        "ScrollTrigger"
+      ],
+      "template": "svg-motion-path.js",
+      "mountExport": "mountSvgMotionPath",
+      "anatomy": {
+        "path": "semantic SVG path",
+        "traveller": "decorative marker"
+      },
+      "beats": [
+        "Show the complete diagram as fallback",
+        "Draw the route",
+        "Move the marker through the authored flow",
+        "Settle at the destination"
+      ],
+      "responsive": "Use a separately composed narrow SVG viewBox when required.",
+      "reducedMotion": "Complete path and final marker state.",
+      "performanceBudget": "Transform/stroke properties only.",
+      "cleanup": "Revert scoped timeline.",
+      "fallback": "Complete static diagram.",
+      "proof": [
+        "authored path",
+        "responsive viewBox",
+        "reduced motion",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "pointer-parallax-field",
+      "name": "Pointer parallax field",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "hover",
+      "semanticJob": "Add subtle local depth to a signature surface without hijacking navigation.",
+      "blockTypes": [
+        "hero",
+        "feature",
+        "call-to-action"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "Observer"
+      ],
+      "template": "pointer-parallax-field.js",
+      "mountExport": "mountPointerParallaxField",
+      "anatomy": {
+        "layers": "bounded decorative layers"
+      },
+      "beats": [
+        "Read normalized local pointer",
+        "Move bounded layers by declared depth",
+        "Ease back to rest on leave"
+      ],
+      "responsive": "Disable where hover/pointer is unavailable.",
+      "reducedMotion": "Static field.",
+      "performanceBudget": "QuickTo transform updates; bounded layers.",
+      "cleanup": "Kill observer and quick setters.",
+      "fallback": "Static primitive composition.",
+      "proof": [
+        "fine pointer",
+        "touch/static form",
+        "reduced motion",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "morphing-state-diagram",
+      "name": "Morphing state diagram",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "advanced",
+      "semanticJob": "Move one labeled SVG subject between compatible authored states without hiding the static comparison.",
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "MorphSVGPlugin"
+      ],
+      "template": "morphing-state-diagram.js",
+      "mountExport": "mountMorphingStateDiagram",
+      "anatomy": {
+        "subject": "[data-feature-morph-subject]",
+        "states": "two or more [data-feature-morph-state] paths",
+        "controls": "[data-feature-morph-to] buttons"
+      },
+      "responsive": "Use fewer states and retain direct controls.",
+      "reducedMotion": "Controls swap directly to the selected labeled state.",
+      "performanceBudget": "One bounded SVG subject and authored compatible paths.",
+      "cleanup": "Remove controls, kill subject tweens, clear state and inline properties.",
+      "fallback": "Labeled static state diagrams.",
+      "proof": [
+        "compatible SVG paths",
+        "button state",
+        "reduced motion",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "material-response-cards",
+      "name": "Material response cards",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "hover",
+      "semanticJob": "Give a bounded card set a subtle brand-material response while preserving card behavior.",
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "Observer"
+      ],
+      "template": "material-response-cards.js",
+      "mountExport": "mountMaterialResponseCards",
+      "anatomy": {
+        "cards": "[data-feature-material-card]"
+      },
+      "responsive": "Static branded cards on coarse pointers.",
+      "reducedMotion": "Static branded cards with normal component states.",
+      "performanceBudget": "At most twelve cards; bounded rotation and one CSS custom property.",
+      "cleanup": "Kill observers and tweens, then clear transforms and sheen position.",
+      "fallback": "SystemCard brand treatment.",
+      "proof": [
+        "focus parity",
+        "contrast",
+        "fine pointer",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "cursor-lens-inspector",
+      "name": "Cursor lens inspector",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "advanced",
+      "semanticJob": "Move a bounded visual lens while keeping every essential detail available outside hover.",
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "Observer"
+      ],
+      "template": "cursor-lens-inspector.js",
+      "mountExport": "mountCursorLensInspector",
+      "anatomy": {
+        "lens": "[data-feature-lens]",
+        "alternative": "visible keyboard and touch detail controls"
+      },
+      "responsive": "Use direct detail controls instead of a hover lens.",
+      "reducedMotion": "Use the direct static detail view.",
+      "performanceBudget": "One transformed lens; no per-frame media decoding.",
+      "cleanup": "Kill observer and lens tweens, clear properties, and hide the lens.",
+      "fallback": "Accessible detail gallery.",
+      "proof": [
+        "keyboard alternative",
+        "touch replacement",
+        "bounded lens",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "before-after-inspector",
+      "name": "Before and after inspector",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "advanced",
+      "semanticJob": "Expose two aligned states through one native accessible range control.",
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [],
+      "template": "before-after-inspector.js",
+      "mountExport": "mountBeforeAfterInspector",
+      "anatomy": {
+        "control": "native range [data-feature-compare-control]",
+        "after": "[data-feature-compare-after] clipped by --feature-compare-position"
+      },
+      "responsive": "Retain a large native range target and labeled endpoints.",
+      "reducedMotion": "The direct slider remains functional without animation.",
+      "performanceBudget": "One CSS custom-property update per input event.",
+      "cleanup": "Remove the input listener and clear the position property.",
+      "fallback": "Side-by-side labeled media.",
+      "proof": [
+        "keyboard slider",
+        "labels",
+        "aligned crop",
+        "touch target"
+      ]
+    },
+    {
+      "id": "text-scramble-system",
+      "name": "Text scramble system",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "element",
+      "semanticJob": "Briefly decode nonessential brand language while keeping the final accessible name stable.",
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [],
+      "template": "text-scramble-system.js",
+      "mountExport": "mountTextScrambleSystem",
+      "anatomy": {
+        "targets": "[data-feature-scramble] with optional final data value"
+      },
+      "responsive": "Use a shorter duration and never delay controls.",
+      "reducedMotion": "Show final text immediately.",
+      "performanceBudget": "Short text targets only; no perpetual scrambling.",
+      "cleanup": "Kill timelines and restore final text and accessible names.",
+      "fallback": "Normal text.",
+      "proof": [
+        "accessible name",
+        "final text",
+        "reduced motion",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "continuous-marquee-field",
+      "name": "Continuous marquee field",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "element",
+      "semanticJob": "Move a duplicated nonessential context strip while its semantic source remains available once.",
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [],
+      "template": "continuous-marquee-field.js",
+      "mountExport": "mountContinuousMarqueeField",
+      "anatomy": {
+        "track": "[data-feature-marquee-track] containing one semantic set and one aria-hidden duplicate"
+      },
+      "responsive": "Slow the loop or use a wrapping static list.",
+      "reducedMotion": "Use a wrapping static list.",
+      "performanceBudget": "Transform one track; pause on hover and focus.",
+      "cleanup": "Kill the loop, remove pause listeners, and clear transform.",
+      "fallback": "Semantic list.",
+      "proof": [
+        "seam",
+        "aria-hidden duplicate",
+        "pause behavior",
+        "reduced motion"
+      ]
+    },
+    {
+      "id": "magnetic-action-cluster",
+      "name": "Magnetic action cluster",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "hover",
+      "semanticJob": "Give at most three primary actions a small bounded attraction response without changing focus or hit geometry.",
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [
+        "Observer"
+      ],
+      "template": "magnetic-action-cluster.js",
+      "mountExport": "mountMagneticActionCluster",
+      "anatomy": {
+        "actions": "up to three [data-feature-magnetic-action] SystemButton roots"
+      },
+      "responsive": "Use normal component behavior on coarse pointers.",
+      "reducedMotion": "Use normal component behavior.",
+      "performanceBudget": "At most three transformed actions; no layout mutation.",
+      "cleanup": "Kill observers and tweens and clear transforms.",
+      "fallback": "Registered button treatment and micro-effect.",
+      "proof": [
+        "small displacement",
+        "focus unaffected",
+        "touch disabled",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "anime-bounded-svg",
+      "name": "Bounded anime.js SVG effect",
+      "status": "candidate",
+      "engine": "anime",
+      "category": "advanced",
+      "semanticJob": "Provide a small isolated SVG effect in a project that already owns anime.js.",
+      "blockTypes": [
+        "icon-story",
+        "diagram"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "plugins": [],
+      "anatomy": {
+        "root": "isolated component root"
+      },
+      "responsive": "Host-owned.",
+      "reducedMotion": "Static final state.",
+      "performanceBudget": "One bounded component; never page-wide ownership.",
+      "cleanup": "Revert the anime scope on unmount.",
+      "fallback": "Static SVG."
+    },
+    {
+      "id": "continuous-mechanism",
+      "name": "Continuous mechanism",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "element",
+      "semanticJob": "Turn a gear train, dial or rotor continuously at a declared period and mesh ratio, as an illustration of how a mechanism works; the explanation it illustrates stays readable without it.",
+      "blockTypes": [
+        "problem-mechanism",
+        "how-it-works",
+        "procedural-brand-field"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [],
+      "template": "continuous-mechanism.js",
+      "mountExport": "mountContinuousMechanism",
+      "anatomy": {
+        "gears": "[data-experience-gear] elements; the first is the driver, data-experience-teeth gives the mesh ratio, data-experience-ratio overrides it for an unmeshed part, data-experience-still gives the reduced-motion angle",
+        "pause": "[data-experience-pause] button, required; the template sets aria-pressed",
+        "period": "options.period or data-experience-period on the root, seconds per driver revolution"
+      },
+      "responsive": "The train scales with its container; the period does not change with width.",
+      "reducedMotion": "Every gear holds its data-experience-still angle and the loop stops; it answers a change mid-session.",
+      "performanceBudget": "One gsap.ticker listener writing rotation through quickSetter; no layout reads per frame; paused off screen and in a hidden tab.",
+      "cleanup": "Remove the ticker listener, disconnect the intersection observer, remove the pause and visibility listeners, return gears to their still angles.",
+      "fallback": "The static drawing at its still angles.",
+      "proof": [
+        "declared period",
+        "mesh ratio",
+        "pause control",
+        "visibility pause",
+        "reduced-motion still state",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "sector-light-sweep",
+      "name": "Sector light sweep",
+      "status": "ready",
+      "engine": "gsap",
+      "category": "element",
+      "semanticJob": "Sweep a lit sector round a centre once per declared period, like a lamp or radar beam, as atmosphere or as a scanning metaphor; no content depends on the beam to be read.",
+      "blockTypes": [
+        "thesis-hero",
+        "procedural-brand-field"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "plugins": [],
+      "template": "sector-light-sweep.js",
+      "mountExport": "mountSectorLightSweep",
+      "anatomy": {
+        "light": "[data-experience-sweep-light], drawn by the host's CSS from --experience-sweep-angle and --experience-sweep-width (typically a conic-gradient on token colours)",
+        "pause": "[data-experience-pause] button, required; the template sets aria-pressed",
+        "period": "options.period or data-experience-period, seconds per sweep; options.sector is the lit arc in degrees; options.still the bearing it starts from and holds under reduced motion"
+      },
+      "responsive": "The sector is drawn in relative units by the host; the period does not change with width.",
+      "reducedMotion": "The beam holds its still bearing, lit, and the loop stops; it answers a change mid-session.",
+      "performanceBudget": "One gsap.ticker listener writing one custom property; the host's gradient must composite without layout; paused off screen and in a hidden tab.",
+      "cleanup": "Remove the ticker listener, disconnect the intersection observer, remove the pause listener, return the beam to its still bearing.",
+      "fallback": "A static lit sector at the still bearing.",
+      "proof": [
+        "declared period",
+        "sector width",
+        "pause control",
+        "visibility pause",
+        "reduced-motion still state",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "theatre-sequence",
+      "name": "Theatre.js authored sequence",
+      "status": "candidate",
+      "engine": "theatre",
+      "category": "scroll",
+      "semanticJob": "Play a keyframed sequence authored in Theatre.js studio, from its exported state, through GSAP ScrollTrigger setting sequence.position, when a choreography is too intricate to author as GSAP code.",
+      "blockTypes": [
+        "sticky-scrollytelling",
+        "interactive-3d-stage"
+      ],
+      "dependencies": [
+        "@theatre/core"
+      ],
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "anatomy": {
+        "state": "the exported project state JSON, committed beside the page",
+        "sequence": "one sheet sequence whose position ScrollTrigger drives",
+        "authoring": "@theatre/studio loaded only by a development-only dynamic import, never in production"
+      },
+      "responsive": "Host-owned; one sequence per breakpoint set when the choreography differs.",
+      "reducedMotion": "Set sequence.position to its final frame and do not attach ScrollTrigger.",
+      "performanceBudget": "One sequence per page region; @theatre/core only in production.",
+      "cleanup": "Kill the ScrollTrigger and detach the sheet on unmount.",
+      "fallback": "The final frame as static layout.",
+      "licenceBoundary": "@theatre/studio is AGPL-3.0-only; @theatre/core is Apache-2.0. Studio may be used by the author locally and must be absent from every production bundle. Not ready until the owner accepts that boundary and a production bundle check that can fail on a seeded studio import exists."
+    }
+  ]
+}

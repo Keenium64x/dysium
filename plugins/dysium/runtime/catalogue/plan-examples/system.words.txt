@@ -1,0 +1,8 @@
+Let's build a stock app for our bar.
+I need to have the list of items and the ability to do transactions and see the price.
+It's transactional, in person, at a point of sale.
+It should record transactions and stock movements.
+It should produce reports and exports to the accountant.
+It should know how much stock there is.
+Stock reconciliation should be as easy as possible to enter data, by scanning the items and having it auto-add.
+The staff use it on an iPad at the counter.

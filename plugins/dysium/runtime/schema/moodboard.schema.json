@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "moodboard.schema.json",
+  "title": "Desyium structured moodboard",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "selectedTerritory",
+    "territories"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "selectedTerritory": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "territories": {
+      "type": "array",
+      "minItems": 3
+    }
+  }
+}

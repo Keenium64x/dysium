@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "purpose": "What already owns each kind of planning meaning, record and view in Dysium, so a session finds the owner before building a second one. the owner, 2026-12-15, after a separate system map and a hand-rendered tree page were built beside the product map and the workspace: 'Why was this mistake allowed to happen in the first place'. Run desyium find <words> before designing any record, view, command or check; extend the owner it names.",
+  "owners": [
+    {
+      "id": "product-map",
+      "concept": "Desired meaning of a product, system or website: purpose, message, readers, claims, capabilities, workflows, features, pages, blocks, joins between blocks, components, data, controls, layout, states, verification",
+      "words": [
+        "product map",
+        "plan the product",
+        "capabilities",
+        "requirements",
+        "pages",
+        "page planning",
+        "what is stored",
+        "data ownership",
+        "source of truth",
+        "layout",
+        "system planning",
+        "system map",
+        "ui map",
+        "one home",
+        "blueprint",
+        "every decision",
+        "assumptions",
+        "open decisions",
+        "what is undecided",
+        "planning method",
+        "stages of planning",
+        "why each person opens the app",
+        "global ui",
+        "journeys",
+        "what a change affects",
+        "system builder",
+        "doctypes",
+        "data stations",
+        "functional units",
+        "flow relatedness",
+        "relatedness matrix",
+        "category tree",
+        "station grid",
+        "standard responses",
+        "gaps",
+        "code on the tree",
+        "realization",
+        "realise",
+        "remove from the tree",
+        "change the system",
+        "cascade",
+        "rework",
+        "what follows a change",
+        "compile the system",
+        "website builder",
+        "website planning",
+        "plan the website",
+        "message",
+        "readers",
+        "audience",
+        "claims",
+        "proof",
+        "story",
+        "flow of blocks",
+        "block meaning",
+        "what a block conveys",
+        "block joins",
+        "block connections",
+        "belief curve",
+        "skim line",
+        "running thread",
+        "signature moment",
+        "page experience"
+      ],
+      "owner": "schema/product-map.schema.json, lib/product-map.mjs (region BLUEPRINT METHOD), lib/product-map-blueprint.mjs and catalogue/blueprint-method/<revision>.json; the system builder method (revision 2) in lib/system-blueprint.mjs, recorded in the map's system section; the website builder in lib/website-blueprint.mjs and catalogue/website-method/<revision>.json, recorded in that section's website part beside the same people and globals and compiled by lib/website-compile.mjs; compiled into the map's nodes and edges by lib/system-compile.mjs (with the code realising each element, the removal cascade and the per-element realization), kept aligned by lib/system-alignment.mjs",
+      "commands": [
+        "desyium product entry",
+        "desyium product blueprint",
+        "desyium product blueprint work",
+        "desyium product diagnose",
+        "desyium product draft",
+        "desyium product blueprint fill",
+        "desyium product blueprint matrix",
+        "desyium product blueprint pages",
+        "desyium product blueprint ask",
+        "desyium product blueprint elements",
+        "desyium product blueprint realize",
+        "desyium product blueprint website",
+        "desyium product blueprint method"
+      ],
+      "records": "<authorityRoot>/.desyium/product-map (immutable revisions, published through draft, review and publication)",
+      "neverBuild": "A second file or command that records capabilities, pages, data or layout for a product. Add to a contract area of the map instead."
+    },
+    {
+      "id": "workspace",
+      "concept": "The viewer of the product map, work and problems: the Project map graph of capability nodes and connectors (pan, zoom, focus branch, entire tree, each node opening its contract), Work and Problems views, across projects",
+      "words": [
+        "workspace",
+        "tree",
+        "planning tree",
+        "project map",
+        "graph",
+        "vue flow",
+        "viewer",
+        "visualise the plan",
+        "show the structure",
+        "dashboard of projects"
+      ],
+      "owner": "lib/product-workspace.mjs with assets/workspace/workspace.mjs and workspace.css",
+      "commands": [
+        "desyium product workspace",
+        "desyium overview tree"
+      ],
+      "records": "Dysium Workspace.html beside DYSIUM_WORKSPACE_CATALOGUE.json; DYSIUM-tree.html in each planning root is this workspace exported for that project (lib/tree-page.mjs)",
+      "neverBuild": "Another tree, map or plan viewer. Change assets/workspace instead, and export it."
+    },
+    {
+      "id": "project-registry",
+      "concept": "Which projects exist, where their roots are, and their saved next action",
+      "words": [
+        "project list",
+        "open project",
+        "resume project",
+        "new project",
+        "which projects",
+        "registry of projects"
+      ],
+      "owner": "lib/project-intake.mjs",
+      "commands": [
+        "desyium project list",
+        "desyium project open",
+        "desyium project start",
+        "desyium project brief"
+      ],
+      "records": "the shared Dysium Projects store and the workspace catalogue DYSIUM_WORKSPACE_CATALOGUE.json",
+      "neverBuild": "A separate list of projects or roots. Register the project or add it to the catalogue."
+    },
+    {
+      "id": "question-workflow",
+      "concept": "Initial planning before a map is published, and focused planning questions run as their own invocations",
+      "words": [
+        "question",
+        "intake question",
+        "exploration map",
+        "dispatch",
+        "worker",
+        "planning question"
+      ],
+      "owner": "lib/question-workflow-store.mjs and the question CLI",
+      "commands": [
+        "desyium question ask",
+        "desyium question dispatch",
+        "desyium question next"
+      ],
+      "records": ".desyium/question-workflow/<work>.json",
+      "neverBuild": "Answers written by the orchestrating session, or a parallel planning ledger."
+    },
+    {
+      "id": "work-ledger",
+      "concept": "Execution progress: work plans, stations, gates, campaigns and legs",
+      "words": [
+        "station",
+        "work plan",
+        "ledger",
+        "campaign",
+        "leg",
+        "gate",
+        "progress",
+        "route a request"
+      ],
+      "owner": "lib/work-plan.mjs with catalogue/work-plans.json",
+      "commands": [
+        "desyium plan route",
+        "desyium plan work",
+        "desyium plan position",
+        "desyium plan ready",
+        "desyium campaign route"
+      ],
+      "records": ".desyium/work/<work>.json",
+      "neverBuild": "A status file or checklist that tracks stations outside the ledger."
+    },
+    {
+      "id": "realization",
+      "concept": "What is actually built and verified, by app, repository, target and environment",
+      "words": [
+        "built",
+        "verified",
+        "realised",
+        "implementation evidence",
+        "what exists"
+      ],
+      "owner": "lib/product-map-store.mjs (realization records)",
+      "commands": [
+        "desyium product entry"
+      ],
+      "records": "<authorityRoot>/.desyium/product-map/realization",
+      "neverBuild": "A separate inventory of what is built."
+    },
+    {
+      "id": "project-overview",
+      "concept": "Text projection of a planning root: the planning tree as text, campaigns, ledgers, coverage of Dysium features, assumptions still open",
+      "words": [
+        "dysium.md",
+        "overview",
+        "coverage",
+        "assumptions still open",
+        "what needs me",
+        "the whole system",
+        "what is dysium made of",
+        "everything dysium can do",
+        "lost functionality",
+        "what is joined to what"
+      ],
+      "owner": "lib/project-overview.mjs with lib/planning-tree.mjs; Dysium itself by lib/whole-page.mjs over lib/whole-system.mjs",
+      "commands": [
+        "desyium overview",
+        "desyium overview whole"
+      ],
+      "records": "DYSIUM.md in each planning root",
+      "neverBuild": "Planning written only in DYSIUM.md; it is generated from the records above."
+    },
+    {
+      "id": "page-rules",
+      "concept": "Each page is the one home of its information, takes its entry and puts it to use; what it shows from elsewhere is read-only and exits home",
+      "words": [
+        "page responsibility",
+        "home page of information",
+        "read-only",
+        "entered and used",
+        "page checklist",
+        "utility page"
+      ],
+      "owner": "lib/page-responsibility.mjs, reading product-map page nodes",
+      "commands": [
+        "desyium page-map check",
+        "desyium page-map show",
+        "desyium page-map layout"
+      ],
+      "records": "none of its own: it reads the published product map",
+      "neverBuild": "A page plan kept outside the product map."
+    },
+    {
+      "id": "feature-use",
+      "concept": "Whether a project uses Dysium's build features: list scale, document CRUD, generated forms, with each project's recorded debt",
+      "words": [
+        "pagination",
+        "filtering",
+        "list scale",
+        "crud",
+        "form generator",
+        "feature use",
+        "baseline",
+        "debt"
+      ],
+      "owner": "lib/feature-use.mjs",
+      "commands": [
+        "desyium features",
+        "desyium features baseline",
+        "desyium doctor"
+      ],
+      "records": ".desyium/feature-use-baseline.json",
+      "neverBuild": "A second scan of the same features."
+    },
+    {
+      "id": "layouts",
+      "concept": "Page layouts and the layout generator",
+      "words": [
+        "layout",
+        "layout generator",
+        "grid",
+        "zones",
+        "areas",
+        "page template"
+      ],
+      "owner": "catalogue/layouts.json with lib/layout-scaffold.mjs",
+      "commands": [
+        "desyium layout scaffold",
+        "desyium page-map layout"
+      ],
+      "records": "catalogue/layouts.json and project layout registries",
+      "neverBuild": "Hand-written page grids. Generate from a layout record or a page node's block order."
+    },
+    {
+      "id": "forms",
+      "concept": "Every form in every project: one standard for layout by size, groups, columns, controls and validation; generated forms and the all-forms admin",
+      "words": [
+        "form",
+        "form scaffold",
+        "all forms",
+        "admin forms",
+        "inputs",
+        "form standard",
+        "form layout",
+        "validation",
+        "veevalidate",
+        "two columns",
+        "record form",
+        "dropdown",
+        "read a document",
+        "document reading",
+        "receipt",
+        "invoice",
+        "ocr",
+        "pydantic ai",
+        "extract from a document",
+        "scan a paper"
+      ],
+      "owner": "assets/components/record-form (form-standard.js decides, SystemRecordForm.vue shows), written by lib/form-scaffold.mjs; lib/all-forms-admin.mjs. Papers read into a form (form make <id> --reads): assets/components/document-reader and assets/frappe/reading.py, documents.py",
+      "commands": [
+        "desyium form make",
+        "desyium form plan",
+        "desyium form standard",
+        "desyium form check",
+        "desyium form scaffold",
+        "desyium form admin scaffold"
+      ],
+      "records": "src/forms/<id>.form.json (the fields, project-owned) and .desyium/forms",
+      "neverBuild": "A form template, a second validator, a form layout written by hand, or a project's own model call or second schema for reading a paper."
+    },
+    {
+      "id": "calculations",
+      "concept": "Anything the system works out rather than looks up: forecasts, order sizes, schedules, routes, prices, risks, statistics and engineering figures, by an established method that reproduces its published answers",
+      "words": [
+        "calculation",
+        "forecast",
+        "predict",
+        "optimise",
+        "optimisation",
+        "statistics",
+        "schedule jobs",
+        "reorder point",
+        "order quantity",
+        "safety stock",
+        "price setting",
+        "risk score",
+        "roster",
+        "route planning",
+        "simulation",
+        "machine learning",
+        "quant",
+        "quantitative method",
+        "engineering calculation",
+        "maths"
+      ],
+      "owner": "The quant app (dysium-quant) holds the methods; lib/calculation-plan.mjs decides when a unit needs one and what data it takes (catalogue/calculations.json); lib/calculation.mjs brings it into a project; assets/frappe/calculation.py runs it; assets/components/calculation shows it",
+      "commands": [
+        "desyium calculation choose",
+        "desyium calculation form",
+        "desyium calculation make",
+        "desyium calculation check",
+        "desyium calculation standard",
+        "desyium calculation sync"
+      ],
+      "records": "src/calculations/<id>.calculation.json (which records it reads, project-owned)",
+      "neverBuild": "A forecast, optimiser, statistical model or formula from a textbook written in a project, a second list of methods, or a chart drawn by hand for one."
+    },
+    {
+      "id": "traces",
+      "concept": "Why one thing is so: what led to it, what was done, where it stands, what is next and what it touches, drawn as one graph with the same words beneath it",
+      "words": [
+        "trace",
+        "cause",
+        "root cause",
+        "why",
+        "follow up",
+        "where it came from",
+        "lineage",
+        "several causes",
+        "follow-up graph",
+        "cause graph"
+      ],
+      "owner": "assets/components/trace (trace-layout.js places, SystemTrace.vue shows), assets/frappe/trace.py walks the records, written by lib/trace-scaffold.mjs",
+      "commands": [
+        "desyium trace make",
+        "desyium trace check",
+        "desyium trace standard"
+      ],
+      "records": "src/traces/<id>.trace.json (the links, project-owned)",
+      "neverBuild": "A graph of nodes and edges laid out by a project, or records walked by hand to fill one."
+    },
+    {
+      "id": "website-pages",
+      "concept": "Pages made from the plan. A website page: which catalogue block carries each planned block, its ground, primitives, motion and the connector to the next block. An app page: its layout from the application templates and its functional units, each started with its components and rules",
+      "words": [
+        "build a website",
+        "website page",
+        "build the page",
+        "primitive",
+        "primitives",
+        "block connector",
+        "connector",
+        "connection",
+        "block",
+        "drawing",
+        "page from the plan",
+        "app page",
+        "page layout",
+        "unit view",
+        "page brief",
+        "page from older records"
+      ],
+      "owner": "lib/site-build.mjs (website pages, shown by assets/runtime/SystemSitePage.vue) and lib/app-page-build.mjs (app pages), reading every catalogue",
+      "commands": [
+        "desyium page make",
+        "desyium page brief",
+        "desyium page check",
+        "desyium page import"
+      ],
+      "records": "src/pages/<page> (generated), src/drawings and src/units (project-owned)",
+      "neverBuild": "A second record of a page, or a page template, background or seam written by hand. Change the plan and make the page again."
+    },
+    {
+      "id": "representations",
+      "concept": "Which representation shows a page element clearest (list, table, cards, gallery, status board, kanban, ledger, timeline, calendar, contact card) and the components each needs",
+      "words": [
+        "representation",
+        "list or table",
+        "cards",
+        "kanban",
+        "ledger",
+        "gallery",
+        "how to show"
+      ],
+      "owner": "catalogue/representations.json, used when a product-map node selects components",
+      "commands": [
+        "desyium page-map check"
+      ],
+      "records": "the components contract of a product-map page node",
+      "neverBuild": "A representation choice recorded outside the page node."
+    },
+    {
+      "id": "principles",
+      "concept": "Durable rules routed to the stations that must obey them, each with invariants and executable rejection checks; a project's own standing rules (a test that must not run, a constraint the user set for every session) are its project-scope routes in .desyium/principles.json, which every session is handed at start. atBuild says which rules govern each kind of thing that is made, and the command that makes it hands them over",
+      "words": [
+        "principle",
+        "rule",
+        "invariant",
+        "rejection condition",
+        "from now on",
+        "standing rule",
+        "standing constraint",
+        "user constraint",
+        "never run",
+        "exclusion",
+        "how to build",
+        "rules at the point of building",
+        "injected"
+      ],
+      "owner": "catalogue/principles.json with lib/principles.mjs",
+      "commands": [
+        "desyium principles for",
+        "desyium principles resolve",
+        "desyium principles intake",
+        "desyium principles promote"
+      ],
+      "records": "catalogue/principles.json and project principle overlays",
+      "neverBuild": "A rule kept only in prose or memory."
+    },
+    {
+      "id": "improvements-and-issues",
+      "concept": "Ways Dysium could have saved time or planned better, and observed problems in a project",
+      "words": [
+        "improvement",
+        "issue",
+        "backlog",
+        "never built",
+        "friction",
+        "problem"
+      ],
+      "owner": "lib/improvements.mjs and lib/project-issues.mjs",
+      "commands": [
+        "desyium improve propose",
+        "desyium improve list",
+        "desyium issue report"
+      ],
+      "records": ".desyium/improvements and .desyium/issues (shared scope in WebsiteDevPipeline)",
+      "neverBuild": "A to-do list in a note or a memory file."
+    },
+    {
+      "id": "commands",
+      "concept": "Every Dysium command and what it does",
+      "words": [
+        "command",
+        "cli",
+        "how do i",
+        "is there a command"
+      ],
+      "owner": "bin/desyium.mjs help, listed in skills/desyium-operations/references/commands.md",
+      "commands": [
+        "desyium help",
+        "desyium find"
+      ],
+      "records": "skills/desyium-operations/references/commands.md",
+      "neverBuild": "A command that is not in the reference; test/command-reference.test.mjs fails on it."
+    },
+    {
+      "id": "backend-records",
+      "concept": "Doctypes written from the plan: fields, choices, links, child tables, and the rules each record owes",
+      "words": [
+        "doctype",
+        "backend",
+        "frappe",
+        "generate the backend",
+        "data model code",
+        "target",
+        "flutter",
+        "supabase"
+      ],
+      "owner": "lib/frappe.mjs (backendFromPlan), read by lib/targets for every other stack; field types by assets/components/record-form/form-standard.js",
+      "commands": [
+        "desyium frappe scaffold",
+        "desyium target emit"
+      ],
+      "records": "the app's doctype folders and .desyium/frappe/<id>/scaffold.json",
+      "neverBuild": "A doctype typed by hand from the plan, or a second reading of planned field types."
+    }
+  ],
+  "catalogues": [
+    {
+      "file": "blueprint-method",
+      "holds": "The steps and rules a system is planned by",
+      "chosenBy": "product blueprint method",
+      "usedBy": [
+        "product blueprint fill"
+      ],
+      "reader": "lib/system-blueprint.mjs"
+    },
+    {
+      "file": "plan-examples",
+      "holds": "One whole system plan and one whole website plan, each with the words it came from",
+      "chosenBy": "product blueprint method",
+      "usedBy": [
+        "product blueprint fill"
+      ],
+      "reader": "lib/product-map-cli.mjs"
+    },
+    {
+      "file": "website-method",
+      "holds": "The steps and rules a website is planned by",
+      "chosenBy": "product blueprint method",
+      "usedBy": [
+        "product blueprint fill"
+      ],
+      "reader": "lib/website-blueprint.mjs"
+    },
+    {
+      "file": "representations.json",
+      "holds": "Every way a piece of data can be shown",
+      "chosenBy": "product blueprint fill",
+      "usedBy": [
+        "page make"
+      ],
+      "reader": "lib/page-responsibility.mjs"
+    },
+    {
+      "file": "blocks.json",
+      "holds": "Website blocks by the job they do",
+      "chosenBy": "product blueprint fill",
+      "usedBy": [
+        "page make"
+      ],
+      "reader": "lib/site-build.mjs"
+    },
+    {
+      "file": "block-history.json",
+      "holds": "Blocks that were replaced, and by what",
+      "chosenBy": "info",
+      "usedBy": [
+        "features"
+      ],
+      "reader": "lib/feature-use.mjs"
+    },
+    {
+      "file": "connections.json",
+      "holds": "How one block joins the next",
+      "chosenBy": "product blueprint fill",
+      "usedBy": [
+        "page make"
+      ],
+      "reader": "lib/site-build.mjs"
+    },
+    {
+      "file": "primitives.json",
+      "holds": "Drawn backgrounds and visual layers",
+      "chosenBy": "product blueprint fill",
+      "usedBy": [
+        "page make"
+      ],
+      "reader": "lib/site-build.mjs"
+    },
+    {
+      "file": "recipes.json",
+      "holds": "Primitives already put together",
+      "chosenBy": "list recipes",
+      "usedBy": [
+        "page make"
+      ],
+      "reader": "lib/site-build.mjs"
+    },
+    {
+      "file": "experiences.json",
+      "holds": "Motion and scroll",
+      "chosenBy": "product blueprint fill",
+      "usedBy": [
+        "page make"
+      ],
+      "reader": "lib/site-build.mjs"
+    },
+    {
+      "file": "features.json",
+      "holds": "Standout visual features for a block",
+      "chosenBy": "page brief",
+      "usedBy": [
+        "page make"
+      ],
+      "reader": "lib/site-build.mjs"
+    },
+    {
+      "file": "layouts.json",
+      "holds": "Page and block patterns",
+      "chosenBy": "page brief",
+      "usedBy": [
+        "page make"
+      ],
+      "reader": "lib/layout-scaffold.mjs"
+    },
+    {
+      "file": "form-layouts.json",
+      "holds": "Form layouts",
+      "chosenBy": "form make",
+      "usedBy": [
+        "form make"
+      ],
+      "reader": "lib/layout-scaffold.mjs"
+    },
+    {
+      "file": "components.json",
+      "holds": "Buttons, tables, inputs and the rest",
+      "chosenBy": "page brief",
+      "usedBy": [
+        "page make",
+        "form make",
+        "trace make",
+        "calculation make"
+      ],
+      "reader": "lib/app-page-build.mjs"
+    },
+    {
+      "file": "calculations.json",
+      "holds": "Methods that work things out, and the data each takes",
+      "chosenBy": "calculation choose",
+      "usedBy": [
+        "calculation make",
+        "product blueprint fill"
+      ],
+      "reader": "lib/calculation-plan.mjs"
+    },
+    {
+      "file": "themes.json",
+      "holds": "Complete themes",
+      "chosenBy": "theme",
+      "usedBy": [
+        "page make",
+        "form make"
+      ],
+      "reader": "lib/scaffold.mjs"
+    },
+    {
+      "file": "page-sets.json",
+      "holds": "Which pages a kind of site needs",
+      "chosenBy": "list page-sets",
+      "usedBy": [
+        "product blueprint fill"
+      ],
+      "reader": "lib/website-blueprint.mjs"
+    },
+    {
+      "file": "principles.json",
+      "holds": "How to build well, and what to refuse",
+      "chosenBy": "principles",
+      "usedBy": [
+        "page make",
+        "form make",
+        "trace make",
+        "frappe scaffold",
+        "logic contract",
+        "theme",
+        "calculation make"
+      ],
+      "reader": "lib/principles.mjs"
+    },
+    {
+      "file": "work-plans.json",
+      "holds": "The steps of each kind of job",
+      "chosenBy": "plan route",
+      "usedBy": [
+        "plan work"
+      ],
+      "reader": "lib/work-plan.mjs"
+    },
+    {
+      "file": "architectures.json",
+      "holds": "Which stack a project runs on",
+      "chosenBy": "architecture show",
+      "usedBy": [
+        "product workspace"
+      ],
+      "reader": "lib/architecture.mjs"
+    },
+    {
+      "file": "integrations.json",
+      "holds": "Outside services, already worked out",
+      "chosenBy": "integration plan",
+      "usedBy": [
+        "integration scaffold"
+      ],
+      "reader": "lib/integration.mjs"
+    },
+    {
+      "file": "application-features.json",
+      "holds": "App-wide abilities such as a phone app",
+      "chosenBy": "application feature",
+      "usedBy": [
+        "application feature"
+      ],
+      "reader": "lib/application-feature.mjs"
+    },
+    {
+      "file": "targets.json",
+      "holds": "What else a plan can be written out as",
+      "chosenBy": "target list",
+      "usedBy": [
+        "target emit"
+      ],
+      "reader": "lib/targets/index.mjs"
+    },
+    {
+      "file": "library.json",
+      "holds": "Words the search understands",
+      "chosenBy": "find",
+      "usedBy": [
+        "find"
+      ],
+      "reader": "lib/scopes.mjs"
+    },
+    {
+      "file": "owners.json",
+      "holds": "Who owns each idea in Dysium",
+      "chosenBy": "find",
+      "usedBy": [
+        "find",
+        "overview whole"
+      ],
+      "reader": "lib/owners.mjs"
+    },
+    {
+      "file": "whole-system.json",
+      "holds": "Everything Dysium can do, so nothing goes missing unnoticed",
+      "chosenBy": "overview whole",
+      "usedBy": [
+        "check"
+      ],
+      "reader": "lib/whole-system.mjs"
+    }
+  ],
+  "onlyInTests": [
+    {
+      "name": "UNMAPPED_ARTIFACTS",
+      "why": "The artifacts deliberately given no home, checked against the work plans"
+    },
+    {
+      "name": "packageManagerCommand",
+      "why": "The pure half of the installer, run by its test on every package manager"
+    },
+    {
+      "name": "RULES",
+      "why": "The page rules by id, matched to their check"
+    },
+    {
+      "name": "validateContextCompilation",
+      "why": "The shape of a compiled context, checked over real compilations"
+    },
+    {
+      "name": "validateScopes",
+      "why": "Checks that every command has one scope"
+    },
+    {
+      "name": "tailwindUtilities",
+      "why": "Checks that generated theme utilities exist"
+    },
+    {
+      "name": "themeSchemeViolations",
+      "why": "Checks every theme's light and dark pairs"
+    },
+    {
+      "name": "renderProductStructure",
+      "why": "Every structure view at once; the commands render the one that changed"
+    },
+    {
+      "name": "saveInitialProductCandidate",
+      "why": "The guarded first draft; product draft reaches the same writer"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "dysium",
+  "version": "0.5.0",
+  "description": "Plan and build apps and websites from a person's own words: the plan is kept as one map, and commands write the code from it.",
+  "author": {
+    "name": "Keenan"
+  },
+  "homepage": "https://github.com/Keenium64x/dysium",
+  "repository": "https://github.com/Keenium64x/dysium",
+  "license": "MIT",
+  "keywords": [
+    "apps",
+    "websites",
+    "planning",
+    "vue",
+    "frappe"
+  ]
+}

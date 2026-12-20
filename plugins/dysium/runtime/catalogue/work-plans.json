@@ -1,0 +1,3033 @@
+{
+  "schemaVersion": 1,
+  "workPlans": [
+    {
+      "id": "theme-correction",
+      "name": "Theme or branding correction",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "purpose": "Reopen brand meaning before touching tokens, so a rejected theme is corrected from the message it must convey rather than by nudging colours.",
+      "useWhen": "The user says the theme, branding, palette, typography, or overall feel is wrong, bad, off, or needs to change.",
+      "avoidWhen": "The user names one exact accepted value to move in one direction, which is an intensity correction inside a single station.",
+      "trigger": {
+        "signals": [
+          "theme",
+          "branding",
+          "brand",
+          "palette",
+          "colour",
+          "color",
+          "tokens",
+          "typography",
+          "font",
+          "feel",
+          "vibe",
+          "ugly",
+          "bad theme",
+          "looks wrong"
+        ],
+        "families": [
+          "brand-theme",
+          "typography"
+        ],
+        "verbs": [
+          "update",
+          "create",
+          "remove"
+        ]
+      },
+      "revisitWhen": [
+        "A second theme correction lands on the same project without the brand message changing, which means the brand contract itself is wrong rather than the tokens.",
+        "The corrected tokens satisfy the user but every component still reads wrong, which means the correction belonged to the component board."
+      ],
+      "stations": [
+        {
+          "id": "brand-intent",
+          "kind": "plan",
+          "principleStation": "brand-discovery",
+          "artifact": "moodboard",
+          "responsibility": "Restate what the product must make its audience feel and believe, before any value changes.",
+          "entry": "The user has rejected the current visual direction.",
+          "command": "desyium brand show",
+          "exit": "The intended perception, audience, and what must not be copied are written down and confirmed by the user.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "brand-interpretation",
+          "kind": "plan",
+          "principleStation": "brand-discovery",
+          "artifact": "brief",
+          "responsibility": "Convert the restated intent into traceable implications: which token families, geometry, density, and material must move, and why.",
+          "entry": "Station brand-intent is complete and its perception target is confirmed.",
+          "command": "desyium brand check",
+          "exit": "Every planned change traces to a stated reason in the brand interpretation chain.",
+          "gate": "none"
+        },
+        {
+          "id": "token-revision",
+          "kind": "build",
+          "principleStation": "complete-theme",
+          "artifact": "tokens",
+          "responsibility": "Move the semantic token values the interpretation named, in the single token source of truth.",
+          "entry": "Station brand-interpretation names exactly which token families change.",
+          "command": "desyium theme <theme-id>",
+          "exit": "The theme owns all font roles and semantic colour roles, every changed value traces to an interpretation line, and the user has seen the corrected theme rendered and said it is right.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "theme-sync",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Regenerate canonical CSS and the Tailwind mirror so the usage layer matches the token source.",
+          "entry": "Station token-revision is complete and validated.",
+          "command": "desyium sync",
+          "exit": "desyium doctor passes and generated theme CSS carries the new values.",
+          "gate": "none"
+        },
+        {
+          "id": "component-board",
+          "kind": "plan",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Render every selected component under the corrected theme for the user to inspect and reject before any page is rebuilt.",
+          "entry": "Station theme-sync is complete and doctor passes.",
+          "command": "desyium design --json",
+          "exit": "The user has inspected the board and either accepted it or named the components to fix.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "block-reverify",
+          "kind": "check",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Check that existing blocks still read correctly under the corrected theme, and fix only those that do not.",
+          "entry": "Station component-board is accepted by the user.",
+          "command": "desyium check",
+          "exit": "Every existing block either reads correctly or has a recorded correction.",
+          "gate": "none"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "structure-rebuild",
+      "name": "Structure removal and rebuild",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "purpose": "Treat deletion and rebuilding as two separate obligations, so removing a structure cannot silently end the work before the replacement is designed.",
+      "useWhen": "The user says to delete, remove, scrap, restructure, or rebuild a page, section, or structural arrangement.",
+      "avoidWhen": "The user is deselecting one registry dependency with no replacement intended.",
+      "trigger": {
+        "signals": [
+          "delete the page",
+          "delete this page",
+          "delete the section",
+          "delete this section",
+          "remove the page",
+          "remove the section",
+          "remove this section",
+          "get rid of the page",
+          "scrap the page",
+          "scrap this",
+          "start over",
+          "restructure",
+          "rebuild the page",
+          "rebuild this page",
+          "rebuild the section",
+          "redo the page",
+          "redo this page",
+          "change the structure",
+          "wrong structure",
+          "rearrange"
+        ],
+        "families": [
+          "page-route",
+          "block"
+        ],
+        "verbs": [
+          "remove",
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "The rebuild reproduces the structure that was just removed, which means the page purpose was never restated.",
+        "A second structural rebuild lands on the same route, which means the page set is wrong rather than the page."
+      ],
+      "stations": [
+        {
+          "id": "removal-boundary",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Declare exactly what disappears, what is preserved, and what adjacent behaviour stays untouched.",
+          "entry": "The user has asked for a structure to be removed or replaced.",
+          "command": "desyium page show <page-id>",
+          "exit": "Remove, preserve, and unchanged sets are written down, and a recovery point exists.",
+          "gate": "none"
+        },
+        {
+          "id": "page-purpose",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Restate what this route must say, to whom, and what action it must cause, independent of what was there before.",
+          "entry": "Station removal-boundary is complete and the removal is recoverable.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "Purpose, audience, and dominant action are stated and confirmed by the user, and the page stands in the project's one plan. Its information, entry, use, blocks and exits are taken from its page in the published product map (desyium page-map show <node>) rather than decided again here; a page the map does not have is added by the fill. A project whose pages were planned with the older page plan brings them into the plan first with desyium page import.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "page-set-check",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Confirm this route still belongs in the product's page set, rather than patching a page the set should not contain.",
+          "entry": "Station page-purpose states the route's job.",
+          "command": "desyium info page-set <page-set-id>",
+          "exit": "The page set is confirmed, or a revisitWhen condition is matched and the set is reselected.",
+          "gate": "none"
+        },
+        {
+          "id": "block-selection",
+          "kind": "plan",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Choose the ordered communication jobs the page needs, selecting block types by audience-state change rather than by preferred layout.",
+          "entry": "Station page-set-check confirms the route belongs.",
+          "command": "desyium list block-types <job>",
+          "exit": "An ordered block-type list exists, each entry justified by the state change it causes. Every collection it shows is named with its realistic maximum (at least 100 rows for anything people add to), because the data-at-scale rule is decided here and not discovered at build.",
+          "gate": "none"
+        },
+        {
+          "id": "layout-application",
+          "kind": "build",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Apply a registered layout to each selected block so structure comes from the 12-column system, not from improvisation.",
+          "entry": "Station block-selection produced the ordered block list.",
+          "command": "desyium list layouts <need>",
+          "exit": "Every block names a registered layout owner or an exact recorded layout gap.",
+          "gate": "none"
+        },
+        {
+          "id": "primitive-intent",
+          "kind": "plan",
+          "principleStation": "foundation-proof",
+          "artifact": "primitive",
+          "responsibility": "Decide which surfaces need a visual primitive and state the brand effect each one serves, before selecting any.",
+          "entry": "Station layout-application fixed the structural frame.",
+          "command": "desyium list primitives <need>",
+          "exit": "Each primitive is tied to a semantic surface owner and a stated intent. Declining every primitive on a block is a decision the user confirms on the rendered block, not a note the station writes to itself: show the block as it renders and get an explicit verdict that plain is right.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "motion-plan",
+          "kind": "plan",
+          "principleStation": "experience-production",
+          "artifact": "experience",
+          "responsibility": "Select registered motion for the semantic need, with reduced-motion, fallback, performance bound, and teardown.",
+          "entry": "Station primitive-intent settled the static composition.",
+          "command": "desyium experience find <need>",
+          "exit": "Each motion owner is registered with its lifecycle contract. Declining motion on a block is a decision the user confirms on the rendered block, not a note the station writes to itself: show the block as it renders and get an explicit verdict that still is right.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "connection-plan",
+          "kind": "plan",
+          "principleStation": "cross-block-composition",
+          "artifact": "transition",
+          "responsibility": "Design how each block hands attention to the next, derived from both neighbouring block descriptions.",
+          "entry": "Station motion-plan is complete and the block order is stable.",
+          "command": "desyium list connections <need>",
+          "exit": "Every adjacent pair declares a connection profile or a named seam.",
+          "gate": "none"
+        },
+        {
+          "id": "page-assembly",
+          "kind": "build",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Read the page's brief (desyium page brief <page-id>: what it says, what was chosen, the brand, and the rules its blocks are held to), then make the page from the plan and write only what the brief leaves to draw or finish.",
+          "entry": "Stations block-selection through connection-plan are all complete.",
+          "command": "desyium page make <page-id>",
+          "exit": "desyium page check passes for this page: it is made from the plan as it stands, breaks none of the rules it was handed, and nothing is left to draw or finish. The page source imports only public System* owners. Every collection that can pass 12 rows is rendered with the operational-list components, SystemFilterBar or SystemSearchField to find and SystemPagination to page, and a list that cannot grow declares data-desyium-max. Every form comes from desyium form make (or desyium form scaffold for a form system), or records why it is hand-built in .desyium/forms/exemptions.json. What is printed on a paper is read into its form with --reads, why something is so is shown with desyium trace make, and what has to be worked out is made with desyium calculation make; none of them is written by the project. What it shows from another page is a read-only summary that opens that home.",
+          "gate": "none"
+        },
+        {
+          "id": "journey-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the rebuilt route renders, reads, and behaves, then ask for the user's visual verdict separately.",
+          "entry": "Station page-assembly produced authored source.",
+          "command": "desyium doctor --json",
+          "exit": "Focused proof passes and the user has given an explicit visual verdict.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded",
+      "createsProduct": true
+    },
+    {
+      "id": "new-website",
+      "name": "New website or product surface from nothing",
+      "recipe": "task.whole_product",
+      "status": "ready",
+      "purpose": "Force planning, brand, theme, and component inspection to complete before any page is authored, so pages are never built on unresolved meaning or broken components.",
+      "useWhen": "The user asks for a new site, app, or product surface that does not exist yet.",
+      "avoidWhen": "The project already has an approved brand and a selected theme, where a narrower plan applies.",
+      "trigger": {
+        "signals": [
+          "new website",
+          "new site",
+          "new app",
+          "build me a",
+          "from scratch",
+          "start a project",
+          "new product",
+          "new system",
+          "build the app",
+          "build an app",
+          "build a site",
+          "build a website",
+          "build the site",
+          "build the website",
+          "build out the",
+          "so users can",
+          "users can"
+        ],
+        "families": [
+          "page-route",
+          "brand-theme"
+        ],
+        "verbs": [
+          "create"
+        ]
+      },
+      "revisitWhen": [
+        "Pages are being corrected repeatedly for the same reason, which means brand or theme was approved too early.",
+        "The component board keeps producing fixes after pages exist, which means the board gate was skipped."
+      ],
+      "stations": [
+        {
+          "id": "planning-intake",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "Ask who this is for, whether there are distinct user types, what it must do, and what must stay hidden from the end user.",
+          "entry": "The user described a product that does not exist yet.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "The description is published in the project's one plan (a website by the website builder, an app by the system builder, both in one tree), and every open question is answered or explicitly deferred with a reason.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "brand-intent",
+          "kind": "plan",
+          "principleStation": "brand-discovery",
+          "artifact": "moodboard",
+          "responsibility": "Capture the reference evidence and the perception the product must create, as text rather than imagery.",
+          "entry": "Station planning-intake answered who the product is for.",
+          "command": "desyium moodboard create",
+          "exit": "One territory is selected with readable evidence and explicit do-not-copy boundaries.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "brand-contract",
+          "kind": "plan",
+          "principleStation": "brand-discovery",
+          "artifact": "brief",
+          "responsibility": "Trace customer, constraint, value, and consequence into design implications the theme must express.",
+          "entry": "Station brand-intent selected a territory.",
+          "command": "desyium brand create",
+          "exit": "The brand is approved with no placeholder fields and every implication has an owner.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "complete-theme",
+          "kind": "plan",
+          "principleStation": "complete-theme",
+          "artifact": "theme",
+          "responsibility": "Turn the approved brand into one complete token authority covering type, colour, geometry, material, motion, and prohibitions.",
+          "entry": "Station brand-contract is approved.",
+          "command": "desyium theme <theme-id>",
+          "exit": "The theme owns all font roles, semantic colour roles, and component presets, and the user has seen the theme rendered on real type and surfaces and said it is right. A theme reused or carried forward unchanged is still shown and still confirmed.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "executable-foundation",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Generate canonical CSS, the Tailwind mirror, public routes, and provider adapters.",
+          "entry": "Station complete-theme validates.",
+          "command": "desyium sync --install",
+          "exit": "desyium doctor passes on the generated foundation.",
+          "gate": "none"
+        },
+        {
+          "id": "component-board",
+          "kind": "plan",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Render every selected component for the user to inspect and fix before any page exists.",
+          "entry": "Station executable-foundation passes doctor.",
+          "command": "desyium design --json",
+          "exit": "The user has inspected the board and every reported component defect is fixed at its owner file.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "page-set-selection",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Decide which pages this product type needs, before ordering a single block. A website's pages are the ones its website plan decided (website-architecture), and this station closes on those.",
+          "entry": "Station component-board is accepted.",
+          "command": "desyium list page-sets",
+          "exit": "One page set is selected with its useWhen matched, its backendOwned work is excluded from the frontend, and its pages stand in the plan.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "page-production",
+          "kind": "build",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Make every planned page from the plan, one page at a time: read its brief, make it, then write only what the brief leaves to draw or finish.",
+          "entry": "Station page-set-selection fixed the page list.",
+          "command": "desyium page make <page-id>",
+          "exit": "desyium page check passes for every page in the plan.",
+          "gate": "none"
+        },
+        {
+          "id": "product-validation",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the built product technically, then ask for the visual verdict separately.",
+          "entry": "Station page-production completed every required page.",
+          "command": "desyium workflow --json",
+          "exit": "Focused proof and a production build pass, and the user has given an explicit visual verdict.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "product",
+      "createsProduct": true
+    },
+    {
+      "id": "new-block",
+      "name": "New or replacement block",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "purpose": "Design a block from its communication job down through layout, primitives, motion, and both neighbouring handoffs, rather than authoring a shape.",
+      "useWhen": "The user asks to add, replace, or redesign one block or section within an existing page.",
+      "avoidWhen": "The user is changing one value inside an accepted block, which is a single-station correction.",
+      "trigger": {
+        "signals": [
+          "add a block",
+          "new block",
+          "new section",
+          "replace the hero",
+          "redesign the section",
+          "another block",
+          "swap the block"
+        ],
+        "families": [
+          "block"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "The new block reads correctly alone but breaks the page rhythm, which means the page-level composition owns the problem.",
+        "Several blocks need the same unregistered layout, which means the layout registry has a content gap worth filling."
+      ],
+      "stations": [
+        {
+          "id": "block-job",
+          "kind": "plan",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "State the one message this block carries, the audience state it changes, and the action it enables.",
+          "entry": "The user asked for a block to be added or replaced.",
+          "command": "desyium list block-types <job>",
+          "exit": "A single job is stated and a block type is selected by that job. Every collection it shows is named with its realistic maximum (at least 100 rows for anything people add to), because the data-at-scale rule is decided here and not discovered at build.",
+          "gate": "none"
+        },
+        {
+          "id": "component-roles",
+          "kind": "plan",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Resolve every component job the block needs to an existing public System* owner, or record an exact gap.",
+          "entry": "Station block-job selected the block type.",
+          "command": "desyium list component-jobs <job>",
+          "exit": "Every component job has a selected owner and public export, or a reviewed gap.",
+          "gate": "none"
+        },
+        {
+          "id": "layout-application",
+          "kind": "build",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Apply a registered layout so the block's structure comes from the column system.",
+          "entry": "Station component-roles resolved every owner.",
+          "command": "desyium list layouts <need>",
+          "exit": "A registered layout owner is selected, or a layout gap is recorded.",
+          "gate": "none"
+        },
+        {
+          "id": "primitive-intent",
+          "kind": "plan",
+          "principleStation": "foundation-proof",
+          "artifact": "primitive",
+          "responsibility": "State the brand effect the surface must create, then select primitives to serve it.",
+          "entry": "Station layout-application fixed the structure.",
+          "command": "desyium list primitives <need>",
+          "exit": "Each primitive serves a stated intent on a semantic owner. Declining every primitive on a block is a decision the user confirms on the rendered block, not a note the station writes to itself: show the block as it renders and get an explicit verdict that plain is right.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "motion-plan",
+          "kind": "plan",
+          "principleStation": "experience-production",
+          "artifact": "experience",
+          "responsibility": "Select registered motion with reduced-motion, fallback, performance bound, resize, and teardown.",
+          "entry": "Station primitive-intent settled the static composition.",
+          "command": "desyium experience find <need>",
+          "exit": "Motion owners are registered with lifecycle contracts. Declining motion on a block is a decision the user confirms on the rendered block, not a note the station writes to itself: show the block as it renders and get an explicit verdict that still is right.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "connection-plan",
+          "kind": "plan",
+          "principleStation": "cross-block-composition",
+          "artifact": "transition",
+          "responsibility": "Design the handoff to both neighbouring blocks, derived from all three block descriptions.",
+          "entry": "Station motion-plan is complete.",
+          "command": "desyium list connections <need>",
+          "exit": "Both adjacent pairs declare a connection profile or a named seam.",
+          "gate": "none"
+        },
+        {
+          "id": "block-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Mount the block, prove its behaviour and both seams, then ask for the visual verdict separately.",
+          "entry": "Station connection-plan is complete and the block is authored.",
+          "command": "desyium check",
+          "exit": "Focused mounted proof passes and the user has given an explicit visual verdict. The list scale and generated forms doctor checks pass.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded",
+      "createsProduct": true
+    },
+    {
+      "id": "new-page",
+      "name": "Add a page to an existing product",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "scope": "bounded",
+      "purpose": "Add a route to a product that already works, without reopening its brand, theme, or page set.",
+      "useWhen": "The user asks for a new page, screen, route, or view in a product that already exists, or asks to move an existing capability onto its own page.",
+      "avoidWhen": "The product has no approved theme or page set yet, which is new-website or brand-foundation, or the request adds a block inside a page that already exists, which is new-block.",
+      "trigger": {
+        "signals": [
+          "add a page",
+          "new page",
+          "another page",
+          "its own page",
+          "own screen",
+          "new screen",
+          "new route",
+          "add a route",
+          "new view",
+          "separate page",
+          "move it to its own",
+          "onto its own page",
+          "page for"
+        ],
+        "families": [
+          "page-route"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "The new route duplicates a job an existing page already does, which means the page set was never checked.",
+        "A second page is requested for the same capability, which means the capability needed a page set decision rather than another page."
+      ],
+      "stations": [
+        {
+          "id": "page-purpose",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "State what this route must say, to whom, and what action it must cause, before any block is chosen.",
+          "entry": "The product has an approved theme and a selected page set.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "Purpose, audience, and dominant action are stated and confirmed by the user, and the page stands in the project's one plan. Its information, entry, use, blocks and exits are taken from its page in the published product map (desyium page-map show <node>) rather than decided again here; a page the map does not have is added by the fill. A project whose pages were planned with the older page plan brings them into the plan first with desyium page import.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "page-set-fit",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Confirm the product's page set should contain this route, rather than adding a page the set does not call for.",
+          "entry": "Station page-purpose states the route's job.",
+          "command": "desyium info page-set <page-set-id>",
+          "exit": "The page set is confirmed to want this route, or a revisitWhen condition is matched and the set is reconsidered.",
+          "gate": "none"
+        },
+        {
+          "id": "reuse-check",
+          "kind": "plan",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Find the blocks, components, and primitives the product already owns that this page must reuse, so a working product does not grow a second vocabulary.",
+          "entry": "Station page-set-fit confirms the route belongs.",
+          "command": "desyium list blocks",
+          "exit": "Every job the page needs is matched to an existing owner, or the gap is named explicitly.",
+          "gate": "none"
+        },
+        {
+          "id": "block-selection",
+          "kind": "plan",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Choose the ordered communication jobs the page needs, selecting block types by the audience-state change each causes rather than by preferred layout.",
+          "entry": "Station reuse-check named what already exists.",
+          "command": "desyium list block-types <job>",
+          "exit": "An ordered block-type list exists, each entry justified by the state change it causes. Every collection it shows is named with its realistic maximum (at least 100 rows for anything people add to), because the data-at-scale rule is decided here and not discovered at build.",
+          "gate": "none"
+        },
+        {
+          "id": "page-assembly",
+          "kind": "build",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Read the page's brief (desyium page brief <page-id>: what it says, what was chosen, the brand, and the rules its blocks are held to), then make the page from the plan and write only what the brief leaves to draw or finish.",
+          "entry": "Station block-selection produced an ordered block list.",
+          "command": "desyium page make <page-id>",
+          "exit": "desyium page check passes for this page: it is made from the plan as it stands, breaks none of the rules it was handed, and nothing is left to draw or finish. The page source imports only public System* owners. Every collection that can pass 12 rows is rendered with the operational-list components, SystemFilterBar or SystemSearchField to find and SystemPagination to page, and a list that cannot grow declares data-desyium-max. Every form comes from desyium form make (or desyium form scaffold for a form system), or records why it is hand-built in .desyium/forms/exemptions.json. What is printed on a paper is read into its form with --reads, why something is so is shown with desyium trace make, and what has to be worked out is made with desyium calculation make; none of them is written by the project. What it shows from another page is a read-only summary that opens that home.",
+          "gate": "none"
+        },
+        {
+          "id": "route-continuity",
+          "kind": "check",
+          "principleStation": "cross-block-composition",
+          "artifact": "transition",
+          "responsibility": "Prove the new route is reachable and leaves the surrounding navigation and page set coherent, so the page is part of the product rather than beside it.",
+          "entry": "Station page-assembly produced authored source.",
+          "command": "desyium doctor --json",
+          "exit": "The route is registered, reachable from its intended entry point, and no existing route lost its own entry.",
+          "gate": "none"
+        },
+        {
+          "id": "page-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the route renders, reads, and behaves, then ask for the user's visual verdict separately.",
+          "entry": "Station route-continuity registered the route.",
+          "command": "desyium doctor --json",
+          "exit": "Focused proof passes and the user has given an explicit visual verdict. The list scale and generated forms doctor checks pass. On a mapped page, no related item carries an edit control and each one opens its home with the record's filter.",
+          "gate": "user-inspection"
+        }
+      ],
+      "createsProduct": true
+    },
+    {
+      "id": "operational-surface",
+      "name": "Dashboard or operational surface",
+      "recipe": "task.product_change",
+      "status": "ready",
+      "purpose": "Build a system surface from the business logic outward, keeping everything the end user does not need to touch out of the frontend.",
+      "useWhen": "The user asks for a dashboard, admin surface, operational system, or a card showing a computed value.",
+      "avoidWhen": "The request is a public marketing page, where narrative composition rather than information density governs.",
+      "trigger": {
+        "signals": [
+          "dashboard",
+          "admin surface",
+          "operational surface",
+          "system surface",
+          "stats card",
+          "stat card",
+          "a stat for",
+          "a metric for",
+          "metric showing",
+          "build a report",
+          "card showing",
+          "stocktake screen",
+          "inventory screen"
+        ],
+        "families": [
+          "page-route",
+          "block"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "The surface grows past what the operator can scan, which means visible outputs were never narrowed.",
+        "The operator asks for a control the frontend does not have, which means a backendOwned decision needs revisiting rather than a new button."
+      ],
+      "stations": [
+        {
+          "id": "operator-need",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "State who operates this surface, what decision they make on it, and what they must never have to configure.",
+          "entry": "The user asked for a dashboard or operational surface.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "The operating need stands in the plan as a functional unit on its page, with who uses it, what they decide and the facts it rests on, and the backend-owned work is named and excluded.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "proof-workbook",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "proof",
+          "responsibility": "Work the input-to-output mathematics out in a workbook before any calculation becomes code.",
+          "entry": "Station operator-need named the decision the operator makes.",
+          "command": "desyium proof workbook <id> --prompt \"...\"",
+          "exit": "Inputs, outputs, formulas, and scenarios exist and the numbers are confirmed.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "business-logic",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "logic",
+          "responsibility": "Bind trigger, inputs, outputs, decisions, services, and hidden details into a validated contract.",
+          "entry": "Station proof-workbook confirmed the mathematics.",
+          "command": "desyium logic contract <id> --prompt \"...\" --trigger \"...\" --proof <workbook-id>",
+          "exit": "The contract validates, every output is tagged visible or backend-owned, and hiddenDetails is honest.",
+          "gate": "none"
+        },
+        {
+          "id": "visible-outputs",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Narrow the outputs to the meaningful subset and decide how each value is read, including semantic colour for signed values.",
+          "entry": "Station business-logic tagged every output.",
+          "command": "desyium principles resolve --station page-block-architecture --artifact page",
+          "exit": "Each visible output has a stated reason to exist and a display convention. Every collection it shows is named with its realistic maximum (at least 100 rows for anything people add to), because the data-at-scale rule is decided here and not discovered at build. For a page of a mapped product, its information, entry, use, blocks and exits are taken from its page node in the published product map (desyium page-map show <node>) rather than decided again here; a page the map does not have goes back to a product-map change.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "component-board",
+          "kind": "plan",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Render every selected component in its real states for the user to inspect and fix before any card or surface is built, because a dashboard is almost entirely components and every card inherits them.",
+          "entry": "Station visible-outputs states which outputs the surface must show.",
+          "command": "desyium design --json",
+          "exit": "The user has inspected the board and every reported component defect is fixed at its owner file. A broken component found after the cards are built is a defect repeated at every card.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "card-composition",
+          "kind": "build",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Group related outputs into cards with declared initial expanded or collapsed state, so density stays scannable.",
+          "entry": "Station visible-outputs fixed the output list.",
+          "command": "desyium list block-types <job>",
+          "exit": "Every card owns one job, declares its initial state, and uses selected component owners. Every collection that can pass 12 rows is rendered with the operational-list components, SystemFilterBar or SystemSearchField to find and SystemPagination to page, and a list that cannot grow declares data-desyium-max. Every form comes from desyium form make (or desyium form scaffold for a form system), or records why it is hand-built in .desyium/forms/exemptions.json. What is printed on a paper is read into its form with --reads, why something is so is shown with desyium trace make, and what has to be worked out is made with desyium calculation make; none of them is written by the project. A mapped page's layout is generated from its node's ordered blocks with desyium page-map layout <node>, and what it shows from another page is a read-only summary that opens that home.",
+          "gate": "none"
+        },
+        {
+          "id": "microinteraction",
+          "kind": "build",
+          "principleStation": "experience-production",
+          "artifact": "motion",
+          "responsibility": "Add only component-level motion: hover, press, focus, loading, expand and collapse.",
+          "entry": "Station card-composition is complete.",
+          "command": "desyium experience find microinteraction",
+          "exit": "Motion stays at component level with reduced-motion support and no page-scale spectacle.",
+          "gate": "none"
+        },
+        {
+          "id": "surface-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the surface renders, computes, and stays scannable, then ask for the operator verdict separately.",
+          "entry": "Station microinteraction is complete and the surface is authored.",
+          "command": "desyium doctor --json",
+          "exit": "Focused proof passes and the user has given an explicit verdict on density and clarity. The list scale, document CRUD and generated forms doctor checks pass. On a mapped page, no related item carries an edit control and each one opens its home with the record's filter.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "product",
+      "createsProduct": true
+    },
+    {
+      "id": "seo-foundation",
+      "name": "Search and share visibility",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "purpose": "Make each page findable and correctly represented when shared, starting from what the page is actually for rather than from tag insertion.",
+      "useWhen": "The user asks for SEO, search ranking, meta tags, sitemaps, structured data, or how the site appears when shared.",
+      "avoidWhen": "The user is correcting one page title or one description that already has an owner. That is an exact correction.",
+      "trigger": {
+        "signals": [
+          "seo",
+          "search engine",
+          "search ranking",
+          "on google",
+          "meta tags",
+          "meta description",
+          "open graph",
+          "sitemap",
+          "structured data",
+          "schema markup",
+          "canonical",
+          "indexing",
+          "share preview",
+          "discoverable",
+          "findable"
+        ],
+        "families": [
+          "page-route",
+          "desyium-operation"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "Pages are added, renamed, or their routes change.",
+        "The product's primary search intent changes.",
+        "A page's content no longer matches its declared title and description."
+      ],
+      "stations": [
+        {
+          "id": "search-intent",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "State what each page should be found for, in the words a person would actually search, and who is searching.",
+          "entry": "The page set is known and each page has a purpose.",
+          "command": "desyium page show <page-id>",
+          "exit": "Every indexable page has one stated search intent and audience, and pages that must not be indexed are named.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "page-inventory",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Establish the real route inventory and which routes are indexable, so metadata is applied to what exists rather than what was assumed.",
+          "entry": "Search intent is stated.",
+          "command": "desyium page check <page-id>",
+          "exit": "Every route is listed with its indexable status, and no route is missing an owner.",
+          "gate": "none"
+        },
+        {
+          "id": "metadata-contract",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Give each indexable route its title, description, canonical URL, and share representation, traceable to its stated intent.",
+          "entry": "The route inventory is complete.",
+          "command": "desyium page check",
+          "exit": "Every indexable route owns a title and description in the plan that match its intent, no two pages share one, and no two routes claim the same canonical URL. desyium page make writes them into the page's head.",
+          "gate": "none"
+        },
+        {
+          "id": "metadata-application",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Apply the metadata contract through the generated SEO runtime rather than hand-written head tags in page source.",
+          "entry": "The metadata contract is complete.",
+          "command": "desyium sync",
+          "exit": "Each page applies its metadata through the Desyium SEO runtime and no page writes head tags directly.",
+          "gate": "none"
+        },
+        {
+          "id": "content-hierarchy",
+          "kind": "build",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Make each page's heading structure express its actual content hierarchy, since a page with no single clear subject cannot be indexed for one.",
+          "entry": "Metadata is applied.",
+          "command": "desyium audit",
+          "exit": "Each page has one top-level heading matching its declared intent, and its heading levels descend without skipping.",
+          "gate": "none"
+        },
+        {
+          "id": "crawl-surface",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Expose the route inventory to crawlers and state what must not be crawled.",
+          "entry": "Content hierarchy is correct.",
+          "command": "desyium doctor --json",
+          "exit": "A sitemap reflects the indexable inventory, non-indexable routes are excluded, and generated output carries both.",
+          "gate": "none"
+        },
+        {
+          "id": "analytics-measurement",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Wire the project's analytics tag once, in the one owner every route passes through, and carry over any measurement id the existing site already uses, since a rebuild that drops or doubles the tag loses measurement with every other gate green.",
+          "entry": "The crawl surface exists and the measurement id, if any, is known from the existing site or the brief.",
+          "command": "desyium audit analytics --expect <measurement-id>",
+          "exit": "The analytics tag loads exactly once on every built page, the measurement id matches the one decided, and a page that must not be measured is named; or the station declines with the reason no measurement is wanted.",
+          "gate": "none"
+        },
+        {
+          "id": "visibility-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the rendered pages carry the intended metadata, rather than trusting the source that was written.",
+          "entry": "The crawl surface exists.",
+          "command": "desyium doctor --json",
+          "exit": "Rendered DOM for each indexable route is inspected and shows the intended title, description, canonical, share tags, and structured data: every JSON-LD block parses and carries the schema type the page declared.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "accessibility-remediation",
+      "name": "Accessibility remediation",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "purpose": "Make the product usable by people who do not navigate it the way it was designed, starting from who is excluded rather than from a rule checklist.",
+      "useWhen": "The user says the site is inaccessible, mentions screen readers, keyboard navigation, contrast, WCAG, or that someone cannot use it.",
+      "avoidWhen": "One control is missing one label and its owner is known. That is an exact correction.",
+      "trigger": {
+        "signals": [
+          "accessible",
+          "accessibility",
+          "a11y",
+          "wcag",
+          "screen reader",
+          "keyboard navigation",
+          "keyboard only",
+          "contrast",
+          "colour blind",
+          "color blind",
+          "aria",
+          "focus order",
+          "tab order",
+          "assistive",
+          "reduced motion",
+          "not usable"
+        ],
+        "families": [
+          "component",
+          "page-route",
+          "primitive-surface"
+        ],
+        "verbs": [
+          "update",
+          "create"
+        ]
+      },
+      "revisitWhen": [
+        "A new interaction pattern is introduced that has no keyboard path.",
+        "The theme's semantic colours change.",
+        "A new component provider is adopted."
+      ],
+      "stations": [
+        {
+          "id": "exclusion-audit",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "Name who currently cannot use the product and which task they cannot complete, rather than listing violated rules.",
+          "entry": "The product has pages a person can attempt to use.",
+          "command": "desyium audit --json",
+          "exit": "Each blocked audience is named with the specific task they cannot complete.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "semantic-foundation",
+          "kind": "build",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Ensure every interactive control is a real control from its provider rather than a styled element, since assistive technology reads the element, not the appearance.",
+          "entry": "Blocked audiences are named.",
+          "command": "desyium audit --json",
+          "exit": "Every interactive element routes through a public System* control, and no clickable div or span remains.",
+          "gate": "none"
+        },
+        {
+          "id": "keyboard-path",
+          "kind": "build",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Give every task a complete keyboard path, including focus order, focus visibility, and escape from every trap.",
+          "entry": "Controls are real controls.",
+          "command": "desyium audit --json",
+          "exit": "Each named task is completed using only the keyboard, focus is always visible, and no overlay traps focus.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "contrast-tokens",
+          "kind": "build",
+          "principleStation": "complete-theme",
+          "artifact": "tokens",
+          "responsibility": "Correct insufficient contrast in the semantic token layer, not per component, so the fix holds everywhere the token is used.",
+          "entry": "The keyboard path is complete.",
+          "command": "desyium theme <theme-id>",
+          "exit": "Text and interface contrast meet the stated threshold at the token level, and no component patches contrast locally.",
+          "gate": "none"
+        },
+        {
+          "id": "motion-safety",
+          "kind": "build",
+          "principleStation": "experience-production",
+          "artifact": "motion",
+          "responsibility": "Ensure every motion experience honours a reduced-motion preference without losing the information the motion conveyed.",
+          "entry": "Contrast is corrected.",
+          "command": "desyium experience audit",
+          "exit": "Every experience declares reduced-motion behaviour and the information it carried remains available without motion.",
+          "gate": "none"
+        },
+        {
+          "id": "announcement-contract",
+          "kind": "build",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Make state changes perceivable to someone who cannot see them: loading, errors, validation, and results.",
+          "entry": "Motion is safe.",
+          "command": "desyium audit --json",
+          "exit": "Every asynchronous state change and error is announced, and no state is signalled by colour alone.",
+          "gate": "none"
+        },
+        {
+          "id": "assistive-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove each originally blocked task can now be completed by the audience that was blocked.",
+          "entry": "The announcement contract is in place.",
+          "command": "desyium doctor --json",
+          "exit": "Each task named in the exclusion audit is completed through the assistive path, verified on rendered output.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "performance-correction",
+      "name": "Perceived performance correction",
+      "recipe": "task.vue_frontend",
+      "status": "ready",
+      "purpose": "Make the product feel fast for the person using it, working from measurement rather than from assumptions about what is slow.",
+      "useWhen": "The user says the site is slow, sluggish, heavy, janky under load, or takes too long to become usable.",
+      "avoidWhen": "One image needs compressing and its owner is known. That is an exact correction.",
+      "trigger": {
+        "signals": [
+          "slow",
+          "sluggish",
+          "faster",
+          "performance",
+          "load time",
+          "loading",
+          "too heavy",
+          "feels heavy",
+          "page is heavy",
+          "site is heavy",
+          "bundle size",
+          "takes too long",
+          "laggy",
+          "lag",
+          "unresponsive",
+          "time to load",
+          "speed",
+          "loads slowly",
+          "loading slowly",
+          "takes forever",
+          "slow to load",
+          "feels slow"
+        ],
+        "families": [
+          "page-route",
+          "block",
+          "motion-experience"
+        ],
+        "verbs": [
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "A new dependency or provider is added.",
+        "A page gains a new data source.",
+        "Measured timing regresses past the stated budget."
+      ],
+      "stations": [
+        {
+          "id": "slowness-measurement",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "Measure what is actually slow, where, and for whom, before changing anything. A felt slowness and a measured one are often different things.",
+          "entry": "The product is running and reachable.",
+          "command": "desyium doctor --json",
+          "exit": "The slow interaction, its measured timing, and the conditions that produce it are recorded. No cause is assumed yet.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "performance-budget",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "State what fast enough means for this product as a number, so the work has a finish line.",
+          "entry": "Slowness is measured.",
+          "command": "desyium doctor --json",
+          "exit": "A stated budget exists for the measured interaction, agreed with the user.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "cost-attribution",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Attribute the measured cost to its real owner: payload, blocking work, data waiting, layout, or motion.",
+          "entry": "A budget exists.",
+          "command": "desyium audit --json",
+          "exit": "Each measured cost traces to a named owner, and the largest contributor is identified rather than guessed.",
+          "gate": "none"
+        },
+        {
+          "id": "payload-reduction",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Reduce what must arrive and execute before the interaction becomes usable, through selection and generated output rather than hand-tuning.",
+          "entry": "Cost is attributed.",
+          "command": "desyium sync",
+          "exit": "The attributed payload cost is reduced and doctor still passes, with no component dropped that a page requires.",
+          "gate": "none"
+        },
+        {
+          "id": "motion-cost",
+          "kind": "build",
+          "principleStation": "experience-production",
+          "artifact": "experience",
+          "responsibility": "Correct motion that competes with the work the browser must do to become interactive.",
+          "entry": "Payload is reduced.",
+          "command": "desyium experience audit",
+          "exit": "No experience animates a property that forces layout during the critical path, and reduced-motion remains honoured.",
+          "gate": "none"
+        },
+        {
+          "id": "perceived-response",
+          "kind": "build",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Make the product acknowledge input immediately even when the underlying work is still running, since perceived speed is what the user reports.",
+          "entry": "Motion cost is corrected.",
+          "command": "desyium audit --json",
+          "exit": "Every action over the stated threshold shows immediate acknowledgement, and no interaction appears frozen.",
+          "gate": "none"
+        },
+        {
+          "id": "budget-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Re-measure the original interaction under the original conditions and compare against the budget.",
+          "entry": "Perceived response is in place.",
+          "command": "desyium doctor --json",
+          "exit": "The measured interaction meets its stated budget under the conditions recorded at the start, measured not assumed.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "responsive-correction",
+      "name": "Responsive form correction",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "purpose": "Make each layout hold its meaning at every width, correcting the responsive contract rather than patching the width where it was noticed.",
+      "useWhen": "The user says the site breaks, looks wrong, or is unusable on mobile, tablet, or at some width, or that nothing lines up.",
+      "avoidWhen": "One block overflows at one width and its owner is known. That is an exact correction.",
+      "trigger": {
+        "signals": [
+          "responsive",
+          "breakpoint",
+          "small screen",
+          "narrow screen",
+          "on desktop",
+          "overflow",
+          "horizontal scroll",
+          "cut off",
+          "does not fit",
+          "doesnt fit",
+          "nothing lines up",
+          "misaligned",
+          "cramped",
+          "squashed",
+          "on mobile it",
+          "breaks on mobile",
+          "on a phone",
+          "mobile layout",
+          "phone layout",
+          "fits on mobile",
+          "fit on mobile",
+          "fits on a phone",
+          "wrong on mobile",
+          "unusable on mobile"
+        ],
+        "families": [
+          "block",
+          "page-route",
+          "primitive-surface"
+        ],
+        "verbs": [
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "A new block is added to a page with an existing responsive contract.",
+        "The grid or spacing scale changes.",
+        "A new target device class is supported."
+      ],
+      "stations": [
+        {
+          "id": "width-inventory",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "Establish which widths matter for this product's real audience and what must remain true at each, rather than testing the width that happened to be noticed.",
+          "entry": "The product renders.",
+          "command": "desyium doctor --json",
+          "exit": "The target widths are named with what must stay readable, reachable, and intact at each.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "break-attribution",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Find every width at which a layout loses its meaning, and attribute each break to its owning block, layout, or primitive.",
+          "entry": "Target widths are named.",
+          "command": "desyium audit --json",
+          "exit": "Each break is recorded with the width, the owner, and what was lost. Symptoms at the page level are traced to their owner.",
+          "gate": "none"
+        },
+        {
+          "id": "layout-contract",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Correct the responsive contract in the owning layout, so the fix holds for every block using it rather than only the one observed.",
+          "entry": "Breaks are attributed.",
+          "command": "desyium info layout <layout-id>",
+          "exit": "Each break's owning layout declares its behaviour across the target widths through registered layouts, with no page-local width patches.",
+          "gate": "none"
+        },
+        {
+          "id": "spacing-scale",
+          "kind": "build",
+          "principleStation": "complete-theme",
+          "artifact": "tokens",
+          "responsibility": "Correct spacing and type that were tuned for one width in the token scale, since arbitrary values are what stop things lining up.",
+          "entry": "The layout contract is corrected.",
+          "command": "desyium theme <theme-id>",
+          "exit": "Spacing and type come from the fluid token scale at every target width, and no reusable value is hard-coded.",
+          "gate": "none"
+        },
+        {
+          "id": "reachability",
+          "kind": "build",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Ensure every control remains reachable and operable at the narrowest target width, including ones that move into overlays.",
+          "entry": "The spacing scale is corrected.",
+          "command": "desyium audit --json",
+          "exit": "Every primary action is reachable and operable at the narrowest width, and nothing is only reachable by a hover that has no touch path.",
+          "gate": "none"
+        },
+        {
+          "id": "surface-continuity",
+          "kind": "build",
+          "principleStation": "foundation-proof",
+          "artifact": "surface",
+          "responsibility": "Ensure backgrounds, primitives, and block boundaries stay continuous as the layout reflows.",
+          "entry": "Controls are reachable.",
+          "command": "desyium doctor --json",
+          "exit": "No primitive, background, or block seam breaks, tiles, or overflows at any target width.",
+          "gate": "none"
+        },
+        {
+          "id": "width-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove every target width against the stated requirements on rendered output.",
+          "entry": "Surfaces are continuous.",
+          "command": "desyium doctor --json",
+          "exit": "Every target width is inspected on rendered output and meets what the width inventory required, with no horizontal page scroll.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "content-migration",
+      "name": "Content migration",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "purpose": "Move real content into the system's structures without losing meaning or breaking what already links to it.",
+      "useWhen": "The user asks to bring content over from an old site, import copy, or replace placeholder content with real content.",
+      "avoidWhen": "One heading's wording is being corrected in place. That is an exact correction.",
+      "trigger": {
+        "signals": [
+          "migrate",
+          "migration",
+          "import the content",
+          "content from the old",
+          "old site",
+          "existing content",
+          "move the content",
+          "bring over",
+          "real content",
+          "replace the placeholder",
+          "placeholder copy",
+          "lorem ipsum"
+        ],
+        "families": [
+          "page-route",
+          "block"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "More source content is discovered after the inventory was agreed.",
+        "A source URL that was migrated changes or is republished.",
+        "A block's content contract changes after content was fitted to it."
+      ],
+      "stations": [
+        {
+          "id": "content-inventory",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "Establish what content exists, what it is for, and what must survive the move, before any structure is chosen for it.",
+          "entry": "The source content is reachable.",
+          "command": "desyium doctor --json",
+          "exit": "Every piece of source content is listed with its purpose, and what must be kept, rewritten, or dropped is decided with the user.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "structure-fit",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Decide which page and block owns each retained piece, so content is placed by meaning rather than by resemblance.",
+          "entry": "The inventory is agreed.",
+          "command": "desyium info page-set <id>",
+          "exit": "Every retained piece maps to one owning page and block, and content that fits no block is named as a structure gap rather than forced in.",
+          "gate": "none"
+        },
+        {
+          "id": "content-contract",
+          "kind": "plan",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Fit content to each block's real contract, including the lengths and states the block actually supports.",
+          "entry": "Structure is mapped.",
+          "command": "desyium info block <block-id>",
+          "exit": "Every mapped piece satisfies its block's content contract, with empty, short, and overlong cases considered.",
+          "gate": "none"
+        },
+        {
+          "id": "asset-transfer",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Bring images and media across through project-owned paths at the sizes the layout actually needs.",
+          "entry": "Content fits its blocks.",
+          "command": "desyium sync",
+          "exit": "Every referenced asset resolves from a project-owned path, and no asset is hot-linked to the source site.",
+          "gate": "none"
+        },
+        {
+          "id": "link-continuity",
+          "kind": "build",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Preserve what already points at the old locations, since a migration that breaks inbound links loses the audience it was for.",
+          "entry": "Assets are transferred.",
+          "command": "desyium page check <page-id>",
+          "exit": "Every migrated source URL either resolves or redirects to its new owner, and no internal link points at a missing route.",
+          "gate": "none"
+        },
+        {
+          "id": "meaning-review",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Confirm the migrated content still says what it was for, in the new structure, to the user who owns it.",
+          "entry": "Links are continuous.",
+          "command": "desyium audit --json",
+          "exit": "The user confirms each migrated page still conveys its intent, and nothing important was lost in the fitting.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "full-redesign",
+      "name": "Full product redesign",
+      "recipe": "task.whole_product",
+      "status": "ready",
+      "purpose": "Redesign an existing product from what it must communicate, keeping what works and replacing what does not, rather than restyling what is there.",
+      "useWhen": "The user asks to redesign, overhaul, modernize, or rethink an existing site or app as a whole.",
+      "avoidWhen": "One page or one section is being redesigned. Use the structure rebuild or block plan.",
+      "trigger": {
+        "signals": [
+          "redesign",
+          "will not scale",
+          "wont scale",
+          "will overflow",
+          "does not scale",
+          "explain itself",
+          "self explanatory",
+          "should be obvious",
+          "have to wonder",
+          "visually explain",
+          "overhaul",
+          "revamp",
+          "modernize",
+          "modernise",
+          "rethink the whole",
+          "whole thing",
+          "start fresh",
+          "new look",
+          "complete refresh",
+          "looks dated",
+          "looks cheap",
+          "feels cheap",
+          "feels dated",
+          "feels amateur",
+          "does not convey",
+          "doesnt convey",
+          "redo the",
+          "redo the entire",
+          "rebuild the entire",
+          "rebuild the whole",
+          "the entire website",
+          "the whole website",
+          "the entire site",
+          "production standard"
+        ],
+        "families": [
+          "brand-theme",
+          "page-route",
+          "block"
+        ],
+        "verbs": [
+          "update",
+          "create"
+        ]
+      },
+      "revisitWhen": [
+        "The audience or positioning changes after the redesign is underway.",
+        "A page proves to have a purpose the new structure does not serve.",
+        "The user rejects the new direction at a review gate."
+      ],
+      "stations": [
+        {
+          "id": "current-assessment",
+          "kind": "plan",
+          "principleStation": "project-orientation",
+          "artifact": "brief",
+          "responsibility": "Establish what the current product does well, what fails, and what must be preserved, so the redesign is not a restart that discards working decisions.",
+          "entry": "The existing product is reachable and its Desyium integration resumes.",
+          "command": "desyium resume --json --no-write",
+          "exit": "What works, what fails, and what must be preserved are each named specifically, with the user's agreement.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "redesign-intent",
+          "kind": "plan",
+          "principleStation": "brand-discovery",
+          "artifact": "brief",
+          "responsibility": "State what the product must communicate and to whom after the redesign, and how that differs from now.",
+          "entry": "The current product is assessed.",
+          "command": "desyium brief create",
+          "exit": "The intended perception, audience, and the specific gap from today's perception are written down and confirmed.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "brand-direction",
+          "kind": "plan",
+          "principleStation": "brand-discovery",
+          "artifact": "moodboard",
+          "responsibility": "Turn the stated intent into a referenced visual and verbal direction, with prohibitions, before any value is chosen.",
+          "entry": "Redesign intent is confirmed.",
+          "command": "desyium moodboard create",
+          "exit": "The direction is expressed through structured references with explicit prohibitions, and nothing is copied outright.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "brand-contract",
+          "kind": "plan",
+          "principleStation": "brand-discovery",
+          "artifact": "theme",
+          "responsibility": "Convert the direction into a traceable contract from customer to constraint to value, so each later choice has a reason.",
+          "entry": "The direction is approved.",
+          "command": "desyium brand create",
+          "exit": "Every planned token family, geometry, density, material, motion, and voice decision traces to a stated reason.",
+          "gate": "none"
+        },
+        {
+          "id": "new-theme",
+          "kind": "plan",
+          "principleStation": "complete-theme",
+          "artifact": "theme",
+          "responsibility": "Own the complete theme from the brand contract: all font roles, semantic roles, presets, geometry, material, motion, voice, and prohibitions.",
+          "entry": "The brand contract is complete.",
+          "command": "desyium theme <theme-id>",
+          "exit": "The theme owns every font and semantic role and every component preset, each value traces to the contract, and the user has seen it rendered and said it is right. Reusing an approved theme is a decision the user confirms on the rendered result, not one the station records for itself.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "theme-foundation",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Regenerate canonical CSS and the usage-layer mirror so the new theme is executable rather than described.",
+          "entry": "The theme is complete.",
+          "command": "desyium sync",
+          "exit": "desyium doctor passes and generated CSS carries the new theme's values.",
+          "gate": "none"
+        },
+        {
+          "id": "component-board",
+          "kind": "plan",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Prove the component inventory renders correctly under the new theme before any page is rebuilt, since every page inherits these.",
+          "entry": "The foundation is executable.",
+          "command": "desyium audit --json",
+          "exit": "Every selected component renders under the new theme in its real states, reviewed by the user.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "page-purpose-review",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "page",
+          "responsibility": "Re-decide which pages the product needs, since a redesign is the point at which a page that should not exist can be removed.",
+          "entry": "The component board is approved.",
+          "command": "desyium list page-sets",
+          "exit": "The page set is re-selected against the new intent, and each kept, added, or removed page has a reason.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "block-architecture",
+          "kind": "plan",
+          "principleStation": "page-block-architecture",
+          "artifact": "block",
+          "responsibility": "Choose the ordered blocks that carry each page's argument to its audience, reusing registered blocks before inventing any.",
+          "entry": "The page set is decided.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "Each page has an ordered block composition with a primary action, and compositions vary by page purpose rather than repeating.",
+          "gate": "none"
+        },
+        {
+          "id": "block-production",
+          "kind": "build",
+          "principleStation": "block-production",
+          "artifact": "block",
+          "responsibility": "Implement the planned composition from System wrappers, registered blocks, and selected surfaces, so what follows applies to blocks that exist rather than to a plan of them.",
+          "entry": "Each page has an ordered block composition.",
+          "command": "desyium sync",
+          "exit": "Every planned block is implemented from a registered owner, renders in the consumer, and no page hand-writes a value a selected owner already carries.",
+          "gate": "none"
+        },
+        {
+          "id": "motion-layer",
+          "kind": "build",
+          "principleStation": "experience-production",
+          "artifact": "experience",
+          "responsibility": "Apply motion from the registered experience layer so movement expresses the brand rather than decorating it.",
+          "entry": "The planned blocks are implemented and render.",
+          "command": "desyium experience apply <id> --target <selector>",
+          "exit": "Every block states whether it moves and under which registered experience, and a redesign in which no block moves is shown to the user as a rendered result and explicitly accepted rather than recorded as a decision the station made alone.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "connection-layer",
+          "kind": "build",
+          "principleStation": "cross-block-composition",
+          "artifact": "transition",
+          "responsibility": "Make every block boundary a deliberate handoff rather than an accidental seam.",
+          "entry": "Motion is applied.",
+          "command": "desyium info connection <id>",
+          "exit": "Every adjacent block pair declares how its boundary continues, hands off, fades, converges, or deliberately stops, and a redesign in which every seam deliberately stops is shown to the user and explicitly accepted rather than self-certified.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "redesign-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the redesigned product conveys the stated intent and preserved what was named worth keeping.",
+          "entry": "The connection layer is complete.",
+          "command": "desyium doctor --json",
+          "exit": "The user confirms the new product conveys the intended perception, and everything named preserved in the assessment is still present.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "product",
+      "createsProduct": true
+    },
+    {
+      "id": "system-repair",
+      "name": "Repair the build system itself",
+      "recipe": "task.problem_intake",
+      "status": "ready",
+      "purpose": "Repair the tooling, skills, routers, and harnesses that every other plan depends on, starting from a reproduced failure rather than from a guess, so the next agent starting fresh builds correctly instead of inheriting the same defect.",
+      "useWhen": "The user reports that the system's own machinery is wrong or blocking: a skill, router, work plan, harness, gate, or CLI does not route, does not run, drifted between copies, or lets a bad build start.",
+      "avoidWhen": "The product is at fault rather than the system. A wrong page, theme, block, or component is a product correction and belongs to its own plan, even when the fix touches a generator.",
+      "trigger": {
+        "signals": [
+          "the harness",
+          "test suite",
+          "the skill is broken",
+          "the router",
+          "context router",
+          "work plan",
+          "work plans",
+          "station generation",
+          "release gate",
+          "the gates",
+          "parity",
+          "drift",
+          "drifted",
+          "out of sync",
+          "the tooling",
+          "the system itself",
+          "desyium itself",
+          "build path",
+          "produce website",
+          "produce websites",
+          "blocking the build",
+          "does not route",
+          "doesn't route",
+          "scope determination",
+          "problem with dysium",
+          "problem with desyium",
+          "dysium currently",
+          "desyium currently",
+          "get dysium to",
+          "get desyium to",
+          "dysium should",
+          "desyium should",
+          "orchestration",
+          "simultaneous planning",
+          "checks should not hold",
+          "dysium repair",
+          "desyium repair",
+          "dysium needs",
+          "desyium needs",
+          "dysium has no",
+          "desyium has no",
+          "dysium lacks",
+          "desyium lacks",
+          "dysium refuses",
+          "desyium refuses",
+          "dysium refused",
+          "desyium refused",
+          "dysium cannot",
+          "desyium cannot",
+          "dysium does not",
+          "desyium does not",
+          "dysium doesn't",
+          "desyium doesn't",
+          "dysium could",
+          "desyium could",
+          "give dysium",
+          "give desyium",
+          "extend dysium",
+          "extend desyium",
+          "teach dysium",
+          "teach desyium"
+        ],
+        "families": [
+          "desyium-operation"
+        ],
+        "verbs": [
+          "create",
+          "update",
+          "remove"
+        ]
+      },
+      "revisitWhen": [
+        "A harness is added, renamed, or its command changes.",
+        "A skill is copied to a new cache, which is where parity silently breaks.",
+        "A new work plan or route is registered, since coverage is only as wide as what a harness actually executes."
+      ],
+      "stations": [
+        {
+          "id": "failure-reproduction",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "Run the thing that is reported broken and capture its exact output, so the defect is a recorded fact rather than a reading of the complaint. Route the request cold with desyium plan route first: a report about Dysium that the router sends to a product plan is a defect of its own and is recorded here, not found at the fresh start.",
+          "entry": "The user has named a system behaviour that is wrong or blocking.",
+          "command": "desyium doctor --json",
+          "exit": "The failure is reproduced and its exact command, exit code, and message are recorded, or the report is shown not to reproduce and that is stated.",
+          "gate": "none"
+        },
+        {
+          "id": "authored-contract",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "Read the authored contract the failing machinery is meant to satisfy and decide which side is wrong, because a failing assertion is as often a correct expectation as a wrong one. For each command added or changed, state what it must do relative to the commands beside it (a background dispatch starts whatever next would start), so a later check does not discover the relation. Before any option, run desyium find with the need in a few words and name the existing owner each option extends (--existing-owner), or what was searched and why none fits (--no-existing-owner); a second record or viewer beside an existing owner is never an option. For each new or changed rule, state the live input it is judged on (which record, field or message, and at which moment) and run the rule once against a real record of that input, so a rule judged on the wrong input is caught here and not at regression-proof.",
+          "entry": "The failure is reproduced.",
+          "command": "desyium plan show <plan-id>",
+          "exit": "For each failure it is stated whether the expectation or the mechanism is at fault, with the authored source named, and each new rule names the live input it is judged on and the real record it was run against once.",
+          "gate": "user-inspection",
+          "ownerSearch": true
+        },
+        {
+          "id": "blast-radius",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "Establish every copy, cache, and caller of the machinery about to change, since the same file existing in three places is how a repair lands in one and not the others. Project settings that start a Dysium hook are copies too: list every folder desyium project align finds, not only the folders holding work records. For each project the change reaches, measure the records each reached project actually holds (work ledgers, product map, question works, route records, project settings) by reading them, not from memory, since a project planned only in prose holds none and is reached differently from one with a published map.",
+          "entry": "The faulty side is named.",
+          "command": "desyium plan route --request \"...\"",
+          "exit": "Every copy of each file to be changed is listed with its path, every harness that exercises it is named, and each reached project is listed with the records it holds, as measured.",
+          "gate": "none"
+        },
+        {
+          "id": "mechanism-repair",
+          "kind": "build",
+          "principleStation": "business-logic",
+          "artifact": "logic",
+          "responsibility": "Change the mechanism at its cause, not at the assertion that caught it, and leave the reason in the code where the next reader will hit it.",
+          "entry": "The blast radius is known.",
+          "command": "desyium sync",
+          "exit": "The reproduced failure no longer reproduces, and no assertion was weakened or deleted to achieve it.",
+          "gate": "none"
+        },
+        {
+          "id": "coverage-extension",
+          "kind": "build",
+          "principleStation": "product-validation",
+          "artifact": "audit",
+          "responsibility": "Add the check that would have caught this defect before a user did, since a repair without one leaves the same hole open.",
+          "entry": "The mechanism is repaired.",
+          "command": "desyium audit",
+          "exit": "A harness now fails if the defect returns, and every registered harness actually executes rather than stopping at the first failure.",
+          "gate": "none"
+        },
+        {
+          "id": "regression-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Run every suite the change can reach, not only the one that was failing, and report each result rather than the first.",
+          "entry": "Coverage exists for the defect.",
+          "command": "desyium doctor --json",
+          "exit": "Every suite covering the changed files has been run and its counts reported, with any pre-existing failure named as pre-existing.",
+          "gate": "none"
+        },
+        {
+          "id": "parity-sync",
+          "kind": "build",
+          "principleStation": "contribution-decision",
+          "artifact": "contribution",
+          "responsibility": "Propagate the repair to every copy found in the blast radius and prove they are identical, because a system that differs per agent is not one system.",
+          "entry": "The suites pass.",
+          "command": "desyium sync",
+          "exit": "Every copy of every changed file is byte-identical by checksum, and the checksums are shown.",
+          "gate": "none"
+        },
+        {
+          "id": "fresh-start-proof",
+          "kind": "check",
+          "principleStation": "contribution-decision",
+          "artifact": "contribution",
+          "responsibility": "Prove an agent starting from nothing now reaches a correct first station, which is the outcome the repair was for rather than a green suite.",
+          "entry": "All copies are identical.",
+          "command": "desyium resume",
+          "exit": "A cold route of the original request selects a plan with its stations in order, and the user confirms that first station is the right place to begin.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "brand-foundation",
+      "name": "Brand meaning and its design system",
+      "recipe": "task.trilium_website",
+      "status": "ready",
+      "purpose": "Build the brand from the message it must convey through to an executable theme, so a design system rests on stated meaning rather than on tokens chosen because they looked right.",
+      "useWhen": "The project has no approved brand interpretation or no complete theme, and any later work would be styling against nothing. Also when the user asks for branding, positioning, or a design system from the beginning.",
+      "avoidWhen": "An approved brand and complete theme already exist and the user is correcting one of their values. That is a theme correction.",
+      "trigger": {
+        "signals": [
+          "brand foundation",
+          "design system",
+          "brand identity",
+          "positioning",
+          "brand from scratch",
+          "what we stand for",
+          "brand meaning",
+          "visual identity",
+          "brand strategy",
+          "no design system",
+          "design language"
+        ],
+        "families": [
+          "brand-theme"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "The company's audience or offer changes, because positioning derived from the old one no longer holds.",
+        "A theme value is being argued about repeatedly, which means the interpretation above it was never settled.",
+        "A new surface is added that the brand interpretation never anticipated."
+      ],
+      "stations": [
+        {
+          "id": "project-orientation",
+          "kind": "plan",
+          "principleStation": "project-orientation",
+          "artifact": "brief",
+          "responsibility": "Establish the company, its audience, the purpose of the product, and the one action that matters most, because every later decision is measured against these.",
+          "entry": "The user has named a project to build or rebuild.",
+          "command": "desyium brief create",
+          "exit": "A project brief records company, audience, purpose, and dominant action, and the user confirms each is right rather than plausible.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "reference-territory",
+          "kind": "plan",
+          "principleStation": "brand-discovery",
+          "artifact": "moodboard",
+          "responsibility": "Select a structured reference territory with readable evidence, so direction is chosen from something examinable rather than asserted.",
+          "entry": "The brief is confirmed.",
+          "command": "desyium moodboard create",
+          "exit": "A structured moodboard names its territory and the evidence for it, and nothing in it is treated as brand truth yet.",
+          "gate": "none"
+        },
+        {
+          "id": "brand-interpretation",
+          "kind": "plan",
+          "principleStation": "brand-interpretation",
+          "artifact": "brief",
+          "responsibility": "Interpret the confirmed evidence into positioning, identity, messaging, and system implications that can each be traced back to something the user said.",
+          "entry": "A reference territory exists with its evidence.",
+          "command": "desyium brand create",
+          "exit": "An approved brand authority states positioning, identity, messaging, and system implications, each traceable to brief or moodboard evidence, and the user approves it.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "complete-theme",
+          "kind": "plan",
+          "principleStation": "complete-theme",
+          "artifact": "theme",
+          "responsibility": "Translate the approved interpretation into one complete theme, without promoting a reference example into brand truth.",
+          "entry": "The brand authority is approved.",
+          "command": "desyium theme select <theme-id>",
+          "exit": "A complete theme is deliberately selected with a themeSelection record, every token traces to a brand implication rather than to a reference, and the user has seen the theme rendered and said it is right.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "executable-foundation",
+          "kind": "build",
+          "principleStation": "executable-foundation",
+          "artifact": "css",
+          "responsibility": "Install the canonical CSS, routes, provider adapters, and runtime so the theme is executable rather than declared.",
+          "entry": "A complete theme is selected.",
+          "command": "desyium sync",
+          "exit": "Generated output carries the theme, doctor reports no foundation failure, and no page hand-writes a value the theme owns.",
+          "gate": "none"
+        },
+        {
+          "id": "system-inventory",
+          "kind": "plan",
+          "principleStation": "component-primitive-selection",
+          "artifact": "component",
+          "responsibility": "Select the component jobs, primitives, recipes, and surfaces the product will actually compose from, so later production reuses rather than reinvents.",
+          "entry": "The foundation is executable.",
+          "command": "desyium list components",
+          "exit": "Every selected owner is registered and resolvable, and any gap is recorded as a contribution decision rather than filled with local source.",
+          "gate": "none"
+        },
+        {
+          "id": "foundation-proof",
+          "kind": "check",
+          "principleStation": "foundation-proof",
+          "artifact": "surface",
+          "responsibility": "Prove the selected system composes before any page depends on it, because a foundation proven only by the pages above it cannot be corrected without breaking them.",
+          "entry": "The system inventory is selected.",
+          "command": "desyium audit",
+          "exit": "Selected components and surfaces compose in isolation, and the user confirms the result reads as the brand it came from.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "production-acceptance",
+      "name": "Prove it is production, not merely finished",
+      "recipe": "task.production",
+      "status": "ready",
+      "purpose": "Close the distance between a build that runs and a product the user will stand behind, by proving the technical contract, taking the visual verdict separately, and deciding what the project owes back to the system.",
+      "useWhen": "A build is functionally complete and the question is whether it is production. Also when the user asks for a production-ready result, a launch check, or acceptance.",
+      "avoidWhen": "The build is unfinished. Acceptance of an incomplete product is the false confidence this plan exists to prevent.",
+      "trigger": {
+        "signals": [
+          "production ready",
+          "production quality",
+          "good production",
+          "launch",
+          "go live",
+          "ship it",
+          "sign off",
+          "acceptance",
+          "is it done",
+          "release the site"
+        ],
+        "families": [
+          "page-route",
+          "desyium-operation"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "Any page, block, or theme value changes after acceptance, because the verdict was given on what was shown.",
+        "A new route is added, since acceptance covered the inventory that existed.",
+        "The user reports something they would not stand behind, which means the visual verdict was taken too cheaply.",
+        "A surface is shown with data the user did not put there, because acceptance was then taken on a product demonstrating itself rather than serving them."
+      ],
+      "stations": [
+        {
+          "id": "context-restoration",
+          "kind": "plan",
+          "principleStation": "context-restoration",
+          "artifact": "intent",
+          "responsibility": "Compile the current state into a portable context packet, so acceptance is judged against a recorded state rather than a remembered one.",
+          "entry": "The build is functionally complete.",
+          "command": "desyium context compile",
+          "exit": "A context packet records the active station, owners, and evidence, and it validates.",
+          "gate": "none"
+        },
+        {
+          "id": "technical-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the registry, generated routes, pages, experiences, accessibility, and consumer runtime, claiming nothing about whether the result is good.",
+          "entry": "A context packet exists.",
+          "command": "desyium doctor --json",
+          "exit": "Doctor passes with no failing check, and every failure that was waived is named with its reason.",
+          "gate": "none"
+        },
+        {
+          "id": "rendered-evidence",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "audit",
+          "responsibility": "Inspect what the browser actually renders, not what the source says, because every acceptance failure so far has lived in the gap between them.",
+          "entry": "The technical proof passes.",
+          "command": "desyium audit",
+          "exit": "Each route has been inspected as rendered output, and its measurements and accessibility tree are recorded rather than assumed. The disclosure check (desyium doctor, disclosure tokens) found no prohibited token in the built output, or the project states it has nothing to withhold.",
+          "gate": "none"
+        },
+        {
+          "id": "live-data-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "audit",
+          "responsibility": "Prove every figure on every surface comes from the user's own records, and that whatever keeps those records current is actually running, because a surface rendering seeded data is indistinguishable from a working product until the user looks for themselves in it and does not find themselves.",
+          "entry": "Rendered evidence exists for every route.",
+          "command": "desyium audit",
+          "exit": "Every displayed figure traces to a record the user owns, no fixture, seed, sample or demo record remains in the store the product reads, and each ingest or sync the product depends on is named with when it last ran and what it last brought in.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "design-acceptance",
+          "kind": "check",
+          "principleStation": "design-acceptance",
+          "artifact": "validation",
+          "responsibility": "Take the user's explicit visual verdict, independently of technical success, because passing every check is not the same as being worth showing anyone.",
+          "entry": "The data on every surface is proven to be the user's own, and current.",
+          "command": "desyium review create",
+          "exit": "The user has given an explicit accept or reject on the rendered result, and a rejection names what must change rather than being recorded as a pass.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "contribution-decision",
+          "kind": "plan",
+          "principleStation": "contribution-decision",
+          "artifact": "contribution",
+          "responsibility": "Decide which gaps filled during the build are reusable system contributions and which are project-specific, now that both proofs are in.",
+          "entry": "Design acceptance is recorded.",
+          "command": "desyium registry check",
+          "exit": "Every local addition is either promoted to the registry or recorded as deliberately project-specific with its reason.",
+          "gate": "none"
+        }
+      ],
+      "scope": "bounded"
+    },
+    {
+      "id": "application-architecture",
+      "name": "System builder: plan a system the way notes describe, then build it",
+      "recipe": "task.whole_product",
+      "status": "ready",
+      "purpose": "Plan a system from the user's description through the system builder (blueprint method revision 2: description, global layer, data, data stations, functional units, gaps, flow relatedness, categories, pages, navigation, page design), then build it from the tree: data first, then units, then pages, each element's code recorded on the tree so a later change says exactly what to rework or remove.",
+      "useWhen": "The user asks for a system or app, or for what it should do, and its planning (data, stations, functional units, pages) is not in a published system blueprint yet, or has to be redone from the original requirements.",
+      "avoidWhen": "The system blueprint exists and something in it changes: that is system-change. One wrong rule inside an existing contract is a bounded logic correction.",
+      "trigger": {
+        "signals": [
+          "architecture",
+          "not being used",
+          "never used",
+          "built but not",
+          "is it being applied",
+          "nothing is automated",
+          "should be automated",
+          "data model",
+          "set up the backend",
+          "business logic",
+          "doctype",
+          "schema",
+          "how should this be structured",
+          "workflow engine",
+          "state machine",
+          "permissions model",
+          "multi tenant",
+          "set it up properly",
+          "build the app",
+          "build an app",
+          "set up the architecture",
+          "setup the architecture",
+          "what was needed",
+          "original requirements",
+          "first requirements",
+          "needed from the start",
+          "is it built in",
+          "is built in",
+          "build it properly",
+          "should be automatic",
+          "should happen automatically",
+          "get it setup",
+          "get it set up",
+          "source of truth",
+          "which page",
+          "page responsibilities",
+          "ui map",
+          "plan the pages",
+          "where should this live",
+          "one place to edit",
+          "one home",
+          "one page one source",
+          "shown read-only",
+          "plan the page",
+          "page planning",
+          "what should be stored",
+          "where you go to enter",
+          "take you to the"
+        ],
+        "families": [
+          "desyium-operation",
+          "page-route"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "A new person or role appears: the people, their permissions and the security station of every doctype they touch are filled again.",
+        "A feature needs data no doctype holds: the data step was planned from too little; add the doctype and answer its stations.",
+        "An answered station has no functional unit: its value was never named; name the unit or record why it is not needed.",
+        "A page edits a doctype whose home is another page: the single source of truth rule was overridden; the page step is redone."
+      ],
+      "stations": [
+        {
+          "id": "description",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "description",
+          "responsibility": "Read the user's words and the code, and fill the system blueprint from them in one plan: the people, the data to capture first, then the functional units. Every sentence lands on an element (people, globals, doctypes, stations, units, pages) or is marked context with why; the fill refuses one that lands nowhere.",
+          "entry": "The user has described the system, or the original requirements are retained.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "The fill is published (product blueprint shows step 1 done), and the review of the fill is running in the background beside the work.",
+          "gate": "none"
+        },
+        {
+          "id": "global-layer",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "global",
+          "responsibility": "Decide the global layer every page shares: brand, UI and components, forms, routing, structural layout and typography; SEO and mobile by default. Fill from the house standard where the user said nothing, marked assumed.",
+          "entry": "The description is filled.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Global done: every part answered, from the user's words or assumed and listed for review.",
+          "gate": "none"
+        },
+        {
+          "id": "data-structure",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "system",
+          "systemStep": "data",
+          "responsibility": "Set the foundation: every doctype the system needs (one need usually spans several), its schema (fields) and its business logic, before any page.",
+          "entry": "The description and global layer are filled.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Data and data structure done: every main doctype has fields; its logic is stated where it has any.",
+          "gate": "none"
+        },
+        {
+          "id": "data-stations",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "system",
+          "systemStep": "stations",
+          "responsibility": "For each main doctype answer the seven data stations: how it is created, viewed, managed, used, how its state and type are managed, and who may do it, each from the standard response list or a custom answer for a complex need.",
+          "entry": "The doctypes and their schemas are filled.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Data stations done: every station of every main doctype answered or marked not needed with why. Every main doctype can be created, read, updated and deleted (its manage station), unless the station records why not.",
+          "gate": "none"
+        },
+        {
+          "id": "functional-units",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "units",
+          "responsibility": "Assign every station answer to a functional unit named for the value it adds, and fill each unit: flow, facts (device, the people, the situation), value, UI and the generators it is built with, entries and exits with their likelihood, constraints. What a unit works out (a forecast, an order size, a schedule, a price, a risk) is given an established method with desyium calculation choose, and the doctypes are given the fields that method takes.",
+          "entry": "The stations are answered.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Functional units done: no answered station is unowned, and every unit's parts are filled.",
+          "gate": "none"
+        },
+        {
+          "id": "unit-exploration",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "explore",
+          "responsibility": "Explore every functional unit (blueprint method revision 3): why it exists (trigger, today without it, success, its number); each person's reality (how often, where, device, posture, state of mind, skill, what they want including in bad faith, what interrupts them); the loop step by step with what the screen shows and its taps; every standard variant (interrupted, mistake, missing data, offline, two at once, first time) handled or set aside with why; misuse and what catches it; what it writes and which units read it; the decisions those force, each citing the realities it rests on and the alternatives it beat; measures with targets. Then dispatch an independent challenge round per unit (desyium question ask, then dispatch) that walks it as each person, a hostile one, a newcomer and on a bad day; record every finding with what it changed, and repeat until a round finds nothing new (three at most, then what is open becomes an assumption).",
+          "entry": "The functional units are filled.",
+          "command": "desyium product blueprint fill --plan <plan.json with units[].exploration>; desyium product blueprint --stage explore --open",
+          "exit": "product blueprint shows Unit exploration done: every unit settled by an independent round that found nothing new, and no exploration gap open.",
+          "gate": "none"
+        },
+        {
+          "id": "gaps-and-assumptions",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "gaps",
+          "responsibility": "Fill every blank: assume what can be reasoned out (each listed as an assumption owed the user's review, never their verdict) and ask the user, once and all together, only what product blueprint ask lists.",
+          "entry": "Every functional unit is explored and settled.",
+          "command": "desyium product blueprint ask",
+          "exit": "No gap is left except what the user was asked; the user has the questions in one message and the assumptions for their one review.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "flow-relatedness",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "relatedness",
+          "responsibility": "Compute the flow relatedness matrix from the units' exits and entries by likelihood, shared doctypes and shared people (not guessed); override a cell only with its reason.",
+          "entry": "The gaps are filled or asked.",
+          "command": "desyium product blueprint matrix",
+          "exit": "product blueprint matrix shows every pair with its score and why; every override says why.",
+          "gate": "none"
+        },
+        {
+          "id": "category-tree",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "categories",
+          "responsibility": "Group the units into the category tree from the matrix, a large category split into sub-categories, and accept or rename it.",
+          "entry": "The matrix is computed.",
+          "command": "desyium product blueprint pages",
+          "exit": "The categories are the map's own (accepted with a fill of organise: true, or written by the planner).",
+          "gate": "none"
+        },
+        {
+          "id": "page-selection",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "pages",
+          "responsibility": "Select the pages under the single source of truth rule: each doctype's create and manage on one home page; each page has a category purpose, a scope, an overall layout and flow, and its units; a large category becomes a module of pages. The pages compile to page nodes that page-map check reads.",
+          "entry": "The categories are accepted.",
+          "command": "desyium product blueprint pages",
+          "exit": "product blueprint pages shows each page with its home, purpose, scope and units, no finding; desyium page-map check reports no rule unmet; the user has read the tree (DYSIUM-tree.html) and said the structure is right.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "navigation",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "navigation",
+          "responsibility": "Plan navigation to reduce clicks: every exit costed (same page 0, tab or button 1, menu 2); a likely exit costing two clicks moves its unit onto the same page or gets a button.",
+          "entry": "The pages are selected.",
+          "command": "desyium product blueprint pages",
+          "exit": "product blueprint shows Navigation done: no likely exit costs two clicks.",
+          "gate": "none"
+        },
+        {
+          "id": "page-design",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "design",
+          "responsibility": "Design every page from its units: their layout, the generators each names, the blocks in order of what matters most, before anything is built.",
+          "entry": "Planning is complete (steps 1 to 10 done).",
+          "command": "desyium product blueprint work",
+          "exit": "Every page records its design (pages[].design) in a fill; the user has seen the designs in one review.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "data-build",
+          "kind": "build",
+          "principleStation": "frappe-backend",
+          "artifact": "system",
+          "systemStep": "build:data",
+          "responsibility": "Build the data: each doctype, its schema and business logic, with the generators; record each doctype's files on the tree.",
+          "entry": "Every page is designed.",
+          "command": "desyium product blueprint work",
+          "exit": "product blueprint work owes no data element: every doctype is realised at its current contract (desyium product blueprint realize --element doctypes.<id> --files ...). Every document has create, read, update and delete, generated with desyium form admin scaffold, or a recorded archive in .desyium/crud.json. Every form comes from desyium form make (or desyium form scaffold for a form system), or records why it is hand-built in .desyium/forms/exemptions.json. What is printed on a paper is read into its form with --reads, why something is so is shown with desyium trace make, and what has to be worked out is made with desyium calculation make; none of them is written by the project.",
+          "gate": "none"
+        },
+        {
+          "id": "unit-build",
+          "kind": "build",
+          "principleStation": "frappe-backend",
+          "artifact": "system",
+          "systemStep": "build:unit",
+          "responsibility": "Build each functional unit once its doctypes are built and its page designed, with the form and layout generators it names; record each unit's files on the tree.",
+          "entry": "The data is built.",
+          "command": "desyium product blueprint work",
+          "exit": "Every unit is built from catalogue components imported from @/desyium, its forms with desyium form make <id> --plan (--reads where a paper is the source), its causes with desyium trace make, what it works out with desyium calculation make, and the component use doctor check passes. product blueprint work owes no unit: every unit is realised at its current contract.",
+          "gate": "none"
+        },
+        {
+          "id": "page-assembly",
+          "kind": "build",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "build:page",
+          "responsibility": "Assemble each page from its units in their order, with its exits; remove the code of anything taken out of the system; record each page's files on the tree.",
+          "entry": "The units are built.",
+          "command": "desyium product blueprint work",
+          "exit": "product blueprint work owes nothing: every page realised at its current contract and no removed element still has code.",
+          "gate": "none"
+        },
+        {
+          "id": "system-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "proof",
+          "systemStep": "build",
+          "responsibility": "Prove each unit's value end to end as its people would use it (its facts: device, situation), and each page's single source of truth from the wrong side.",
+          "entry": "Everything is built.",
+          "command": "desyium page-map check",
+          "exit": "Every unit's acceptance (its value) is exercised against the running app; desyium page-map check reports no rule unmet; the user has used it. The document CRUD and generated forms doctor checks pass (desyium doctor --json).",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "product",
+      "createsProduct": true
+    },
+    {
+      "id": "website-architecture",
+      "name": "Website builder: plan a website from its message, then build it",
+      "recipe": "task.whole_product",
+      "status": "ready",
+      "purpose": "Plan a website from what it has to make its readers believe (website method revision 1: description, global layer, message, readers, claims and proof, story, pages and experience, flow of blocks, blocks, joins, motion and running threads, walking the pages, gaps, page design), then build it from the tree: running threads first, then blocks, then joins, then pages, each element's code recorded on the tree. It shares the project's people, brand and global layer with every system in the same map.",
+      "useWhen": "The user asks for a website, landing page, portfolio or other pages meant to persuade, explain or show, and its message, blocks and joins are not in a published website plan yet; or a website was planned as a system and its message was never planned.",
+      "avoidWhen": "People work in it and keep records in it: that is a system, and application-architecture plans it (a project may hold both). A website already planned and changing is system-change, through the same tree.",
+      "trigger": {
+        "signals": [
+          "website builder",
+          "plan the website",
+          "plan the site",
+          "plan a website",
+          "plan my website",
+          "plan the landing page",
+          "build a landing page",
+          "make a landing page",
+          "new landing page",
+          "build a portfolio",
+          "make a portfolio",
+          "build my portfolio",
+          "message of the site",
+          "message of the website",
+          "story of the site",
+          "story of the website",
+          "flow of blocks",
+          "marketing pages"
+        ],
+        "families": [
+          "page-route",
+          "block",
+          "brand-theme"
+        ],
+        "verbs": [
+          "create",
+          "update"
+        ]
+      },
+      "revisitWhen": [
+        "A block keeps being restyled without getting better: its message, claim or proof was never right, so redo the claim before the design.",
+        "A reader asks something the page does not answer: the doubt was missing from the reader, so the flow was planned without it.",
+        "Two pages argue the same claim: the claim has two homes.",
+        "The product changes what it can prove: the claims resting on that proof are planned again."
+      ],
+      "stations": [
+        {
+          "id": "description",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "description",
+          "responsibility": "Read the user's words, the product and whatever exists already, and fill the website plan from them in one plan. Every sentence lands on the message, a reader, a claim, a page, a block, a thread or a global part, or is marked context with why; the fill refuses one that lands nowhere.",
+          "entry": "The user has described the website, or the original request is retained.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "The fill is published (product blueprint shows step 1 done), and the review of the fill is running in the background beside the work.",
+          "gate": "none"
+        },
+        {
+          "id": "global-layer",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "global",
+          "responsibility": "Use the project's one global layer: brand, UI, components, forms, routing, structural layout and typography, with SEO and mobile by default. A website never starts a second brand beside its systems.",
+          "entry": "The description is filled.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Global done: every part answered, from the user's words or assumed and listed for review.",
+          "gate": "none"
+        },
+        {
+          "id": "message",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "message",
+          "responsibility": "Write the one thing a reader should walk away believing, in a sentence they would repeat; what they do about it; what the site must never say; and the kind of site it is, with the kinds it beat.",
+          "entry": "The description is filled.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint website shows the message, its action and its kind, with at least one kind it beat.",
+          "gate": "none"
+        },
+        {
+          "id": "readers",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "readers",
+          "responsibility": "Describe each reader as they really arrive: from where, on what, with how much time, what they know, want and believe before, what they should believe after, and each doubt they bring. A reader the user never named is asked about.",
+          "entry": "The message is written.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Readers done: one reader is the primary one, and every doubt is answered by a block later or left standing with why.",
+          "gate": "none"
+        },
+        {
+          "id": "claims-and-proof",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "claims",
+          "responsibility": "Break the message into the claims it rests on. Each main claim answers the seven questions: who must believe it, what they believe before and after, what stops them, what proves it, how it is best conveyed, and what it makes them want next. Proof that does not exist yet is work with an owner, never wording; what is held back is recorded on the claim.",
+          "entry": "The readers are described.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Claims and proof done: every main claim answers all seven questions and its proof is ready, to be made, or asked for.",
+          "gate": "none"
+        },
+        {
+          "id": "story",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "story",
+          "responsibility": "Choose the story the claims are told in, with the stories it beat, as the questions a reader asks in order and the answer each gets.",
+          "entry": "The claims are filled.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Story done: every main claim is told in a moment, and no claim comes before what it rests on.",
+          "gate": "none"
+        },
+        {
+          "id": "pages-and-experience",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "site-pages",
+          "responsibility": "Decide the pages the story needs. Each is an experience of its own, never another page in other colours: it has one job, the state its readers arrive and leave in, the experience it is after and how that is conveyed with what it beat, the one thing remembered, its action and where it leads. Each main claim is argued in full on one page.",
+          "entry": "The story is told.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Pages and experience done: every page is reachable, leads somewhere or says why not, and no claim has two homes.",
+          "gate": "none"
+        },
+        {
+          "id": "block-flow",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "flow",
+          "responsibility": "Order the blocks of each page by the question each answers, never by look: the state it takes the reader from and to, its energy, and what would be lost without it. Read the page's belief curve and its skim line.",
+          "entry": "The pages are decided.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint website shows every page with no finding: no jump in belief, no idle block, no two peaks side by side, the claim order kept and the headlines alone telling the story.",
+          "gate": "none"
+        },
+        {
+          "id": "block-meaning",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "blocks",
+          "responsibility": "Give each block its meaning: its message and the words it says, how it conveys it and what that beat, its content in reading order with limits, its action, its design with what is seen in it rather than read, and what that beat (each choice naming the reader, doubt or claim it rests on), and how it holds for a skimmer, a sceptic, a phone, no motion, a slow connection and someone who cannot see it.",
+          "entry": "The flow is ordered.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Blocks done: no block has a blank part, and no design choice rests on nothing.",
+          "gate": "none"
+        },
+        {
+          "id": "block-joins",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "joins",
+          "responsibility": "Join every two neighbours: what the block above hands down, what the block below picks up, and the smallest connection from the catalogue that makes it clear, with what it beat. A quiet boundary is chosen like any other.",
+          "entry": "The blocks are filled.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Joins between blocks done: every neighbouring pair is joined and no join is left between blocks that moved apart.",
+          "gate": "none"
+        },
+        {
+          "id": "motion-and-threads",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "motion",
+          "responsibility": "Decide what runs through several blocks or pages (a fixed drawing, a clock, a light) with one driver, then what each block's motion tells the reader. Something on each page answers the reader's scroll, or the page says why it is still. A page spends its motion on one or two signature moments; everything else is still on purpose and every movement has a still form.",
+          "entry": "The joins are chosen.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>]",
+          "exit": "product blueprint shows Motion done: every block is still with why, or moves and says what that tells.",
+          "gate": "none"
+        },
+        {
+          "id": "page-walk",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "walk",
+          "responsibility": "Have someone other than the planner read every page top to bottom as each reader, as a skimmer who reads only the headlines, as a sceptic, on a phone with one thumb and without motion (desyium question ask, then dispatch). Every finding changes a claim, block, join or page, or is answered. Repeat until a walk finds nothing new, three at most.",
+          "entry": "The motion is decided.",
+          "command": "desyium product blueprint fill --plan <plan.json with website.pages[].rounds>; desyium product blueprint website",
+          "exit": "product blueprint shows Walk the pages done: every page settled by someone else's walk.",
+          "gate": "none"
+        },
+        {
+          "id": "gaps-and-assumptions",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "gaps",
+          "responsibility": "Fill every blank: assume what can be reasoned out (each listed as an assumption owed the user's review, never their verdict) and ask the user, once and all together, only what product blueprint ask lists: proof only they have, and readers they never named.",
+          "entry": "The pages are walked.",
+          "command": "desyium product blueprint ask",
+          "exit": "No gap is left except what the user was asked; the user has the questions in one message and the assumptions for their one review.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "page-design",
+          "kind": "plan",
+          "principleStation": "website-builder",
+          "artifact": "system",
+          "systemStep": "design",
+          "responsibility": "Design every page as one composition from its blocks, grounds, joins and threads, before anything is built.",
+          "entry": "Planning is complete.",
+          "command": "desyium product blueprint work",
+          "exit": "Every page records its design (website.pages[].design) in a fill; the user has seen the designs in one review.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "thread-build",
+          "kind": "build",
+          "principleStation": "experience-production",
+          "artifact": "system",
+          "systemStep": "build:thread",
+          "responsibility": "Build what runs through the site first, with its one driver, phone form and still form, because blocks hang on it; record each thread's files on the tree.",
+          "entry": "Every page is designed.",
+          "command": "desyium product blueprint work",
+          "exit": "product blueprint work owes no thread.",
+          "gate": "none"
+        },
+        {
+          "id": "block-build",
+          "kind": "build",
+          "principleStation": "block-production",
+          "artifact": "system",
+          "systemStep": "build:block",
+          "responsibility": "Build each block from its contract: its words, content, design, motion and every way it has to hold. Reuse registered components, primitives and experiences before writing one; record each block's files on the tree.",
+          "entry": "The threads are built.",
+          "command": "desyium product blueprint work",
+          "exit": "Each page is made with desyium page make <page>, after its brief (desyium page brief <page>) is read; only its drawings in src/drawings are written by hand, and desyium page check lists none still to draw. product blueprint work owes no block: every block is realised at its current contract (desyium product blueprint realize --element website.blocks.<id> --files ...).",
+          "gate": "none"
+        },
+        {
+          "id": "join-build",
+          "kind": "build",
+          "principleStation": "cross-block-composition",
+          "artifact": "system",
+          "systemStep": "build:join",
+          "responsibility": "Build each join that needs code between the blocks it connects, with its phone and still forms; record its files on the tree.",
+          "entry": "The blocks on both sides are built.",
+          "command": "desyium product blueprint work",
+          "exit": "Every join is the connector desyium page make placed from the plan; a different one is named on the join in the plan and the page made again. product blueprint work owes no join.",
+          "gate": "none"
+        },
+        {
+          "id": "page-assembly",
+          "kind": "build",
+          "principleStation": "page-block-architecture",
+          "artifact": "system",
+          "systemStep": "build:page",
+          "responsibility": "Assemble each page from its blocks in order, inside its frame, with its threads and joins; remove the code of anything taken out of the plan; record each page's files on the tree.",
+          "entry": "The blocks and joins are built.",
+          "command": "desyium product blueprint work",
+          "exit": "product blueprint work owes nothing: every page realised at its current contract and no removed element still has code.",
+          "gate": "none"
+        },
+        {
+          "id": "website-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "proof",
+          "systemStep": "build",
+          "responsibility": "Walk the built pages as each reader: read only the headlines, look for what a sceptic would not believe, use one thumb on a phone, turn motion off, and follow every action to its end.",
+          "entry": "Everything is built.",
+          "command": "desyium workflow --json",
+          "exit": "Every block's acceptance holds on the running site at desktop and phone width and with motion reduced; every action arrives where it says; the user has read the site and given an explicit verdict.",
+          "gate": "user-inspection"
+        }
+      ],
+      "scope": "product",
+      "createsProduct": true
+    },
+    {
+      "id": "system-change",
+      "name": "Change a planned system, and let everything follow",
+      "recipe": "task.product_change",
+      "status": "ready",
+      "purpose": "Change a system or website that is already planned in the tree: add, change or remove a doctype, station, functional unit, page, person, claim, block or join, let what depended on it follow, and rework or remove exactly the code the tree says realises each changed or removed element.",
+      "useWhen": "The project has a published system or website plan and the user wants something added, changed, moved or taken out of it.",
+      "avoidWhen": "No system blueprint is published yet (application-architecture plans it first), or the request is a rendering defect on one page (bounded restoration).",
+      "trigger": {
+        "signals": [
+          "remove the",
+          "take out",
+          "take away",
+          "no longer need",
+          "don't need",
+          "get rid of",
+          "drop the",
+          "change how",
+          "change the way",
+          "instead of",
+          "move it to",
+          "rename",
+          "split the",
+          "merge the",
+          "add a field",
+          "add a step",
+          "another role",
+          "new role",
+          "system change",
+          "change the system",
+          "change the tree",
+          "remove a part of the tree"
+        ],
+        "families": [
+          "desyium-operation",
+          "page-route"
+        ],
+        "verbs": [
+          "update",
+          "remove",
+          "create"
+        ]
+      },
+      "revisitWhen": [
+        "A change left a station unowned or a page with no units: the tree change was made without letting the system follow.",
+        "Code was changed for an element the tree did not mark: the realization records were not kept."
+      ],
+      "scope": "bounded",
+      "createsProduct": false,
+      "stations": [
+        {
+          "id": "change-statement",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "description",
+          "responsibility": "State the change in the user's words and retain them, and find each element of the tree it touches (product blueprint elements).",
+          "entry": "The user asked for a change to a planned system.",
+          "command": "desyium product blueprint elements",
+          "exit": "The user's words are retained and each touched element is named by its path (doctypes.<id>, units.<id>, pages.<id>, people.<id>, website.blocks.<id>, website.pages.<id>).",
+          "gate": "none"
+        },
+        {
+          "id": "tree-change",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "navigation|walk",
+          "responsibility": "Change the tree in one fill: add or amend the elements, remove with remove: true. What depended on a removed element follows (stations leave units, exits and entries go, pages drop units, a removed block takes its joins and its place on the page, requirements are re-landed or excluded with the reason). Every planning step is done again where the change opened it.",
+          "entry": "The touched elements are named.",
+          "command": "desyium product blueprint fill --plan <plan.json> [--request <the user's words>] (--dry-run first: changes.nodes, changes.followed, changes.code)",
+          "exit": "The fill is published; product blueprint shows every planning step done again; its changes list each element added, changed or retired and what followed.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "change-design",
+          "kind": "plan",
+          "principleStation": "system-builder",
+          "artifact": "system",
+          "systemStep": "design",
+          "responsibility": "Redesign each page the change touched before its code is touched.",
+          "entry": "The tree change is published.",
+          "command": "desyium product blueprint work",
+          "exit": "Every changed page records its design again.",
+          "gate": "none"
+        },
+        {
+          "id": "rework",
+          "kind": "build",
+          "principleStation": "frappe-backend",
+          "artifact": "system",
+          "systemStep": "build",
+          "responsibility": "Rework the code of every element the change moved and remove the code of every element it retired, exactly the files the tree records, then record each element's files again.",
+          "entry": "The changed pages are designed.",
+          "command": "desyium product blueprint work",
+          "exit": "product blueprint work owes nothing: no rework, no build, no removal.",
+          "gate": "none"
+        },
+        {
+          "id": "change-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "proof",
+          "systemStep": "build",
+          "responsibility": "Prove the changed units' value again and that nothing removed is still reachable.",
+          "entry": "The rework is done.",
+          "command": "desyium page-map check",
+          "exit": "Each changed unit's acceptance holds against the running app; removed elements are unreachable; desyium page-map check reports no rule unmet.",
+          "gate": "user-inspection"
+        }
+      ]
+    },
+    {
+      "id": "boundary-correction",
+      "name": "Correct who may do what on a product that already works",
+      "recipe": "task.frappe_backend",
+      "status": "ready",
+      "scope": "bounded",
+      "purpose": "Fix one authorization, tenancy or concurrency boundary on a working product, proving the denied case is actually denied.",
+      "useWhen": "The user reports that the wrong people can see or do something, that data crosses between organisations or tenants, that two people acting at once corrupt a record, or that an operation half-applies or cannot be undone.",
+      "avoidWhen": "The product has no data model yet, which is application-architecture, or the complaint is about how a screen looks rather than who may use it.",
+      "trigger": {
+        "signals": [
+          "can see other",
+          "can see another",
+          "sees another",
+          "saw another",
+          "lost its work",
+          "lost their work",
+          "overwrote",
+          "overwrote each other",
+          "at the same time",
+          "both saved",
+          "saved at once",
+          "race condition",
+          "wrong person can",
+          "should not see",
+          "can edit anyone",
+          "see other organisation",
+          "other organisations data",
+          "other tenant",
+          "should be able to",
+          "should not be able",
+          "only managers",
+          "only admins",
+          "only the owner",
+          "from editing",
+          "from deleting",
+          "from seeing",
+          "from accessing",
+          "from adding",
+          "without a password",
+          "anyone can log in",
+          "no permission check",
+          "permission check",
+          "at once must not",
+          "same time must not",
+          "must not duplicate",
+          "half-apply",
+          "half applied",
+          "overwrite each other",
+          "undo a posted",
+          "cannot be undone",
+          "another organisation",
+          "another organisations",
+          "another tenant",
+          "another organization",
+          "another company",
+          "someone else's",
+          "another user's",
+          "other people's"
+        ],
+        "families": [
+          "desyium-operation",
+          "page-route"
+        ],
+        "verbs": [
+          "update",
+          "create"
+        ]
+      },
+      "revisitWhen": [
+        "A second boundary of the same shape is reported, which means the rule belongs in one place rather than at each call site.",
+        "The denial works but the user cannot tell why they were refused, which means the boundary is correct and its feedback is not."
+      ],
+      "stations": [
+        {
+          "id": "breach-statement",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "State exactly who can currently do what, and who should be able to, in the user's own terms rather than in role names the code happens to use.",
+          "entry": "The product runs and the wrong behaviour can be described.",
+          "command": "desyium principles resolve --station planning-intake --artifact intent",
+          "exit": "The current behaviour and the intended behaviour are both stated, and the user has confirmed which roles and tenancies are meant to be able to act. A boundary is a commercial decision, not one inferred from the code.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "boundary-owner",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "logic",
+          "responsibility": "Find the one place the rule belongs, so the fix is not pasted at each call site where it can later be forgotten at one of them.",
+          "entry": "Station breach-statement states the intended boundary.",
+          "command": "desyium contract show <contract-id>",
+          "exit": "One owner holds the rule, every path reaching the protected operation goes through it, and any path that does not is named.",
+          "gate": "none"
+        },
+        {
+          "id": "failure-behaviour",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "logic",
+          "responsibility": "Decide what happens on refusal and on partial application: what the refused caller is told, and whether a half-applied operation holds, rolls back, or writes the clean part and shows the rest.",
+          "entry": "Station boundary-owner names where the rule lives.",
+          "command": "desyium principles resolve --station business-logic --artifact logic",
+          "exit": "Refusal and partial-application behaviour are both stated, and a retried operation is idempotent or explicitly recorded as not safe to retry.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "boundary-realisation",
+          "kind": "build",
+          "principleStation": "frappe-backend",
+          "artifact": "service",
+          "responsibility": "Enforce the rule server-side in the owner, never in the caller, so a direct call cannot bypass it.",
+          "entry": "Station failure-behaviour states refusal and partial-application behaviour.",
+          "command": "desyium contract scaffold <contract-id>",
+          "exit": "The rule is enforced in the backend owner, and no frontend payload supplies the actor identity or decides the validity of the operation.",
+          "gate": "none"
+        },
+        {
+          "id": "denial-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the boundary by execution rather than by rendering: attempt the operation from the wrong side and require a refusal, and assert the concurrency or partial-application invariant directly.",
+          "entry": "Station boundary-realisation enforced the rule in the owner.",
+          "command": "desyium doctor --json",
+          "exit": "The denied case was attempted and refused, the permitted case still works, and where the request named concurrency or partial application the invariant is asserted directly: a repeated operation leaves the record count unchanged, and a failing row leaves the good rows written and the bad one visible. A rendered-output check cannot satisfy this station.",
+          "gate": "user-inspection"
+        }
+      ]
+    },
+    {
+      "id": "logic-correction",
+      "name": "Correct business logic the product already has wrong",
+      "recipe": "task.product_change",
+      "status": "ready",
+      "scope": "product",
+      "purpose": "Replace a rule the product already implements and gets wrong, where the data model exists and the arithmetic, not the architecture, is what misleads the user.",
+      "useWhen": "The user says a figure, a calculation, a projection or a rule is wrong, misleading, or not how they imagine it, and the product already computes it. Also when a number moves in a way the user did not expect or cannot act on.",
+      "avoidWhen": "The capability does not exist yet, which is application-architecture; or the number is right and only its presentation is wrong, which is a bounded correction.",
+      "trigger": {
+        "signals": [
+          "the calculation is wrong",
+          "not showing new",
+          "is not showing",
+          "never updates",
+          "stopped updating",
+          "stuck on old",
+          "not syncing",
+          "sync is broken",
+          "is not syncing",
+          "shows test data",
+          "showing test data",
+          "not my data",
+          "is not real data",
+          "the maths is wrong",
+          "the number is wrong",
+          "figure is wrong",
+          "not working how I imagine",
+          "not how I imagine",
+          "should be an actual live metric",
+          "needs to be more accurate",
+          "is misleading",
+          "doesn't reflect reality",
+          "does not reflect reality",
+          "rethink how",
+          "reconsider how",
+          "how this should work",
+          "model is wrong",
+          "logic is wrong",
+          "makes no sense",
+          "doesn't make sense",
+          "does not make sense",
+          "this is just weird",
+          "is just weird",
+          "what is this",
+          "what I would expect is",
+          "I would expect",
+          "instead of"
+        ],
+        "families": [
+          "logic",
+          "doctype",
+          "service"
+        ],
+        "verbs": [
+          "correct",
+          "rebuild",
+          "rethink"
+        ]
+      },
+      "revisitWhen": [
+        "A new input source appears, because a rule derived from one source rarely holds for two.",
+        "The user reports a figure they cannot act on, which usually means the rule answers a different question from the one they are asking.",
+        "A figure is correct and still surprises, which means the rule is right and its communication is not."
+      ],
+      "stations": [
+        {
+          "id": "wrong-figure-statement",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "responsibility": "State the figure that is wrong, what it currently says, what the user expected, and what decision they were trying to make with it. A number is only wrong relative to a decision.",
+          "entry": "The product runs and the wrong figure can be pointed at.",
+          "command": "desyium principles resolve --station planning-intake --artifact intent",
+          "exit": "The current output, the expected output and the decision it serves are all stated, with a reproduction from real data rather than a description.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "input-truth",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "doctype",
+          "responsibility": "Establish what the system actually knows, as opposed to what it assumes. A rule that invents an input is the most common cause of a figure nobody believes.",
+          "entry": "The wrong figure is reproduced.",
+          "command": "desyium logic show",
+          "exit": "Every input the corrected rule needs is either present in the data model or recorded as something the system must start capturing, with its source named.",
+          "gate": "none"
+        },
+        {
+          "id": "rule-restatement",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "logic",
+          "responsibility": "Write the corrected rule as inputs, decision, outputs and failure behaviour, in terms the user would recognise, before any code changes.",
+          "entry": "The inputs are known.",
+          "command": "desyium logic contract",
+          "exit": "The rule is stated so the user can agree or disagree with it without reading code, and every figure it produces names the decision it supports.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "proof-workbook",
+          "kind": "plan",
+          "principleStation": "business-logic",
+          "artifact": "proof",
+          "responsibility": "Express the corrected rule as inputs, formulas, outputs and scenarios, including the cases that would reproduce the original defect.",
+          "entry": "The rule is agreed.",
+          "command": "desyium proof workbook",
+          "exit": "A workbook reproduces the wrong figure under the old rule and the right one under the new, so the correction is demonstrable rather than asserted.",
+          "gate": "none"
+        },
+        {
+          "id": "logic-realisation",
+          "kind": "build",
+          "principleStation": "frappe-backend",
+          "artifact": "service",
+          "responsibility": "Implement the corrected rule, and remove the old one rather than leaving both reachable.",
+          "entry": "The workbook is written.",
+          "command": "desyium doctor",
+          "exit": "The rule exists once, the workbook's scenarios pass against it, and no caller still reaches the superseded version.",
+          "gate": "none"
+        },
+        {
+          "id": "figure-communication",
+          "kind": "build",
+          "principleStation": "page-block-architecture",
+          "artifact": "block",
+          "responsibility": "Decide how the corrected figure is shown, since a right number the user cannot act on is a defect that survives the fix.",
+          "entry": "The rule is implemented.",
+          "command": "desyium page brief <page-id>",
+          "exit": "Every figure states what decision it supports, and a figure the user cannot act on is either made actionable or removed.",
+          "gate": "user-inspection"
+        },
+        {
+          "id": "correction-proof",
+          "kind": "check",
+          "principleStation": "product-validation",
+          "artifact": "validation",
+          "responsibility": "Prove the corrected figure against real data, and confirm the user now believes it.",
+          "entry": "The figures are rendered.",
+          "command": "desyium doctor",
+          "exit": "Every figure reconciles against the live data, the original reproduction now produces the expected answer, and the user says the number is one they would act on.",
+          "gate": "user-inspection"
+        }
+      ]
+    },
+    {
+      "id": "problem-intake",
+      "name": "Turn a list of complaints into problems before anything is built",
+      "recipe": "task.problem_intake",
+      "status": "ready",
+      "scope": "bounded",
+      "purpose": "Take a message that names more than one thing wrong, or that names a problem no plan recognises, and explore it: one problem per atomic ask, quoting the user's sentence, measured against what the product does now, with what each problem implies and which recorded choice it touches. Nothing is built here. The output is a problem list the user inspects and a route for each problem.",
+      "useWhen": "The user sends several complaints at once, a long description of what is lacking, or a problem the router cannot place. Also whenever two or more plans match one request, because a request that reads as two jobs must be split before either job opens.",
+      "avoidWhen": "One bounded ask whose words match exactly one plan, which routes straight to that plan. One bounded machinery defect with a reproduced failure and one owner, which is system-repair. A repair of the shared system that lists several things wrong, or asks for exploration first, is this plan, and system-repair opens behind it with the closed intake ledger as proof.",
+      "trigger": {
+        "signals": [
+          "here is everything that is wrong",
+          "list of complaints",
+          "all these things lacking",
+          "everything I complained about",
+          "still the same",
+          "most everything is still the same",
+          "none of this was addressed",
+          "you misunderstand the app",
+          "none of it works",
+          "what did you change",
+          "explore this before building",
+          "first explore"
+        ],
+        "families": [
+          "logic",
+          "page-route",
+          "brand-theme",
+          "block"
+        ],
+        "verbs": [
+          "correct",
+          "rethink",
+          "audit"
+        ]
+      },
+      "revisitWhen": [
+        "A problem on the list turns out to be two, which means the atomic split was not reached and the list must be revised before its route opens.",
+        "The user rejects the list, because a list the user does not recognise as their complaint routes the wrong work.",
+        "A problem's route names a plan whose first station asks the same question the list already answered, which means the route should carry the answer forward rather than ask again."
+      ],
+      "stations": [
+        {
+          "id": "problem-list",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "gate": "user-inspection",
+          "responsibility": "Partition the message into atomic problems. Each quotes the user's own sentence, states what the product does now as a measurement from the running product or repository, states what the user expected, and names the authored source (brand, contract, recorded choice) it contradicts if any. A sentence may yield several problems; a problem may not span several asks.",
+          "entry": "The user's message is recorded verbatim and the product it concerns can be run or read.",
+          "command": "desyium principles resolve --station planning-intake --artifact intent",
+          "exit": "Every non-context sentence of the message is accounted for by at least one problem or an explicit context note, every problem carries a measurement rather than a description, and the user has read the list and said whether it is their complaint."
+        },
+        {
+          "id": "problem-extent",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "gate": "none",
+          "responsibility": "For each problem ask what else it implies: which other surfaces, processes, data or users it reaches, what must survive its fix, and what the user did not say but would be broken by a narrow repair. Each implication is recorded as a derived problem naming its parent.",
+          "entry": "The problem list has the user's verdict.",
+          "command": "desyium principles resolve --station planning-intake --artifact intent",
+          "exit": "Every problem has either at least one derived implication or a stated reason it has none, and every protected behavior touched is named with the file that realises it."
+        },
+        {
+          "id": "solution-options",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "gate": "none",
+          "responsibility": "For each problem record at least two ways to fix it, the one set aside and why, and what each would break among recorded choices. A straightforward restoration of a recorded choice records the choice itself as the second candidate. Before any option, run desyium find with the need in a few words and name the existing owner each option extends (--existing-owner), or what was searched and why none fits (--no-existing-owner); a second record or viewer beside an existing owner is never an option.",
+          "entry": "Problems and implications are recorded.",
+          "command": "desyium principles resolve --station planning-intake --artifact intent",
+          "exit": "Every problem has a chosen option, a rejected option with its reason, and no option contradicts a recorded choice without the user's quoted verdict.",
+          "ownerSearch": true
+        },
+        {
+          "id": "problem-route",
+          "kind": "plan",
+          "principleStation": "planning-intake",
+          "artifact": "intent",
+          "gate": "user-inspection",
+          "responsibility": "Send each problem to the plan that owns it, with the answers from this plan carried into that plan's first station, or name a coverage gap when no plan owns it. Order the routes by dependency. Present the whole route to the user once.",
+          "entry": "Every problem has a chosen option.",
+          "command": "desyium plan route --request \"<one problem>\"",
+          "exit": "Every problem names a plan or a coverage gap, the user has seen the ordered route, and no problem has been dropped, merged away or narrowed."
+        }
+      ]
+    }
+  ]
+}

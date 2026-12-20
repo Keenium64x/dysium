@@ -1,0 +1,26 @@
+{
+  "purpose": "Earlier packaged versions of each builtin block, by sha256, so a project's unedited copy from before a change is still recognised as Dysium's until desyium sync refreshes it (lib/feature-use.mjs dysiumOwned). Add the old hash here whenever a block under assets/blocks changes.",
+  "blocks": {
+    "action-band/ActionBand.vue": [
+      "6ce9dd3c6d6a9fa48f7ae2660d10a624637fc51416bd744e84554c749fa20625"
+    ],
+    "case-study/CaseStudy.vue": [
+      "d6e346d9993213935f686e3a1698bd2a81845c8989eb3c81fd7c46b6b7bfed2e"
+    ],
+    "global-navigation/GlobalNavigation.vue": [
+      "3939171a662a7f59ae2087f289e0e5e5e93bf1cb2c0935bb4e3e685822204bad"
+    ],
+    "how-it-works/HowItWorks.vue": [
+      "cd6296e0b0b8a9390cb3e4e3bd7cd8547721b4156e919110a7d0c213b50a8d4f"
+    ],
+    "problem-mechanism/ProblemMechanism.vue": [
+      "40bda68aaf0a03e7ad0fde1c8e80bfe38474c0ccaa1c087e33892366486078f6"
+    ],
+    "proof-band/ProofBand.vue": [
+      "9ecd666562015081587d0fd848ed33953fca06a7d8b077eb198df7c9d00b81c4"
+    ],
+    "site-footer/SiteFooter.vue": [
+      "0bf60f35859ff0c3389737b7c2fb6c8ffbdb972f8640c71c37d28784118b347f"
+    ]
+  }
+}

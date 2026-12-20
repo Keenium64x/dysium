@@ -1,0 +1,1144 @@
+{
+  "id": "dysium-blueprint",
+  "revision": 1,
+  "schemaVersion": 1,
+  "purpose": "The blueprint method: every decision a product needs before it is built, in the order the building process takes them, each with the scope it is decided for, where the product map records the answer, and the principled default Dysium assigns when the brief does not say. A decision with no default must be answered before building. The answers live in the product map; this catalogue only says which questions exist.",
+  "states": {
+    "decided": "The product map records an accepted answer.",
+    "proposed": "The product map records an answer that is not accepted yet.",
+    "assumed": "The map does not answer it; Dysium's default stands as a provisional answer, owed to the user's review.",
+    "open": "The map does not answer it and no default can: it must be decided before building.",
+    "not-applicable": "The map marks it not applicable, or the product's facts rule it out."
+  },
+  "answerRecord": "An answer the map has no contract slot for is a DecisionRecord with id bp.<decision id> for the product, or bp.<decision id>.<instance id> for one actor, page, record, block, component or control; its resultingMeaning is the answer and rejectedAlternatives what it beat.",
+  "stages": [
+    {
+      "id": "needs",
+      "order": 1,
+      "title": "Needs",
+      "purpose": "What the product is for, what it replaces and how success is known: everything later is traced to this."
+    },
+    {
+      "id": "people",
+      "order": 2,
+      "title": "People",
+      "purpose": "Who uses it, why each person opens it, what they want to do there, how often and where."
+    },
+    {
+      "id": "access",
+      "order": 3,
+      "title": "Access and sign-in",
+      "purpose": "How people get in, what each role may see and do, and what happens when they may not."
+    },
+    {
+      "id": "data",
+      "order": 4,
+      "title": "Data",
+      "purpose": "Every record the product stores: its fields, rules, lifetime, who changes it and where it lives."
+    },
+    {
+      "id": "behaviour",
+      "order": 5,
+      "title": "Behaviour",
+      "purpose": "What the data does: processes, states, rules, time, notifications, money, integrations and failure."
+    },
+    {
+      "id": "journeys",
+      "order": 6,
+      "title": "Journeys",
+      "purpose": "For each person's top tasks: where they start, the fewest steps to done, and what they see after."
+    },
+    {
+      "id": "structure",
+      "order": 7,
+      "title": "Apps and pages",
+      "purpose": "The apps, navigation and pages that follow from the data and the journeys, each page the one home of its information."
+    },
+    {
+      "id": "global-ui",
+      "order": 8,
+      "title": "Global UI",
+      "purpose": "The brand, theme, components and layouts every page is made from."
+    },
+    {
+      "id": "page-design",
+      "order": 9,
+      "title": "Page design",
+      "purpose": "Each page's layout, regions, block order, representations, components, controls, fields and states."
+    },
+    {
+      "id": "content",
+      "order": 10,
+      "title": "Content",
+      "purpose": "The words: labels, help, errors, language and legal text."
+    },
+    {
+      "id": "quality",
+      "order": 11,
+      "title": "Quality",
+      "purpose": "Speed, security, accessibility, search, measurement, reliability and proof."
+    },
+    {
+      "id": "delivery",
+      "order": 12,
+      "title": "Delivery",
+      "purpose": "The plumbing: stack, environments, release, migration, seed data, monitoring and domains."
+    },
+    {
+      "id": "change",
+      "order": 13,
+      "title": "Change and retirement",
+      "purpose": "How the plan and the product change over time, and how parts are taken down."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "needs.purpose",
+      "stage": "needs",
+      "scope": "product",
+      "question": "What is the product for, in one sentence the people who use it would agree with?",
+      "recordedIn": {
+        "map": "purpose"
+      },
+      "default": null,
+      "principle": "Everything later is traced to the purpose; it cannot be assumed."
+    },
+    {
+      "id": "needs.problems",
+      "stage": "needs",
+      "scope": "product",
+      "question": "Which problems does it remove, each stated as today's pain?",
+      "recordedIn": {
+        "map": "requirements"
+      },
+      "default": null,
+      "principle": "A feature with no problem behind it is not built."
+    },
+    {
+      "id": "needs.success",
+      "stage": "needs",
+      "scope": "product",
+      "question": "How will we know it works?",
+      "default": "Each person finishes their top task faster than today, and no record the product owns lives anywhere else.",
+      "principle": "Outcomes over output: success is measured on the people, not the feature count."
+    },
+    {
+      "id": "needs.out-of-scope",
+      "stage": "needs",
+      "scope": "product",
+      "question": "What is explicitly not part of it?",
+      "default": "Anything not traced to a stated need is out until it is asked for.",
+      "principle": "Scope is closed by default so the blueprint stays finite."
+    },
+    {
+      "id": "needs.existing",
+      "stage": "needs",
+      "scope": "product",
+      "question": "What existing product, spreadsheet or paper process does it replace, and what must carry over?",
+      "default": "Inventory the existing process first and carry every record it holds.",
+      "principle": "Replacing a process loses whatever the inventory missed."
+    },
+    {
+      "id": "needs.constraints",
+      "stage": "needs",
+      "scope": "product",
+      "question": "Which budget, deadline, regulation or hosting constraints apply?",
+      "default": "None beyond the house standards and the law of the country it runs in.",
+      "principle": "Constraints are stated before design so they are designed in, not patched on."
+    },
+    {
+      "id": "people.actors",
+      "stage": "people",
+      "scope": "product",
+      "question": "Who uses it, as distinct roles?",
+      "recordedIn": {
+        "derived": "actors"
+      },
+      "default": null,
+      "principle": "Every later decision is made per role; roles cannot be assumed."
+    },
+    {
+      "id": "people.tenancy",
+      "stage": "people",
+      "scope": "product",
+      "question": "Does one installation serve several organisations, and can one person belong to several?",
+      "default": "Every record belongs to one organisation; a person may belong to several and switches between them explicitly.",
+      "principle": "Explicit context prevents one organisation's data reaching another."
+    },
+    {
+      "id": "people.why-open",
+      "stage": "people",
+      "scope": "actor",
+      "question": "Why does this person open the app: what moment or need sends them to it?",
+      "default": null,
+      "principle": "The landing page and navigation are designed around the reason a person arrives; only they can say it."
+    },
+    {
+      "id": "people.top-tasks",
+      "stage": "people",
+      "scope": "actor",
+      "question": "What are this person's top three tasks, ranked by how often they do them?",
+      "recordedIn": {
+        "entry": "positiveCases"
+      },
+      "default": null,
+      "principle": "Frequency decides placement: the most frequent task is the fewest steps away."
+    },
+    {
+      "id": "people.frequency",
+      "stage": "people",
+      "scope": "actor",
+      "question": "How often and for how long do they use it?",
+      "default": "Several short sessions a day, each under two minutes.",
+      "principle": "Design for interruption: a session can end at any step."
+    },
+    {
+      "id": "people.context",
+      "stage": "people",
+      "scope": "actor",
+      "question": "On which device, where, and in what conditions?",
+      "default": "Field roles on a phone, one-handed, outdoors, with patchy signal; office roles on a desktop.",
+      "principle": "The hardest context sets the minimum: target size, contrast and offline need."
+    },
+    {
+      "id": "people.familiarity",
+      "stage": "people",
+      "scope": "actor",
+      "question": "How comfortable are they with technology and with the product's terms?",
+      "default": "Low tolerance for jargon; they use the plain words of their trade.",
+      "principle": "Use the person's words, not the system's."
+    },
+    {
+      "id": "people.never",
+      "stage": "people",
+      "scope": "actor",
+      "question": "What must this person never see or do?",
+      "recordedIn": {
+        "entry": "denialCases"
+      },
+      "default": "Nothing outside their own organisation, and nothing their role does not act on.",
+      "principle": "Least privilege."
+    },
+    {
+      "id": "access.sign-in",
+      "stage": "access",
+      "scope": "product",
+      "question": "How do people sign in?",
+      "default": "Email and password with a one-time email link as an alternative; passkeys when the stack supports them; no social sign-in unless asked.",
+      "principle": "Low friction without depending on a third party's account."
+    },
+    {
+      "id": "access.accounts",
+      "stage": "access",
+      "scope": "product",
+      "question": "How does a person get an account: sign-up, invitation, or both?",
+      "default": "The first person of an organisation signs up and becomes its admin; everyone else is invited by an admin.",
+      "principle": "Membership is granted by the organisation that owns the data."
+    },
+    {
+      "id": "access.roles",
+      "stage": "access",
+      "scope": "product",
+      "question": "Which roles exist, and can one person hold several?",
+      "default": "The roles named under People; one person may hold several, and the app opens in the one they use most.",
+      "principle": "Roles follow the people, not the screens."
+    },
+    {
+      "id": "access.permissions",
+      "stage": "access",
+      "scope": "actor",
+      "question": "What may this role see, create, change and remove, record by record?",
+      "recordedIn": {
+        "entry": "entitlements"
+      },
+      "default": "See the records of their organisation that their tasks touch; change only what they own or are assigned; removal by the owning role.",
+      "principle": "Least privilege, written per record so it can be tested."
+    },
+    {
+      "id": "access.scoping",
+      "stage": "access",
+      "scope": "product",
+      "question": "How is data scoped: organisation, team or own records?",
+      "default": "Every record carries its organisation, and every query filters by it on the server.",
+      "principle": "Scoping is enforced where the data is, not where it is shown."
+    },
+    {
+      "id": "access.enforcement",
+      "stage": "access",
+      "scope": "product",
+      "question": "Where are permissions enforced?",
+      "default": "On the server for every read and write; hiding a button is convenience, never security.",
+      "principle": "A frontend payload never decides identity or validity."
+    },
+    {
+      "id": "access.denial",
+      "stage": "access",
+      "scope": "product",
+      "question": "What does a person see when something is not allowed?",
+      "default": "What is not allowed and who can grant it, never a blank page or a silent failure.",
+      "principle": "A denial is a state to design, not an error."
+    },
+    {
+      "id": "access.session",
+      "stage": "access",
+      "scope": "product",
+      "question": "How long does a sign-in last?",
+      "default": "Thirty days on a personal device; sensitive actions ask again.",
+      "principle": "Field roles must not sign in every visit; risk raises the bar per action."
+    },
+    {
+      "id": "access.recovery",
+      "stage": "access",
+      "scope": "product",
+      "question": "How does someone recover a lost password or a lost invitation?",
+      "default": "Self-service reset by email; an admin can resend an invitation.",
+      "principle": "Recovery never needs the developer."
+    },
+    {
+      "id": "access.leaving",
+      "stage": "access",
+      "scope": "product",
+      "question": "What happens when a person leaves an organisation?",
+      "default": "Their access ends at once; the records they made stay, still attributed to them.",
+      "principle": "People leave; the organisation's history does not."
+    },
+    {
+      "id": "access.audit",
+      "stage": "access",
+      "scope": "product",
+      "question": "Which actions are recorded with who and when?",
+      "default": "Every creation, correction, removal and restore of a business record.",
+      "principle": "Accountability is a record, not a memory."
+    },
+    {
+      "id": "access.landing",
+      "stage": "access",
+      "scope": "actor",
+      "question": "Where does this role land after signing in?",
+      "default": "On the page for their most frequent task, never a generic dashboard.",
+      "principle": "The first screen is the first step of the top task."
+    },
+    {
+      "id": "access.switching",
+      "stage": "access",
+      "scope": "product",
+      "question": "How does a person with several roles or organisations switch?",
+      "default": "One switcher in the header, remembered per device.",
+      "principle": "Context is always visible and changed in one place."
+    },
+    {
+      "id": "data.records",
+      "stage": "data",
+      "scope": "product",
+      "question": "Which records does the product store?",
+      "recordedIn": {
+        "derived": "objects"
+      },
+      "default": null,
+      "principle": "Storage drives the interface; the records come from the needs and cannot be assumed."
+    },
+    {
+      "id": "data.truth",
+      "stage": "data",
+      "scope": "object",
+      "question": "Is the product the source of truth for this record, or a copy of another system?",
+      "default": "The product is the source of truth unless an integration names another.",
+      "principle": "One owner per fact."
+    },
+    {
+      "id": "data.fields",
+      "stage": "data",
+      "scope": "object",
+      "question": "Which fields does it hold, with types and units?",
+      "recordedIn": {
+        "entry": "fields"
+      },
+      "default": null,
+      "principle": "Fields come from what the tasks need to know; they cannot be assumed."
+    },
+    {
+      "id": "data.required",
+      "stage": "data",
+      "scope": "object",
+      "question": "Which fields are needed to create it, and which can be completed later?",
+      "default": "Only what identifies it is required at creation; everything else can be filled in later.",
+      "principle": "Progressive completion keeps the first step short."
+    },
+    {
+      "id": "data.validation",
+      "stage": "data",
+      "scope": "object",
+      "question": "Which rules must its values pass?",
+      "recordedIn": {
+        "entry": "validation"
+      },
+      "default": "Type, range and uniqueness are checked on the server, and the form shows the same rules before it is sent.",
+      "principle": "One rule, enforced once, explained everywhere."
+    },
+    {
+      "id": "data.relationships",
+      "stage": "data",
+      "scope": "object",
+      "question": "Which records does it link to, and what happens to them when it is removed?",
+      "recordedIn": {
+        "entry": "relationships"
+      },
+      "default": "Removing a record archives the records that depend on it; nothing is deleted outright.",
+      "principle": "No removal silently destroys history."
+    },
+    {
+      "id": "data.lifetime",
+      "stage": "data",
+      "scope": "object",
+      "question": "How long is it kept, and is removal an archive or a deletion?",
+      "recordedIn": {
+        "entry": "lifetime"
+      },
+      "default": "Kept while its organisation exists; removal archives it with a reason and it can be restored.",
+      "principle": "Records are corrected, removed and restored by default."
+    },
+    {
+      "id": "data.ownership",
+      "stage": "data",
+      "scope": "object",
+      "question": "Who creates it, who corrects it, who removes and restores it?",
+      "default": "Whoever may create it may correct it; the owning role removes and restores it.",
+      "principle": "A form that creates a record must also let it be corrected and removed."
+    },
+    {
+      "id": "data.history",
+      "stage": "data",
+      "scope": "object",
+      "question": "Is a history of changes kept?",
+      "default": "Who changed what and when, for every business record.",
+      "principle": "Disputes are settled by the record's history."
+    },
+    {
+      "id": "data.derived",
+      "stage": "data",
+      "scope": "object",
+      "question": "Which of its values are calculated rather than entered?",
+      "default": "Totals, balances, counts and statuses are calculated from records and never typed in.",
+      "principle": "Derived state is never independently editable truth."
+    },
+    {
+      "id": "data.volume",
+      "stage": "data",
+      "scope": "object",
+      "question": "How many will there be, and how fast do they grow?",
+      "recordedIn": {
+        "entry": "maxRecords"
+      },
+      "default": "Hundreds per organisation; any list of them pages after fifty and can be searched.",
+      "principle": "Every generated list has a bound."
+    },
+    {
+      "id": "data.import",
+      "stage": "data",
+      "scope": "object",
+      "question": "Are existing records imported, and from where?",
+      "default": "Imported from the existing spreadsheet or system at launch, with a dry run and a reconciliation report.",
+      "principle": "Day one starts with the real data."
+    },
+    {
+      "id": "data.export",
+      "stage": "data",
+      "scope": "object",
+      "question": "Can it be exported?",
+      "default": "Any list a person may see can be exported as CSV.",
+      "principle": "An organisation owns its data and can take it."
+    },
+    {
+      "id": "data.files",
+      "stage": "data",
+      "scope": "object",
+      "question": "Does it carry files or photos?",
+      "default": "No, unless the needs name documents or photos.",
+      "principle": "Files bring storage, size and privacy decisions; add them only when needed."
+    },
+    {
+      "id": "data.privacy",
+      "stage": "data",
+      "scope": "object",
+      "question": "Does it hold personal or sensitive information, and what does the law require?",
+      "default": "Personal information is kept to what a task needs; a deletion request removes the personal fields and keeps the business record.",
+      "principle": "Privacy law (POPIA in South Africa) is designed in."
+    },
+    {
+      "id": "data.home",
+      "stage": "data",
+      "scope": "object",
+      "question": "Which page is this record's one home, where it is seen, entered and used?",
+      "default": "A page named for the record, reached from the navigation of the roles that act on it.",
+      "principle": "One page is the source of truth per kind of information; elsewhere it is read-only with a way to its home."
+    },
+    {
+      "id": "behaviour.processes",
+      "stage": "behaviour",
+      "scope": "product",
+      "question": "Which processes run through several steps or people?",
+      "recordedIn": {
+        "slot": "workflow"
+      },
+      "default": "None beyond creating, correcting and removing records unless the needs name a process.",
+      "principle": "Model a process only when the needs show one."
+    },
+    {
+      "id": "behaviour.states",
+      "stage": "behaviour",
+      "scope": "object",
+      "question": "Which states does it move through, and who moves it?",
+      "default": "Active and archived.",
+      "principle": "Every state a record can be in is shown and can be left."
+    },
+    {
+      "id": "behaviour.rules",
+      "stage": "behaviour",
+      "scope": "product",
+      "question": "Which business rules and calculations apply?",
+      "recordedIn": {
+        "slot": "businessLogic"
+      },
+      "default": "None beyond validation; every figure shown is calculated from records.",
+      "principle": "A rule lives in one place with a test that fails when it is broken."
+    },
+    {
+      "id": "behaviour.time",
+      "stage": "behaviour",
+      "scope": "product",
+      "question": "Which dates, due dates, reminders and recurring tasks exist, in which time zone?",
+      "recordedIn": {
+        "slot": "datesSchedules"
+      },
+      "default": "The organisation's time zone; anything due appears on the landing page of the role that acts on it.",
+      "principle": "Time-based work surfaces where the person already is."
+    },
+    {
+      "id": "behaviour.notifications",
+      "stage": "behaviour",
+      "scope": "product",
+      "question": "Who is told what, by which channel, and how often?",
+      "recordedIn": {
+        "slot": "outputChannels"
+      },
+      "default": "In the app first; email only for what needs action within a day; a daily digest over instant messages.",
+      "principle": "Every notification earns its interruption."
+    },
+    {
+      "id": "behaviour.money",
+      "stage": "behaviour",
+      "scope": "product",
+      "question": "Which money is handled: prices, invoices, payments, currency and tax?",
+      "default": "One currency per organisation, amounts stored as whole cents, no payment processing unless named.",
+      "principle": "Money is exact and its secrets stay on the server.",
+      "appliesWhen": "money"
+    },
+    {
+      "id": "behaviour.integrations",
+      "stage": "behaviour",
+      "scope": "product",
+      "question": "Which other systems does it read from or write to?",
+      "recordedIn": {
+        "slot": "integrations"
+      },
+      "default": "None.",
+      "principle": "Each integration is an explicit adapter with a typed fallback."
+    },
+    {
+      "id": "behaviour.failure",
+      "stage": "behaviour",
+      "scope": "product",
+      "question": "What happens when something fails half way?",
+      "recordedIn": {
+        "slot": "exceptions"
+      },
+      "default": "Every action either completes or changes nothing, and says which; retries never apply twice.",
+      "principle": "Transactions are complete and idempotent."
+    },
+    {
+      "id": "journeys.start",
+      "stage": "journeys",
+      "scope": "actor",
+      "question": "Where does each top task start: the landing page, a notification or search?",
+      "default": "From the landing page, in one tap.",
+      "principle": "The most frequent task is already in front of the person."
+    },
+    {
+      "id": "journeys.steps",
+      "stage": "journeys",
+      "scope": "actor",
+      "question": "How many steps does each top task take, and what is the target?",
+      "default": "Three steps or fewer, and no step asks for something the product already knows.",
+      "principle": "Fewest steps: count them and cut them."
+    },
+    {
+      "id": "journeys.prefill",
+      "stage": "journeys",
+      "scope": "actor",
+      "question": "What can be filled in for them?",
+      "default": "Today's date, the record they came from, and their last choice.",
+      "principle": "Context is input."
+    },
+    {
+      "id": "journeys.interruption",
+      "stage": "journeys",
+      "scope": "actor",
+      "question": "What happens if they stop half way?",
+      "default": "What they entered is kept, and returning resumes where they left.",
+      "principle": "Design for interruption."
+    },
+    {
+      "id": "journeys.done",
+      "stage": "journeys",
+      "scope": "actor",
+      "question": "How do they know it worked, and what comes next?",
+      "default": "A confirmation in place showing the record's new state and the next likely action.",
+      "principle": "Every action ends with visible proof."
+    },
+    {
+      "id": "journeys.handoffs",
+      "stage": "journeys",
+      "scope": "product",
+      "question": "Where does one role's work hand over to another's?",
+      "default": "The receiving role sees it on their landing page until they act.",
+      "principle": "A hand-off lands where the next person already looks."
+    },
+    {
+      "id": "structure.apps",
+      "stage": "structure",
+      "scope": "product",
+      "question": "Is it one app that adapts to each role, separate apps per role, and is there a public site?",
+      "default": "One signed-in app whose navigation adapts to the role, plus a public site when people outside sign up or buy.",
+      "principle": "One codebase, many fitted surfaces."
+    },
+    {
+      "id": "structure.navigation",
+      "stage": "structure",
+      "scope": "product",
+      "question": "What is each role's primary navigation?",
+      "default": "At most five destinations per role, ordered by how often the role uses them.",
+      "principle": "Navigation follows task frequency."
+    },
+    {
+      "id": "structure.pages",
+      "stage": "structure",
+      "scope": "product",
+      "question": "Which pages exist?",
+      "recordedIn": {
+        "derived": "pages"
+      },
+      "default": "One page per stored record type plus each role's landing; no page without a home, no record without a page.",
+      "principle": "Pages are derived from the data and the journeys."
+    },
+    {
+      "id": "structure.search",
+      "stage": "structure",
+      "scope": "product",
+      "question": "Is there a search across the product?",
+      "default": "Yes, from the header, across every record the person may see.",
+      "principle": "Anything stored can be found."
+    },
+    {
+      "id": "structure.purpose",
+      "stage": "structure",
+      "scope": "page",
+      "question": "What is this page the home of, and what is entered and used here?",
+      "recordedIn": {
+        "page": "pageNavigation.purpose"
+      },
+      "default": null,
+      "principle": "Each page is the one home of its information."
+    },
+    {
+      "id": "structure.entry",
+      "stage": "structure",
+      "scope": "page",
+      "question": "How do people arrive at this page?",
+      "recordedIn": {
+        "page": "pageNavigation.entryRoutes"
+      },
+      "default": "From the navigation, and from every page that shows its records read-only.",
+      "principle": "Every read-only view links to the home."
+    },
+    {
+      "id": "structure.exits",
+      "stage": "structure",
+      "scope": "page",
+      "question": "Where do people go from this page?",
+      "recordedIn": {
+        "page": "pageNavigation.exits"
+      },
+      "default": "Back to where they came from, and on to the next step of their task.",
+      "principle": "No dead ends."
+    },
+    {
+      "id": "structure.address",
+      "stage": "structure",
+      "scope": "page",
+      "question": "What is its address, and can it be shared?",
+      "recordedIn": {
+        "page": "pageNavigation.location"
+      },
+      "default": "A stable address per record, shareable within the organisation.",
+      "principle": "Every place can be linked to."
+    },
+    {
+      "id": "global-ui.brand",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "What should the product mean and feel like: audience, perception, voice and what it must never be?",
+      "default": "The brand foundation is run; until then the neutral house theme.",
+      "principle": "A brand is meaning, composition, material, motion and voice, not only colours and fonts."
+    },
+    {
+      "id": "global-ui.theme",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "Which colour roles, type scale, spacing and dark scheme?",
+      "default": "The house token scale carrying the brand's roles; dark follows the device.",
+      "principle": "Tokens are canonical and extended at the source."
+    },
+    {
+      "id": "global-ui.components",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "Which component library, and which provider for each control?",
+      "default": "Dysium's components, with one provider per ordinary control.",
+      "principle": "A known control is never rebuilt in a page."
+    },
+    {
+      "id": "global-ui.layouts",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "Which layout templates are available: list, detail, form, board, calendar, dashboard?",
+      "default": "List, detail, form and calendar from the layout generator; a new template only when none fits.",
+      "principle": "Pages are composed from a small set of templates."
+    },
+    {
+      "id": "global-ui.density",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "How dense is each surface?",
+      "default": "Compact for office roles; comfortable with large touch targets for field roles.",
+      "principle": "Density follows the hardest context."
+    },
+    {
+      "id": "global-ui.motion",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "What is motion for?",
+      "default": "Feedback and orientation only, and reduced motion is honoured.",
+      "principle": "Motion explains change; it never decorates work."
+    },
+    {
+      "id": "global-ui.icons",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "Which icon set, and are icons labelled?",
+      "default": "One icon set; navigation icons always carry a label.",
+      "principle": "An unlabeled icon is a guess."
+    },
+    {
+      "id": "global-ui.accessibility",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "Which accessibility level?",
+      "default": "WCAG 2.2 AA.",
+      "principle": "Accessible by default."
+    },
+    {
+      "id": "global-ui.responsive",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "How do layouts adapt across screen widths?",
+      "default": "Twelve columns wide, eight in between, four on phones; phones recompose the hierarchy instead of shrinking it.",
+      "principle": "Mobile recomposes, it does not shrink."
+    },
+    {
+      "id": "global-ui.feedback",
+      "stage": "global-ui",
+      "scope": "product",
+      "question": "How does the product confirm and report?",
+      "default": "Inline next to what changed; a toast only for results of background work.",
+      "principle": "Feedback appears where the eye already is."
+    },
+    {
+      "id": "page-design.template",
+      "stage": "page-design",
+      "scope": "page",
+      "question": "Which layout template does this page use, and which did it beat?",
+      "recordedIn": {
+        "page": "layout.template"
+      },
+      "default": "The template that matches the page's job: list for collections, detail for one record, form for entry.",
+      "principle": "A layout is chosen against alternatives."
+    },
+    {
+      "id": "page-design.regions",
+      "stage": "page-design",
+      "scope": "page",
+      "question": "Which regions does it have, and what goes in each?",
+      "recordedIn": {
+        "page": "layout.anatomy"
+      },
+      "default": "A header with the page title and its one primary action, the main content, and secondary context in a side region on wide screens.",
+      "principle": "Regions are named before content is placed."
+    },
+    {
+      "id": "page-design.priority",
+      "stage": "page-design",
+      "scope": "page",
+      "question": "What does the person see first, and in what order?",
+      "recordedIn": {
+        "page": "layout.contentPriority"
+      },
+      "default": "What they came for, then what they act on, then reference.",
+      "principle": "Flow puts what matters most first."
+    },
+    {
+      "id": "page-design.blocks",
+      "stage": "page-design",
+      "scope": "page",
+      "question": "Which blocks does it hold, in order of importance?",
+      "recordedIn": {
+        "page": "pageNavigation.orderedBlocks"
+      },
+      "default": null,
+      "principle": "Block order is decided, not left to whatever was built first."
+    },
+    {
+      "id": "page-design.primary-action",
+      "stage": "page-design",
+      "scope": "page",
+      "question": "What is this page's one primary action?",
+      "default": "The page's most frequent task, in the header and within thumb reach on phones.",
+      "principle": "One primary action per page."
+    },
+    {
+      "id": "page-design.states",
+      "stage": "page-design",
+      "scope": "page",
+      "question": "What does the page show when empty, loading, failed, denied, partly loaded or offline?",
+      "recordedIn": {
+        "page": "states"
+      },
+      "default": "Empty says how to add the first one; loading keeps the layout; a failure says what to do; denied says who can grant it; offline says what still works.",
+      "principle": "Every state is designed."
+    },
+    {
+      "id": "page-design.small-screens",
+      "stage": "page-design",
+      "scope": "page",
+      "question": "How does it recompose on a phone?",
+      "recordedIn": {
+        "page": "layout.responsiveRules"
+      },
+      "default": "The primary content first, the side region below it, the primary action within thumb reach.",
+      "principle": "Mobile recomposes, it does not shrink."
+    },
+    {
+      "id": "page-design.overflow",
+      "stage": "page-design",
+      "scope": "page",
+      "question": "What happens to long lists and long text?",
+      "recordedIn": {
+        "page": "layout.overflow"
+      },
+      "default": "Lists page after fifty with search; long text is truncated with a way to expand.",
+      "principle": "Every generated list has a bound."
+    },
+    {
+      "id": "page-design.representation",
+      "stage": "page-design",
+      "scope": "block",
+      "question": "How does this block show its information, and which representations did it beat?",
+      "default": "By the shape of the data: many comparable records as a table, a few rich ones as cards, dates as a calendar, change over time as a chart.",
+      "principle": "Representations are chosen against alternatives."
+    },
+    {
+      "id": "page-design.block-purpose",
+      "stage": "page-design",
+      "scope": "block",
+      "question": "What is this block for on this page?",
+      "recordedIn": {
+        "entry": "purpose"
+      },
+      "default": null,
+      "principle": "A block without a stated purpose is not placed."
+    },
+    {
+      "id": "page-design.block-fields",
+      "stage": "page-design",
+      "scope": "block",
+      "question": "Exactly which fields does it show?",
+      "default": "The fields the person's task needs, at most seven, the most decisive first.",
+      "principle": "Show what decides the next action."
+    },
+    {
+      "id": "page-design.component",
+      "stage": "page-design",
+      "scope": "component",
+      "question": "Which component realises it, and which alternatives did it beat?",
+      "recordedIn": {
+        "entry": "rejectedAlternatives"
+      },
+      "default": null,
+      "principle": "A component is chosen against alternatives."
+    },
+    {
+      "id": "page-design.component-states",
+      "stage": "page-design",
+      "scope": "component",
+      "question": "Which states does the component support?",
+      "recordedIn": {
+        "entry": "supportedStates"
+      },
+      "default": "Empty, loading, error, disabled and read-only, as the page's states require.",
+      "principle": "Components carry the states the page designs."
+    },
+    {
+      "id": "page-design.form-fields",
+      "stage": "page-design",
+      "scope": "control",
+      "question": "Which fields does it ask for, grouped and ordered how?",
+      "recordedIn": {
+        "entry": "formLayout"
+      },
+      "default": "Grouped by meaning, the most certain first, optional fields folded away.",
+      "principle": "A form asks only what is not already known."
+    },
+    {
+      "id": "page-design.validation",
+      "stage": "page-design",
+      "scope": "control",
+      "question": "When and how are mistakes shown?",
+      "recordedIn": {
+        "entry": "validation"
+      },
+      "default": "When the person leaves a field and on submit, next to the field, in plain words.",
+      "principle": "Errors are explained where they are fixed."
+    },
+    {
+      "id": "page-design.result",
+      "stage": "page-design",
+      "scope": "control",
+      "question": "What happens after the action?",
+      "recordedIn": {
+        "entry": "feedback"
+      },
+      "default": "The result appears in place and anything showing it refreshes.",
+      "principle": "Every action ends with visible proof."
+    },
+    {
+      "id": "page-design.destructive",
+      "stage": "page-design",
+      "scope": "control",
+      "question": "How are removals protected?",
+      "default": "Undo for anything reversible; for the irreversible, confirmation naming the record.",
+      "principle": "Undo over confirm."
+    },
+    {
+      "id": "content.labels",
+      "stage": "content",
+      "scope": "page",
+      "question": "What are the headings, labels and help text?",
+      "default": "Written from the person's task, in their words.",
+      "principle": "Use the person's words, not the system's."
+    },
+    {
+      "id": "content.errors",
+      "stage": "content",
+      "scope": "product",
+      "question": "How are error messages written?",
+      "default": "What happened, why, and what to do next.",
+      "principle": "An error is help."
+    },
+    {
+      "id": "content.language",
+      "stage": "content",
+      "scope": "product",
+      "question": "Which languages and locale?",
+      "default": "English (South Africa); dates, numbers and currency in that locale.",
+      "principle": "Locale is decided once."
+    },
+    {
+      "id": "content.first-use",
+      "stage": "content",
+      "scope": "product",
+      "question": "How does a new person learn it?",
+      "default": "A short hint on each landing page that can be dismissed; no tour.",
+      "principle": "The interface teaches itself where it is used."
+    },
+    {
+      "id": "content.legal",
+      "stage": "content",
+      "scope": "product",
+      "question": "Which terms, privacy notice and consent are needed?",
+      "default": "Terms and a privacy notice linked from sign-in; consent before any non-essential tracking.",
+      "principle": "Legal text is part of the product."
+    },
+    {
+      "id": "quality.speed",
+      "stage": "quality",
+      "scope": "product",
+      "question": "How fast must it be?",
+      "recordedIn": {
+        "slot": "nonfunctional"
+      },
+      "default": "Usable within two seconds on a mid-range phone over 4G; actions answer within 300 ms or show progress.",
+      "principle": "A performance budget is set before building."
+    },
+    {
+      "id": "quality.security",
+      "stage": "quality",
+      "scope": "product",
+      "question": "Which threats are designed against?",
+      "default": "The OWASP top ten; secrets only on the server; every input validated on the server.",
+      "principle": "Security is designed in."
+    },
+    {
+      "id": "quality.search-engines",
+      "stage": "quality",
+      "scope": "product",
+      "question": "How is the public site found?",
+      "default": "Public pages carry metadata and structured data; signed-in pages are not indexed.",
+      "principle": "Visibility is planned, not hoped for.",
+      "appliesWhen": "publicSurface"
+    },
+    {
+      "id": "quality.measurement",
+      "stage": "quality",
+      "scope": "product",
+      "question": "What is measured?",
+      "default": "Top-task completion and time per role; no third-party tracking without consent.",
+      "principle": "Measure the outcomes named under Needs."
+    },
+    {
+      "id": "quality.reliability",
+      "stage": "quality",
+      "scope": "product",
+      "question": "What uptime, backups and recovery?",
+      "default": "Daily backups kept thirty days with a tested restore; errors reported to the owner.",
+      "principle": "An untested backup is not a backup."
+    },
+    {
+      "id": "quality.offline",
+      "stage": "quality",
+      "scope": "product",
+      "question": "What works without signal?",
+      "default": "Field roles can see today's work offline; what they enter waits and syncs.",
+      "principle": "The hardest context sets the minimum."
+    },
+    {
+      "id": "quality.proof",
+      "stage": "quality",
+      "scope": "product",
+      "question": "What proves it works?",
+      "recordedIn": {
+        "slot": "verification"
+      },
+      "default": "Every business rule and permission has a test that fails when it is broken, and each role's top task has an end-to-end proof.",
+      "principle": "A prohibition with no check is a preference."
+    },
+    {
+      "id": "delivery.stack",
+      "stage": "delivery",
+      "scope": "product",
+      "question": "Which platform and targets: web, installable app, native?",
+      "recordedIn": {
+        "slot": "buildRealization"
+      },
+      "default": "A web app installable on phones, on the house stack.",
+      "principle": "One build reaches every device unless a native need is shown."
+    },
+    {
+      "id": "delivery.environments",
+      "stage": "delivery",
+      "scope": "product",
+      "question": "Which environments?",
+      "default": "Local, staging and production; nothing reaches production without passing staging.",
+      "principle": "Production is reached through proof."
+    },
+    {
+      "id": "delivery.release",
+      "stage": "delivery",
+      "scope": "product",
+      "question": "How is it released and rolled back?",
+      "default": "The app's release wrapper builds, verifies and stages; promotion and rollback are separate commands.",
+      "principle": "Every release can be undone."
+    },
+    {
+      "id": "delivery.migration",
+      "stage": "delivery",
+      "scope": "product",
+      "question": "How do existing data and people move over?",
+      "default": "Data is migrated with a dry run and a reconciliation report; old and new run side by side for one cycle.",
+      "principle": "Cut over only after the numbers agree.",
+      "appliesWhen": "existingProduct"
+    },
+    {
+      "id": "delivery.seed",
+      "stage": "delivery",
+      "scope": "product",
+      "question": "Which demo and test data exist?",
+      "default": "A seeded test organisation with one person per role; their credentials live only in the secrets store.",
+      "principle": "Every role can be tried without touching real data."
+    },
+    {
+      "id": "delivery.monitoring",
+      "stage": "delivery",
+      "scope": "product",
+      "question": "How are problems noticed?",
+      "default": "Error reporting and uptime checks that alert the owner.",
+      "principle": "Problems are noticed before users report them."
+    },
+    {
+      "id": "delivery.domains",
+      "stage": "delivery",
+      "scope": "product",
+      "question": "Which domain and email sender?",
+      "default": "A subdomain of the owner's domain; transactional email from a verified sender.",
+      "principle": "Mail that is not verified does not arrive."
+    },
+    {
+      "id": "change.revisions",
+      "stage": "change",
+      "scope": "product",
+      "question": "How are changes to the plan recorded?",
+      "default": "Every change is a map revision with its reason and what it changed; built code names the revision it realises.",
+      "principle": "The blueprint keeps its history like source code."
+    },
+    {
+      "id": "change.data",
+      "stage": "change",
+      "scope": "product",
+      "question": "How do existing records survive a change to their shape?",
+      "default": "Every field change ships with a migration and a backfill; nothing destructive without an export first.",
+      "principle": "Data outlives the design that made it."
+    },
+    {
+      "id": "change.retiring",
+      "stage": "change",
+      "scope": "product",
+      "question": "How is a feature taken down?",
+      "default": "Hidden first, its data archived with an export, then its code removed; people are told one cycle ahead.",
+      "principle": "Deconstruction is planned like construction."
+    },
+    {
+      "id": "change.shutdown",
+      "stage": "change",
+      "scope": "product",
+      "question": "How would the whole product be shut down?",
+      "default": "Each organisation exports everything and is notified; backups are kept ninety days and then deleted.",
+      "principle": "Ending is part of the plan."
+    },
+    {
+      "id": "change.owner",
+      "stage": "change",
+      "scope": "product",
+      "question": "Who decides changes from here on?",
+      "default": "The product owner; Dysium records each decision with the alternatives it beat.",
+      "principle": "Every decision has an owner and a record."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "dysium-website",
+  "revision": 1,
+  "schemaVersion": 1,
+  "kind": "website-builder",
+  "author": "the author's block and website composition notes (Blocks, Website Composition From Blocks, Block-to-Block Connections and Transitions; the Dysium vision's block engine) and the author's words of 2026-12-19: with websites it is not about data, it is about the message, and everything flows from that",
+  "purpose": "How a website is planned: the message first, then who reads it and what they believe, then the claims the message rests on with their proof, then the story they are told in, the pages with the experience each is after, the flow of blocks down each page, what every block means and how it conveys it, the joins between neighbouring blocks, the motion that runs through them, and a walk of every page as its readers. A website and a system in one project share one set of people, brand and global parts.",
+  "is": "A website is the structure around a message. A good website is a controlled change in what a reader believes, not a stack of every available block.",
+  "steps": [
+    { "id": "description", "order": 1, "title": "Description", "track": "shared", "source": "System builder p8; Website Composition 1", "does": "The user's words are the input. Every sentence lands on the message, a reader, a claim, the story, a page, a block, a join, a running thread or a global part, or says why not.", "done": "Every sentence of the description lands somewhere or is marked context." },
+    { "id": "global", "order": 2, "title": "Global", "track": "shared", "source": "System builder p7, p8; Website Composition 9", "does": "The same brand, UI, components, forms, routing, structural layout and typography as every system in the project, with SEO and mobile by default. A website never starts a second brand.", "done": "Every global part is decided, assumed from a default, or asked." },
+    { "id": "message", "order": 3, "title": "Message", "track": "website", "source": "Website Composition 4; the owner 2026-12-19", "does": "The one thing a reader should walk away believing, in one sentence they would repeat; what they should do about it; what the site must never say; and the kind of site this is, with the kinds it beat.", "done": "The message, the action and the mode are written, and the mode names an alternative it beat." },
+    { "id": "readers", "order": 4, "title": "Readers", "track": "website", "source": "Website Composition 3", "does": "Each reader as they really arrive: where from, on what, with how much time, what they already believe, what they want, what they doubt and what would move them. A reader the user never named is asked about, because everything after rests on them.", "done": "Every reader has an arrival, a want, a belief before and after, and at least one doubt." },
+    { "id": "claims", "order": 5, "title": "Claims and proof", "track": "website", "source": "Website Composition 4; Blocks, content contract", "does": "The message is broken into the claims it rests on. Each main claim answers seven questions: who must believe it, what they believe before, what after, what stops them, what proves it, how it is best conveyed, and what it makes them want next. Proof that does not exist yet is work, never wording.", "done": "Every main claim has all seven answers and proof that is ready or owed to someone." },
+    { "id": "story", "order": 6, "title": "Story", "track": "website", "source": "Website Composition 6, 3", "does": "The order the claims are told in: the moments from arriving to acting, each one a question in the reader's mind, the answer it gets and how it should feel. The story model is chosen against others.", "done": "Every main claim is told in a moment, after the claims it needs, and the model names what it beat." },
+    { "id": "site-pages", "order": 7, "title": "Pages and experience", "track": "website", "source": "Website Composition 7, 8; the owner 2026-12-19", "does": "Which pages the story needs. Each page has one job, the readers it is for, the state they arrive and leave in, the experience it is after and how that is conveyed, the one thing remembered, its action, and where it leads. Each page is its own experience: two pages with the same blocks moving the same way are one page in other colours.", "done": "Every moment is on a page, every main claim has one home page, every page is reachable and leads somewhere." },
+    { "id": "flow", "order": 8, "title": "Flow of blocks", "track": "website", "source": "Website Composition 5, 6, 8; Blocks", "does": "The ordered blocks of each page. Each block is chosen by the question it answers, never by its look: what must come before it, what state it takes the reader from and to, how much energy it has, and what would be lost if it were removed.", "done": "Every page reads from its arriving state to its leaving state with no jump, a deliberate rhythm, and headlines that tell the story on their own." },
+    { "id": "blocks", "order": 9, "title": "Blocks", "track": "website", "source": "Blocks, block contract; Block experience contract 2026-07-26", "does": "What each block means. Its message and how it is conveyed, its purpose, its real content with limits, its action, its design and what is seen in it rather than read, its motion, and how it holds for a skimmer, a sceptic, a phone, no motion, a slow connection and someone who cannot see it. How it conveys, how it looks and how it moves each name what they beat.", "done": "Every block has every part, and its three choices rest on a claim, a reader or a doubt." },
+    { "id": "joins", "order": 10, "title": "Joins between blocks", "track": "website", "source": "Block-to-Block Connections and Transitions; vision, block connectors", "does": "Every neighbouring pair: what the block above hands down, what the block below picks up, and the smallest treatment that makes the handoff clear, from the connection catalogue. A quiet boundary is often right, and is chosen like any other.", "done": "Every neighbouring pair on every page has its handoff and its treatment, on a phone and without motion." },
+    { "id": "motion", "order": 11, "title": "Motion and running threads", "track": "website", "source": "Block experience contract; Website Composition 8, 10; vision, animation layers", "does": "What runs through several blocks or pages: a fixed drawing, a shared clock, a light, a motif, and who drives it. Each page spends its motion on one or two signature moments and keeps the rest still on purpose.", "done": "Every block that moves says what its motion tells and its still form, no page has more signature moments than its limit, and every thread has one driver." },
+    { "id": "walk", "order": 12, "title": "Walk the pages", "track": "website", "source": "Website Composition 14; system builder revision 3, challenge rounds", "does": "Someone other than the planner reads every page top to bottom as each of its readers, as a skimmer who reads only headlines, as a sceptic, on a phone with one thumb, and without motion. Every finding changes a claim, block, join or page, or is answered.", "done": "Every page is settled: its latest walk, by someone other than its planner, found nothing new." },
+    { "id": "gaps", "order": 13, "title": "Gaps and assumptions", "track": "shared", "source": "System builder p9, p7", "does": "Anything left blank is flagged and either asked of the user or filled and listed as an assumption. Facts about the user, their readers and their proof are asked; design is decided.", "done": "No gap is left that is neither asked nor assumed." },
+    { "id": "design", "order": 14, "title": "Page design", "track": "shared", "source": "Closing page; Website Composition 9, 10, 12", "does": "Each page is designed as one composition from its blocks and joins: the grid they share, the surfaces and where they change, where the eye goes first, and how far the page's own atmosphere moves from the brand while keeping it recognisable.", "done": "Every page has its design." },
+    { "id": "build", "order": 15, "title": "Build", "track": "shared", "source": "Closing page; Blocks, production station", "does": "Running threads first, then blocks, then the joins between them, then the pages that select and order them. Each is recorded on the tree with the files that realise it.", "done": "Every element is built at its current plan." }
+  ],
+  "modes": [
+    { "id": "brand", "title": "Brand", "story": ["identity", "point of view", "offer", "proof", "deeper story", "invitation"] },
+    { "id": "conversion", "title": "Conversion", "story": ["problem", "promise", "benefits", "demonstration", "proof", "objections", "offer", "action"] },
+    { "id": "product", "title": "Product", "story": ["value", "product in use", "capabilities", "use cases", "security and integrations", "proof", "pricing or demo"] },
+    { "id": "service", "title": "Service", "story": ["client need", "approach", "services", "process", "case studies", "team", "enquiry"] },
+    { "id": "portfolio", "title": "Portfolio", "story": ["point of view", "selected work", "project depth", "method", "recognition", "about", "contact"] },
+    { "id": "editorial", "title": "Editorial", "story": ["lead theme", "featured content", "categories", "editorial proof", "discovery", "subscription"] },
+    { "id": "commerce", "title": "Commerce", "story": ["desire", "range", "product", "reassurance", "purchase", "support"] },
+    { "id": "event", "title": "Event", "story": ["occasion", "who is there", "programme", "practicalities", "registration"] }
+  ],
+  "stages": [
+    { "id": "unaware", "title": "Unaware", "means": "Does not know what this is." },
+    { "id": "aware", "title": "Aware", "means": "Knows what this is and whose it is." },
+    { "id": "interested", "title": "Interested", "means": "Thinks it may be for them." },
+    { "id": "trusting", "title": "Trusting", "means": "Has seen something that makes it believable." },
+    { "id": "understanding", "title": "Understanding", "means": "Could explain how it works or why it is good." },
+    { "id": "deciding", "title": "Deciding", "means": "Weighs what is left in the way of acting." },
+    { "id": "acting", "title": "Acting", "means": "Takes the step the page asks for." },
+    { "id": "supported", "title": "Supported", "means": "Knows what happens next." }
+  ],
+  "questions": [
+    { "id": "readers", "title": "Who must believe it?" },
+    { "id": "before", "title": "What do they believe before?" },
+    { "id": "after", "title": "What do they believe after?" },
+    { "id": "doubt", "title": "What stops them believing it?" },
+    { "id": "proof", "title": "What proves it?" },
+    { "id": "conveyed", "title": "How is it best conveyed?" },
+    { "id": "leadsTo", "title": "What does it make them want next?" }
+  ],
+  "conveyances": [
+    { "id": "say", "title": "Say it", "when": "It is simple, surprising or a point of view.", "shows": false },
+    { "id": "show", "title": "Show it", "when": "Seeing the thing is the evidence.", "shows": true },
+    { "id": "demonstrate", "title": "Demonstrate it", "when": "The mechanism is what convinces.", "shows": true },
+    { "id": "try", "title": "Let them try it", "when": "Doing it once settles the doubt.", "shows": true },
+    { "id": "count", "title": "Count it", "when": "A figure with its context ends the argument.", "shows": true },
+    { "id": "compare", "title": "Compare it", "when": "They already know an alternative.", "shows": true },
+    { "id": "witness", "title": "Let someone else say it", "when": "It sounds like boasting from the owner.", "shows": true },
+    { "id": "tell", "title": "Tell it as a story", "when": "The change over time is the point.", "shows": true },
+    { "id": "feel", "title": "Make them feel it", "when": "The quality itself is the claim.", "shows": true }
+  ],
+  "proofKinds": ["working-thing", "artefact", "figure", "case", "testimony", "credential", "source"],
+  "energies": [
+    { "id": "peak", "title": "Peak", "means": "The page raises its voice: a signature moment." },
+    { "id": "steady", "title": "Steady", "means": "Ordinary reading pace." },
+    { "id": "dense", "title": "Dense", "means": "A lot to take in." },
+    { "id": "quiet", "title": "Quiet", "means": "Room to breathe: a pause or a resolution." }
+  ],
+  "motionLevels": [
+    { "id": "still", "title": "Still", "means": "Nothing moves, on purpose." },
+    { "id": "micro", "title": "Micro", "means": "A small response or an entrance in reading order." },
+    { "id": "scroll", "title": "Scroll", "means": "The reader's scrolling drives what it tells." },
+    { "id": "spatial", "title": "Spatial", "means": "Depth or a scene that expresses the subject." }
+  ],
+  "reads": [
+    { "id": "skim", "title": "Skimming", "asks": "Only the headline and the picture are taken in, in three seconds. What gets through?" },
+    { "id": "sceptic", "title": "Sceptical", "asks": "How could it be misread or disbelieved, and what answers that?" },
+    { "id": "phone", "title": "On a phone", "asks": "How is it composed again for one thumb and one column, not shrunk?" },
+    { "id": "still", "title": "Without motion", "asks": "What says the same thing when nothing moves?" },
+    { "id": "slow", "title": "Slow or broken", "asks": "What is there before the media or script arrives, or if it never does?" },
+    { "id": "unseen", "title": "Not seen", "asks": "What does someone with a screen reader or only a keyboard get, in what order?" }
+  ],
+  "block": {
+    "is": "A block has one communication job: it meets the reader in one state and leaves them in another. It is described by its meaning first; its look and its motion follow from that.",
+    "parts": [
+      { "id": "answers", "title": "The question it answers", "step": "flow" },
+      { "id": "removed", "title": "What is lost without it", "step": "flow" },
+      { "id": "state", "title": "The state it takes the reader from and to", "step": "flow" },
+      { "id": "energy", "title": "Its energy", "step": "flow" },
+      { "id": "message", "title": "Its message", "step": "blocks" },
+      { "id": "says", "title": "Its headline, in real words", "step": "blocks" },
+      { "id": "conveyed", "title": "How it conveys the message", "step": "blocks" },
+      { "id": "content", "title": "Its content, in reading order", "step": "blocks" },
+      { "id": "action", "title": "Its action, or that it has none", "step": "blocks" },
+      { "id": "design", "title": "Its design", "step": "blocks" },
+      { "id": "motion", "title": "Its motion", "step": "motion" },
+      { "id": "reads", "title": "How it holds in every reading", "step": "blocks" }
+    ]
+  },
+  "page": {
+    "is": "A page is an experience with one job. It selects and orders blocks so that a reader who arrives in one state leaves in another.",
+    "parts": [
+      { "id": "job", "title": "Its one job" },
+      { "id": "readers", "title": "Who it is for" },
+      { "id": "state", "title": "The state readers arrive and leave in" },
+      { "id": "experience", "title": "The experience it is after, and how it is conveyed" },
+      { "id": "remembered", "title": "The one thing remembered" },
+      { "id": "action", "title": "Its action" },
+      { "id": "exits", "title": "Where it leads" }
+    ],
+    "maxSignatures": 2,
+    "quietFrom": 5,
+    "aliveFrom": 3,
+    "sameFrom": 0.75,
+    "wordsAbove": 0.5
+  },
+  "join": { "is": "The handoff between two neighbouring blocks: what the one above promises and the one below keeps. It can carry story, material, light, structure or a deliberate cut." },
+  "thread": { "is": "Something that runs through several blocks or pages, such as a fixed drawing, one clock, a light or a motif. It has one driver, and every block it touches says what it does there." },
+  "walkAs": ["each reader of the page", "a skimmer who reads only the headlines", "a sceptic", "a phone, one thumb", "no motion, or not seen"],
+  "maxWalkRounds": 3,
+  "settles": "A page is settled when its latest walk, by someone other than its planner, found nothing new. After three walks the loop ends: a page with every finding answered is settled at the limit, and a finding still open stays open until it is answered.",
+  "rules": [
+    { "id": "message-first", "text": "Everything on a website serves its message: a block that delivers no claim, answers no doubt and carries no action is removed." },
+    { "id": "proof-not-wording", "text": "A claim is shown, not only said, and its proof is real: proof that does not exist yet is work owed to someone, never better wording." },
+    { "id": "chosen-by-job", "text": "A block is chosen by the question it answers and the change it makes in the reader, never because its layout is easy or familiar." },
+    { "id": "no-jump", "text": "No block asks for a state the page has not yet earned: trust is not assumed before it is given a reason." },
+    { "id": "skim-line", "text": "The headlines of a page, read alone in order, tell its story." },
+    { "id": "one-home", "text": "Each main claim has one home page that argues it in full; every other page that touches it points there." },
+    { "id": "joined", "text": "Every neighbouring pair of blocks has a handoff, decided before its visual effect, in the smallest treatment that makes it clear." },
+    { "id": "motion-tells", "text": "Motion says something the still form also says; a page has at most two signature moments and everything else is still on purpose." },
+    { "id": "own-experience", "text": "Each page is an experience of its own: pages with the same blocks in the same order moving the same way are one page in other colours, and are planned apart or say why they are the same." },
+    { "id": "alive", "text": "A page is seen and answers its reader: every block says what is seen and not read, something answers the scroll, and a page that is mostly words or wholly still says why." },
+    { "id": "one-brand", "text": "A website shares the project's people, brand and global parts with its systems; a page may change its atmosphere but names what it keeps." },
+    { "id": "walked", "text": "A page is not designed until someone other than its planner has walked it as its readers." }
+  ]
+}

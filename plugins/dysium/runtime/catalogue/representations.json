@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "evidence": "the owner, 2026-12-14: 'once a page is figured out with all its requirements the logical flow should then be okay for each thing what would be the best representations for each to achieve its storage and functional goals. For example most of the time just a list of the inforamtion is good enough other times you want a card or a galary or a kanban or a ledger.' Each element of a system page chooses one of these, with the alternatives it set aside and why. scale: true means the representation finds and pages by construction, so it may carry a collection that can pass 12 rows (the data-at-scale rule).",
+  "representations": [
+    {
+      "id": "list",
+      "name": "List",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "list-view",
+        "search-field",
+        "filter-bar",
+        "sort-control",
+        "pagination",
+        "empty-state"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "Records are read one after another and each is recognised by one or two fields; the default when nothing else is earned.",
+      "avoidWhen": "People compare several fields across records, or the point is which records need attention."
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "table",
+        "search-field",
+        "filter-bar",
+        "sort-control",
+        "pagination",
+        "empty-state"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "People compare several fields across many records, sort by any of them, or act on several at once.",
+      "avoidWhen": "It is the only view on a phone, or a single status matters more than the columns."
+    },
+    {
+      "id": "card-grid",
+      "name": "Card grid",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "card",
+        "badge",
+        "search-field",
+        "filter-bar",
+        "pagination",
+        "empty-state"
+      ],
+      "layout": "cluster-row",
+      "useWhen": "Each record is recognised by a few facts and a status or picture, and is opened rather than compared.",
+      "avoidWhen": "Records are compared field by field, or there are hundreds and people search rather than browse."
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "responsive-media",
+        "card",
+        "pagination",
+        "empty-state"
+      ],
+      "layout": "cluster-row",
+      "useWhen": "The picture is how a record is recognised (horses, products, documents with previews).",
+      "avoidWhen": "Records have no picture, or the facts matter more than the face."
+    },
+    {
+      "id": "carousel",
+      "name": "Carousel",
+      "cardinality": "collection",
+      "scale": false,
+      "components": [
+        "carousel",
+        "responsive-media",
+        "card"
+      ],
+      "layout": "cluster-row",
+      "useWhen": "A few featured records are browsed one or a handful at a time, the picture first (a standard response of the view station in the system builder).",
+      "avoidWhen": "The collection can grow without bound, or people compare records rather than browse them."
+    },
+    {
+      "id": "status-board",
+      "name": "Status board",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "card",
+        "badge",
+        "alert",
+        "filter-bar",
+        "search-field",
+        "pagination"
+      ],
+      "layout": "cluster-row",
+      "useWhen": "The point of looking is seeing which records need attention: grouped or ordered by state, attention first, each with the action that resolves it.",
+      "avoidWhen": "Every record is in the same state most of the time, or people need the full record rather than its state."
+    },
+    {
+      "id": "kanban",
+      "name": "Kanban",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "card",
+        "badge",
+        "filter-bar",
+        "search-field",
+        "pagination"
+      ],
+      "layout": "reel-overflow",
+      "useWhen": "Records move through named stages and moving one is the work; each column pages on its own.",
+      "avoidWhen": "Records do not move between stages, or there are more than about six stages."
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "table",
+        "filter-bar",
+        "date-range-picker",
+        "pagination",
+        "metric"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "Money or quantities in and out, in date order, with a running balance and the period's totals.",
+      "avoidWhen": "The records are not amounts, or order in time does not matter."
+    },
+    {
+      "id": "calculation",
+      "name": "Calculation",
+      "cardinality": "single",
+      "scale": false,
+      "components": [
+        "calculation"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "The system works something out for a decision: a forecast, an order size, a schedule, a price, a risk, an engineering figure.",
+      "avoidWhen": "The figure is only counted or added up: use a metric, a stat or a chart."
+    },
+    {
+      "id": "trace",
+      "name": "Trace",
+      "cardinality": "single",
+      "scale": false,
+      "components": [
+        "trace"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "Someone asks why this is so or where it came from, and the answer has several causes, steps or joined records: an alert, a follow-up, a stock difference, an odd total, a failed run.",
+      "avoidWhen": "There is one cause, or the events are one plain sequence: use a timeline."
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "timeline",
+        "filter-bar",
+        "pagination",
+        "empty-state"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "Events for one subject in time order: vet visits, history, notes.",
+      "avoidWhen": "The events belong to many subjects and are compared across them."
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "calendar",
+        "scheduler",
+        "filter-bar"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "When something happens is the question: bookings, fixtures, schedules; the period pages.",
+      "avoidWhen": "Dates are incidental to the record."
+    },
+    {
+      "id": "contact-card",
+      "name": "Contact card",
+      "cardinality": "collection",
+      "scale": true,
+      "components": [
+        "avatar",
+        "card",
+        "link",
+        "search-field",
+        "filter-bar",
+        "pagination"
+      ],
+      "layout": "cluster-row",
+      "useWhen": "The use of the record is reaching the person: one tap to call, message or email, with role and who they belong to.",
+      "avoidWhen": "Contact details are incidental to a record whose point is something else."
+    },
+    {
+      "id": "detail-sheet",
+      "name": "Detail sheet",
+      "cardinality": "record",
+      "scale": false,
+      "components": [
+        "drawer",
+        "card",
+        "tabs",
+        "separator"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "One record in full, opened from its collection without leaving it.",
+      "avoidWhen": "The record needs its own address to be shared or bookmarked."
+    },
+    {
+      "id": "record-page",
+      "name": "Record page",
+      "cardinality": "record",
+      "scale": false,
+      "components": [
+        "card",
+        "tabs",
+        "separator",
+        "link"
+      ],
+      "layout": "responsive-command-surface",
+      "useWhen": "One record with enough related parts to need its own address.",
+      "avoidWhen": "A sheet over the list would keep the person's place."
+    },
+    {
+      "id": "metric-summary",
+      "name": "Metric summary",
+      "cardinality": "summary",
+      "scale": false,
+      "components": [
+        "metric",
+        "stat",
+        "badge"
+      ],
+      "layout": "switcher-threshold",
+      "useWhen": "A few figures and how they changed answer the question at a glance.",
+      "avoidWhen": "The figures are not acted on, or need their records to mean anything."
+    },
+    {
+      "id": "chart",
+      "name": "Chart",
+      "cardinality": "summary",
+      "scale": false,
+      "components": [
+        "chart",
+        "date-range-picker"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "A trend or comparison over time or categories is the point.",
+      "avoidWhen": "Exact values matter more than shape, or there are fewer than four points."
+    },
+    {
+      "id": "checklist",
+      "name": "Checklist",
+      "cardinality": "collection",
+      "scale": false,
+      "components": [
+        "checkbox",
+        "list-view",
+        "progress"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "A bounded set of things to do now (one day's tasks), ticked off in place.",
+      "avoidWhen": "The set can grow without bound; that is a list with a status filter."
+    },
+    {
+      "id": "related-summary",
+      "name": "Related summary",
+      "cardinality": "summary",
+      "scale": false,
+      "components": [
+        "card",
+        "metric",
+        "link"
+      ],
+      "layout": "stack-rhythm",
+      "useWhen": "Information whose home is another page, shown read-only for context with a link that takes the person to its home filtered to this record.",
+      "avoidWhen": "Never used to edit: editing happens on the information's home page."
+    }
+  ],
+  "entryModes": [
+    {
+      "id": "sheet-form",
+      "name": "Form in a sheet",
+      "useWhen": "Adding or editing one record from its collection while keeping the person's place; generated with desyium form scaffold.",
+      "avoidWhen": "The form is long enough to need sections across a page."
+    },
+    {
+      "id": "page-form",
+      "name": "Form page",
+      "useWhen": "A long or sectioned record that is filled in deliberately; generated with desyium form scaffold.",
+      "avoidWhen": "A quick add from a list."
+    },
+    {
+      "id": "inline-add",
+      "name": "Inline quick add",
+      "useWhen": "One to three fields added in place, many times a day (a feed given, a note).",
+      "avoidWhen": "The record needs validation across fields or attachments."
+    },
+    {
+      "id": "wizard",
+      "name": "Step-by-step",
+      "useWhen": "Later fields depend on earlier answers, or the entry is rare and consequential.",
+      "avoidWhen": "People already know what they are entering; steps only slow them."
+    },
+    {
+      "id": "import",
+      "name": "Import",
+      "useWhen": "Many records arrive at once from a file or another system.",
+      "avoidWhen": "Records are entered one at a time as they happen."
+    },
+    {
+      "id": "capture",
+      "name": "Capture",
+      "useWhen": "The record starts as a photo, scan or barcode taken on the spot.",
+      "avoidWhen": "Nothing physical is being recorded."
+    }
+  ],
+  "groupings": [
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "stepCost": 1,
+      "useWhen": "Several parts of one subject are each used on their own and none is critical; the first tab is the one used most.",
+      "avoidWhen": "Something inside would be missed: a critical item must be visible without a tap."
+    },
+    {
+      "id": "disclosure",
+      "name": "Disclosure",
+      "stepCost": 1,
+      "useWhen": "Detail that most people never need, under a summary that says what is inside.",
+      "avoidWhen": "The hidden part is checked every visit."
+    },
+    {
+      "id": "sheet",
+      "name": "Sheet",
+      "stepCost": 1,
+      "useWhen": "A record or form opened over its collection without losing the person's place.",
+      "avoidWhen": "The content needs its own address."
+    },
+    {
+      "id": "section",
+      "name": "Section",
+      "stepCost": 0,
+      "useWhen": "Parts that are all needed are stacked in priority order on the page.",
+      "avoidWhen": "The page becomes longer than people scroll; group the least used behind a disclosure."
+    }
+  ]
+}

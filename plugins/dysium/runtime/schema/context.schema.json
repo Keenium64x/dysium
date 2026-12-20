@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "context.schema.json",
+  "title": "Desyium generated context packet",
+  "type": "object",
+  "required": ["_generatedBy", "schemaVersion", "id", "projectBrief", "brandAuthority", "selectedTerritory", "activeTheme", "projectDesign", "principles"],
+  "properties": { "_generatedBy": { "const": "desyium" }, "schemaVersion": { "const": 1 } }
+}

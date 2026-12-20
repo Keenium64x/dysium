@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "architectures": [
+    {
+      "id": "vue-vite",
+      "name": "Vue 3 + Vite",
+      "status": "ready",
+      "framework": "vue",
+      "profile": "vue",
+      "tokenBoundary": "Configured Desyium styles directory imported once by the application entry.",
+      "componentBoundary": "Generated System* public route plus project-owned wrappers.",
+      "experienceBoundary": "Vue composable owns mount, activation, remount, and teardown.",
+      "spatialBoundary": "Lazy project-owned scene module mounted inside a semantic block fallback.",
+      "preserve": ["router", "stores", "data fetching", "application entry order", "existing component ownership"]
+    },
+    {
+      "id": "doppio-vue",
+      "name": "Frappe/Doppio nested Vue frontend",
+      "status": "ready",
+      "framework": "vue",
+      "profile": "doppio",
+      "tokenBoundary": "Nested frontend styles; Frappe remains the backend and data owner.",
+      "componentBoundary": "Generated System* route inside the nested frontend.",
+      "experienceBoundary": "Vue lifecycle inside the frontend; Desk and Frappe routes remain untouched.",
+      "spatialBoundary": "Lazy frontend scene module; no WebGL work in Frappe server code.",
+      "preserve": ["Frappe app root", "Doppio frontend boundary", "API resources", "Desk assets", "build commands"]
+    },
+    {
+      "id": "react-vite",
+      "name": "React + Vite",
+      "status": "integration-contract",
+      "framework": "react",
+      "profile": "react-vite",
+      "tokenBoundary": "Import canonical CSS once at the React entry.",
+      "componentBoundary": "Create React-owned wrappers; Vue System* sources are not portable.",
+      "experienceBoundary": "useLayoutEffect owns mount and returned teardown.",
+      "spatialBoundary": "Lazy client component with explicit disposal.",
+      "preserve": ["React tree", "router", "state", "data fetching", "SSR assumptions"]
+    },
+    {
+      "id": "next-react",
+      "name": "Next.js",
+      "status": "integration-contract",
+      "framework": "react",
+      "profile": "next",
+      "tokenBoundary": "Global CSS at the approved app/pages router boundary.",
+      "componentBoundary": "React Server Components remain server-owned; interactive wrappers declare client boundaries.",
+      "experienceBoundary": "Client component useLayoutEffect; never access window during SSR.",
+      "spatialBoundary": "Dynamically loaded client-only scene with semantic server-rendered fallback.",
+      "preserve": ["app router", "server/client boundaries", "route segments", "data cache", "metadata"]
+    },
+    {
+      "id": "sveltekit",
+      "name": "SvelteKit",
+      "status": "integration-contract",
+      "framework": "svelte",
+      "profile": "sveltekit",
+      "tokenBoundary": "Canonical CSS through the root layout.",
+      "componentBoundary": "Svelte-owned wrappers implement Desyium contracts.",
+      "experienceBoundary": "onMount returns teardown; browser-only work stays out of SSR.",
+      "spatialBoundary": "Lazy browser scene inside a Svelte action or component.",
+      "preserve": ["load functions", "SSR", "layout hierarchy", "stores", "routing"]
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "status": "integration-contract",
+      "framework": "astro",
+      "profile": "astro",
+      "tokenBoundary": "Canonical CSS in the base layout.",
+      "componentBoundary": "Static Astro components by default; islands only for real interaction.",
+      "experienceBoundary": "Island lifecycle or astro:page-load/astro:before-swap with teardown.",
+      "spatialBoundary": "Visible/client-only island with semantic static HTML fallback.",
+      "preserve": ["island boundaries", "content collections", "view transitions", "static output"]
+    },
+    {
+      "id": "frappe-custom",
+      "name": "Frappe custom web surface",
+      "status": "integration-contract",
+      "framework": "frappe",
+      "profile": "frappe-custom",
+      "tokenBoundary": "Bundle canonical CSS through the owning Frappe app asset pipeline.",
+      "componentBoundary": "Keep Frappe templates/data contracts; wrap only the custom frontend surface.",
+      "experienceBoundary": "Route/page script owns mount and cleanup before replacement.",
+      "spatialBoundary": "Lazy public-web asset only; never assume Desk lifecycle.",
+      "preserve": ["Jinja context", "DocTypes", "permissions", "website routes", "asset build"]
+    },
+    {
+      "id": "generic-web",
+      "name": "Generic web project",
+      "status": "unsupported-gap",
+      "framework": "unknown",
+      "profile": "generic-web",
+      "tokenBoundary": "Must be mapped after inspecting the host build.",
+      "componentBoundary": "No executable adapter is assumed.",
+      "experienceBoundary": "Host mount and teardown contract must be contributed.",
+      "spatialBoundary": "No scene is emitted until lifecycle and bundling are known.",
+      "preserve": ["all existing architecture until explicitly mapped"]
+    }
+  ]
+}

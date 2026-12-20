@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dysium",
+  "version": "0.5.0",
+  "description": "Plan and build apps and websites from a person's own words: the plan is kept as one map, and commands write the code from it.",
+  "author": {
+    "name": "Keenan"
+  },
+  "homepage": "https://github.com/Keenium64x/dysium",
+  "repository": "https://github.com/Keenium64x/dysium",
+  "license": "MIT",
+  "keywords": [
+    "apps",
+    "websites",
+    "planning",
+    "vue",
+    "frappe"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "onboardingSkill": "./skills/dysium/SKILL.md",
+      "interface": {
+        "displayName": "Dysium",
+        "shortDescription": "Plan it, then build it",
+        "longDescription": "Plan and build apps and websites from a person's own words: the plan is kept as one map, and commands write the code from it. It plans systems from their data and websites from their message, then makes the pages, forms, records, traces and calculations by command. It needs Node 20 or newer where the code is built.",
+        "developerName": "Keenan",
+        "websiteURL": "https://github.com/Keenium64x/dysium",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Plan a product",
+          "Build apps and websites",
+          "Change what was planned"
+        ],
+        "defaultPrompt": [
+          "Plan an app for my business from what I tell you",
+          "Plan a website from its message and build it",
+          "Show me what is planned and what is left to build"
+        ],
+        "brandColor": "#1F3A34",
+        "brandColorDark": "#D9E7DF",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      }
+    }
+  }
+}

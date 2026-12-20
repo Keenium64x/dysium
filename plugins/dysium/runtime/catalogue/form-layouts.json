@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "layouts": [
+    {
+      "id": "task-first-record-form",
+      "name": "Task-first record form",
+      "status": "ready",
+      "category": "workflow",
+      "purpose": "Render the fields needed to complete one operational task before secondary metadata.",
+      "useWhen": "A worker or manager needs to submit one clear record with minimal distraction.",
+      "avoidWhen": "The user is auditing many records or configuring hidden system settings.",
+      "fieldOrder": [
+        "identity",
+        "required-inputs",
+        "supporting-evidence",
+        "notes",
+        "system-metadata"
+      ],
+      "actions": [
+        {
+          "id": "save-draft",
+          "job": "Preserve incomplete work without committing business state."
+        },
+        {
+          "id": "submit",
+          "job": "Send the record through backend validation and business logic."
+        }
+      ],
+      "visibility": {
+        "normalWorkflow": true,
+        "allFormsAdmin": true,
+        "rule": "Show only the fields needed for the current task; leave technical fields to the all-forms admin surface."
+      },
+      "responsive": {
+        "rule": "Use one column on mobile, two aligned groups on wider work surfaces, and keep the primary action after the required inputs."
+      },
+      "entryMode": "page-form"
+    },
+    {
+      "id": "all-forms-admin-table",
+      "name": "All-forms admin table",
+      "status": "ready",
+      "category": "admin",
+      "purpose": "Expose hidden CRUD access for every generated or backend-owned form without cluttering the main workflow.",
+      "useWhen": "Managers, developers, or administrators need complete record access, correction, or setup.",
+      "avoidWhen": "A normal worker should only complete the next task in the operational workflow.",
+      "fieldOrder": [
+        "search",
+        "filters",
+        "record-list",
+        "selected-record",
+        "audit-state",
+        "danger-zone"
+      ],
+      "actions": [
+        {
+          "id": "create-record",
+          "job": "Create a record through the selected DocType/form contract."
+        },
+        {
+          "id": "edit-record",
+          "job": "Edit a selected record when permissions allow."
+        },
+        {
+          "id": "archive-record",
+          "job": "Remove active use without uncontrolled deletion."
+        }
+      ],
+      "visibility": {
+        "normalWorkflow": false,
+        "allFormsAdmin": true,
+        "rule": "This layout is hidden from the normal workflow and reachable only through an explicit admin route or permissioned setup surface."
+      },
+      "responsive": {
+        "rule": "Desktop prioritizes table scanning and selected-record editing; mobile keeps search and selected record above secondary filters."
+      }
+    },
+    {
+      "id": "stepped-commitment-form",
+      "name": "Stepped commitment form",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "workflow",
+      "purpose": "Break one long record into ordered steps so the operator commits to a decision at a time instead of facing every field at once.",
+      "useWhen": "The record cannot be completed in one sitting, or a later field's meaning depends on an earlier answer.",
+      "avoidWhen": "Every field is independent and visible at once, where steps add navigation for nothing and hide the end of the work.",
+      "fieldOrder": [
+        "identity",
+        "required-inputs",
+        "supporting-evidence",
+        "notes",
+        "system-metadata"
+      ],
+      "actions": [
+        {
+          "id": "save-draft",
+          "job": "Preserve progress so a step boundary is never a point of loss."
+        },
+        {
+          "id": "previous-step",
+          "job": "Return to an earlier decision without discarding the later ones."
+        },
+        {
+          "id": "next-step",
+          "job": "Advance only when the current step validates, naming what is missing when it does not."
+        },
+        {
+          "id": "submit",
+          "job": "Commit the whole record from the final step, with every step's state still visible."
+        }
+      ],
+      "visibility": {
+        "allFormsAdmin": true,
+        "rule": "Each step shows only its own group. The step count is visible from the first step, so the operator knows the length of the work before starting rather than discovering it."
+      },
+      "responsive": {
+        "rule": "One column at every width: steps already divide the work, so a second column at desktop divides it twice. The step indicator stays visible and the primary action stays reachable without scrolling."
+      }
+    },
+    {
+      "id": "disclosure-detail-form",
+      "name": "Disclosure detail form",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "workflow",
+      "purpose": "Show the fields the task needs and keep the rest behind a disclosure, so a record with many optional fields does not read as a long form.",
+      "useWhen": "A record has a small required core and a long tail of optional fields most operators never set.",
+      "avoidWhen": "The hidden fields are needed on most submissions, where hiding them turns one pass into two.",
+      "fieldOrder": [
+        "identity",
+        "required-inputs",
+        "supporting-evidence",
+        "notes",
+        "system-metadata"
+      ],
+      "actions": [
+        {
+          "id": "save-draft",
+          "job": "Preserve progress including values set inside a closed disclosure."
+        },
+        {
+          "id": "toggle-detail",
+          "job": "Open or close the optional group without losing a value already entered."
+        },
+        {
+          "id": "submit",
+          "job": "Commit the record whether or not the disclosure was ever opened."
+        }
+      ],
+      "visibility": {
+        "allFormsAdmin": true,
+        "rule": "Supporting evidence, notes and system metadata sit inside a closed disclosure by default. A disclosure holding an invalid or already-set value opens itself, so a hidden field never blocks a submission the operator cannot see."
+      },
+      "responsive": {
+        "rule": "The disclosure is closed by default at every width and is never the only route to a required field. Mobile keeps the required core above the fold."
+      }
+    },
+    {
+      "id": "inline-edit-record-form",
+      "name": "Inline edit record form",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "workflow",
+      "purpose": "Edit one field in place against the record it belongs to, so a correction does not require opening a whole form.",
+      "useWhen": "An operator is reading a record and needs to correct a single value without losing their place.",
+      "avoidWhen": "The change affects several fields at once or triggers logic the operator should see stated, which needs the full form.",
+      "fieldOrder": [
+        "identity",
+        "required-inputs",
+        "supporting-evidence",
+        "notes",
+        "system-metadata"
+      ],
+      "actions": [
+        {
+          "id": "edit-field",
+          "job": "Open one field for editing without entering a separate form."
+        },
+        {
+          "id": "cancel-edit",
+          "job": "Restore the stored value exactly, leaving no partial state behind."
+        },
+        {
+          "id": "save-field",
+          "job": "Commit one field and show the stored result rather than the entered text."
+        }
+      ],
+      "visibility": {
+        "allFormsAdmin": true,
+        "rule": "Only the field being edited becomes writable. Fields the operator may not change never render as editable and disabled, because a disabled control still invites the attempt."
+      },
+      "responsive": {
+        "rule": "The edit control is at least the touch-target token at every width, and on mobile the field opens in place rather than in a dialog that hides the surrounding record."
+      }
+    },
+    {
+      "id": "confirm-consequence-form",
+      "name": "Confirm consequence form",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "workflow",
+      "purpose": "Carry an irreversible or costly action, stating what will happen before it happens and requiring a deliberate confirmation.",
+      "useWhen": "The action deletes, posts, voids, pays or sends, and the operator cannot undo it afterwards.",
+      "avoidWhen": "The action is reversible, where a confirmation step teaches the operator to dismiss confirmations without reading them.",
+      "fieldOrder": [
+        "identity",
+        "required-inputs",
+        "supporting-evidence",
+        "notes",
+        "system-metadata"
+      ],
+      "actions": [
+        {
+          "id": "review-consequence",
+          "job": "State in the operator's own terms what this action changes and what it cannot undo."
+        },
+        {
+          "id": "cancel",
+          "job": "Leave with nothing changed, as the default and most reachable outcome."
+        },
+        {
+          "id": "confirm",
+          "job": "Perform the action only after an explicit, deliberate confirmation."
+        }
+      ],
+      "visibility": {
+        "allFormsAdmin": false,
+        "rule": "The consequence is stated as a sentence about the record, not as a generic warning. This layout is never used for a reversible action, so its appearance keeps meaning."
+      },
+      "responsive": {
+        "rule": "Cancel is the default focus at every width. On mobile the two actions are separated so confirm is not reachable by a mistimed tap on cancel."
+      }
+    },
+    {
+      "id": "operator-setup-form",
+      "name": "Operator setup form",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "admin",
+      "purpose": "Hold a setting the operator should never have to see, so a fact the product needs is configurable without becoming a button in their daily surface.",
+      "useWhen": "A value must exist for the system to work and changes rarely, such as a room, a tax rate or a sender address.",
+      "avoidWhen": "The operator changes it as part of the work, where hiding it in setup makes the daily task impossible.",
+      "fieldOrder": [
+        "identity",
+        "required-inputs",
+        "supporting-evidence",
+        "notes",
+        "system-metadata"
+      ],
+      "actions": [
+        {
+          "id": "save-setting",
+          "job": "Store the value and state where it now takes effect."
+        },
+        {
+          "id": "reset-default",
+          "job": "Return to the shipped default, naming what will change."
+        }
+      ],
+      "visibility": {
+        "allFormsAdmin": true,
+        "rule": "Hidden from the daily surface and reachable only through an explicit setup route. A setting that would be bloat as a daily control belongs here; adding it to the operator's working surface is the failure this layout prevents."
+      },
+      "responsive": {
+        "rule": "Single column at every width. This surface is used rarely and by one person, so density is never the priority."
+      }
+    },
+    {
+      "id": "document-intake-whole-form",
+      "name": "Document intake whole form",
+      "status": "ready",
+      "category": "workflow",
+      "entryMode": "document-intake",
+      "purpose": "Enter one event and every record it creates (for a vet invoice: one care event, two medicine entries and one expense) in one whole form, by hand first, with a scanned document as the optional prefill.",
+      "useWhen": "One document or one event produces several typed records that must match what is already in the system.",
+      "avoidWhen": "One record with a few fields; use the task-first record form.",
+      "fieldOrder": [
+        "document",
+        "event",
+        "records",
+        "matches",
+        "allocation",
+        "notes"
+      ],
+      "actions": [
+        {
+          "id": "attach-document",
+          "job": "Optional: upload a document so its kind is identified and the form is prefilled; an unknown kind opens a manual chooser and is never guessed."
+        },
+        {
+          "id": "switch-match",
+          "job": "Switch any matched, candidate or new record to another existing match or to a new draft."
+        },
+        {
+          "id": "approve",
+          "job": "Post every record in one transaction, idempotently; nothing is written before approval."
+        }
+      ],
+      "visibility": {
+        "normalWorkflow": true,
+        "allFormsAdmin": true,
+        "rule": "The same whole form opens without a document; each prefilled field shows its source location and confidence, and every new entity is a draft until approved."
+      },
+      "responsive": {
+        "rule": "Form first in one column on mobile with the document behind a disclosure; side by side on wider surfaces."
+      }
+    }
+  ]
+}

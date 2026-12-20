@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Dysium Workspace</title>
+    <link rel="stylesheet" href="/tokens.css">
+    <link rel="stylesheet" href="/workspace.css">
+    <script type="module" src="/workspace.mjs"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Dysium Workspace home">Dysium<span> / Workspace</span></a>
+        <details id="project-picker" class="project-picker">
+          <summary id="project-trigger">Choose a project</summary>
+          <div class="project-menu">
+            <label for="project-search">Find a project</label>
+            <input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+            <div id="project-options"></div>
+          </div>
+        </details>
+        <span id="project-status" class="status-pill" aria-live="polite">Loading</span>
+      </header>
+      <main id="app" class="main-content" tabindex="-1">
+        <p class="loading-state" role="status">Loading configured projects…</p>
+      </main>
+      <footer class="footnote">Local, read-only view of the declared Dysium project records.</footer>
+    </div>
+  </body>
+</html>

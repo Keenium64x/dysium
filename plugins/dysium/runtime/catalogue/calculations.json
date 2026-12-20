@@ -1,0 +1,4251 @@
+{
+ "schemaVersion": 1,
+ "purpose": "What each quantitative method takes: the tables and columns a project has to store, and the settings it is told. Written by desyium calculation sync from the quant app; a plan is checked against it.",
+ "methods": {
+  "acceptance-sampling": {
+   "name": "How many to inspect in a lot (acceptance sampling)",
+   "example_need": "How many items from each delivery should we inspect before accepting it?",
+   "columns": {},
+   "settings": [
+    {
+     "name": "good_percent",
+     "label": "Defects you are happy with, %",
+     "kind": "number",
+     "choices": [],
+     "value": 1
+    },
+    {
+     "name": "bad_percent",
+     "label": "Defects you must catch, %",
+     "kind": "number",
+     "choices": [],
+     "value": 5
+    },
+    {
+     "name": "producer_percent",
+     "label": "Chance of refusing a good lot, %",
+     "kind": "number",
+     "choices": [],
+     "value": 5
+    },
+    {
+     "name": "consumer_percent",
+     "label": "Chance of passing a bad lot, %",
+     "kind": "number",
+     "choices": [],
+     "value": 10
+    },
+    {
+     "name": "sample",
+     "label": "Judge this sample size instead (optional)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    },
+    {
+     "name": "allowed",
+     "label": "and this many defects allowed (optional)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "american-option": {
+   "name": "Option that can be used early (binomial tree)",
+   "example_need": "Value a put option that can be exercised at any time",
+   "columns": {},
+   "settings": [
+    {
+     "name": "kind",
+     "label": "Call or put",
+     "kind": "choice",
+     "choices": [
+      "call",
+      "put"
+     ],
+     "value": "put"
+    },
+    {
+     "name": "spot",
+     "label": "Price now",
+     "kind": "number",
+     "choices": [],
+     "value": 95
+    },
+    {
+     "name": "strike",
+     "label": "Strike price",
+     "kind": "number",
+     "choices": [],
+     "value": 100
+    },
+    {
+     "name": "years",
+     "label": "Years to expiry",
+     "kind": "number",
+     "choices": [],
+     "value": 1
+    },
+    {
+     "name": "rate_percent",
+     "label": "Interest rate, %",
+     "kind": "number",
+     "choices": [],
+     "value": 8
+    },
+    {
+     "name": "volatility_percent",
+     "label": "Volatility a year, %",
+     "kind": "number",
+     "choices": [],
+     "value": 30
+    },
+    {
+     "name": "income_percent",
+     "label": "Dividend yield, %",
+     "kind": "number",
+     "choices": [],
+     "value": 0
+    },
+    {
+     "name": "steps",
+     "label": "Steps in the tree",
+     "kind": "number",
+     "choices": [],
+     "value": 500
+    }
+   ]
+  },
+  "anomaly": {
+   "name": "Values that do not belong (outlier detection)",
+   "example_need": "Find unusual transactions in our payments that look like fraud or typing errors",
+   "columns": {
+    "readings": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "scale",
+     "label": "Compare",
+     "kind": "choice",
+     "choices": [
+      "as they are",
+      "as ratios"
+     ],
+     "value": "as ratios"
+    },
+    {
+     "name": "false_alarm",
+     "label": "False alarm chance",
+     "kind": "number",
+     "choices": [],
+     "value": 0.01
+    }
+   ]
+  },
+  "arima": {
+   "name": "ARIMA with yearly harmonics",
+   "example_need": "Forecast demand whose level drifts from week to week",
+   "columns": {
+    "history": [
+     {
+      "name": "period",
+      "kind": "date",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "every",
+     "label": "Add the records up by",
+     "kind": "choice",
+     "choices": [
+      "day",
+      "week",
+      "month"
+     ],
+     "value": "week"
+    },
+    {
+     "name": "ahead",
+     "label": "Periods ahead",
+     "kind": "number",
+     "choices": [],
+     "value": 13
+    },
+    {
+     "name": "until",
+     "label": "Last day the records cover (empty: the last record)",
+     "kind": "text",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "assignment": {
+   "name": "Who does what (assignment, Hungarian method)",
+   "example_need": "Assign each technician to one job so the total travel time is lowest",
+   "columns": {
+    "costs": [
+     {
+      "name": "worker",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "job",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "cost",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "goal",
+     "label": "Goal",
+     "kind": "choice",
+     "choices": [
+      "lowest total",
+      "highest total"
+     ],
+     "value": "lowest total"
+    }
+   ]
+  },
+  "backtest": {
+   "name": "Test a trading rule on past prices",
+   "example_need": "Test a moving average trading strategy on past prices with costs",
+   "columns": {
+    "prices": [
+     {
+      "name": "date",
+      "kind": "date",
+      "optional": false
+     },
+     {
+      "name": "price",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "rule",
+     "label": "Rule",
+     "kind": "choice",
+     "choices": [
+      "moving average",
+      "momentum",
+      "breakout",
+      "buy dips"
+     ],
+     "value": "moving average"
+    },
+    {
+     "name": "fast",
+     "label": "Short window",
+     "kind": "number",
+     "choices": [],
+     "value": 20
+    },
+    {
+     "name": "slow",
+     "label": "Long window",
+     "kind": "number",
+     "choices": [],
+     "value": 50
+    },
+    {
+     "name": "cost_percent",
+     "label": "Cost of each trade, %",
+     "kind": "number",
+     "choices": [],
+     "value": 0.1
+    },
+    {
+     "name": "per_year",
+     "label": "Periods in a year",
+     "kind": "number",
+     "choices": [],
+     "value": 252
+    }
+   ]
+  },
+  "basket": {
+   "name": "What sells together (association rules)",
+   "example_need": "Which products are bought together so we can bundle or place them side by side?",
+   "columns": {
+    "purchases": [
+     {
+      "name": "basket",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "item",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "min_share",
+     "label": "Smallest share of baskets, percent",
+     "kind": "number",
+     "choices": [],
+     "value": 2
+    },
+    {
+     "name": "min_confidence",
+     "label": "Smallest chance of the second item, percent",
+     "kind": "number",
+     "choices": [],
+     "value": 30
+    }
+   ]
+  },
+  "bayes-ab": {
+   "name": "Which version is better (Bayesian A/B test)",
+   "example_need": "Which version of the checkout page converts better, and is it safe to switch?",
+   "columns": {
+    "versions": [
+     {
+      "name": "version",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "shown",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "successes",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "beam": {
+   "name": "Beam: reactions, bending and deflection",
+   "example_need": "Find the bending moment and deflection of a beam with a floor load and a point load",
+   "columns": {
+    "supports": [
+     {
+      "name": "at",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "kind",
+      "kind": "text",
+      "optional": false
+     }
+    ],
+    "loads": [
+     {
+      "name": "kind",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "size",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "start",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "end",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "length",
+     "label": "Length, m",
+     "kind": "number",
+     "choices": [],
+     "value": 6
+    },
+    {
+     "name": "stiffness",
+     "label": "E x I, kN.m2",
+     "kind": "number",
+     "choices": [],
+     "value": 20000
+    }
+   ]
+  },
+  "black-litterman": {
+   "name": "Blend market and own views (Black-Litterman)",
+   "example_need": "Combine market prices with our own opinions to set an investment mix",
+   "columns": {
+    "assets": [
+     {
+      "name": "asset",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "volatility_percent",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "market_weight",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "correlations": [
+     {
+      "name": "first",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "second",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "correlation",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "views": [
+     {
+      "name": "view",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "asset",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "weight",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "return_percent",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "unsure_percent",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "risk_aversion",
+     "label": "Risk aversion",
+     "kind": "number",
+     "choices": [],
+     "value": 2.5
+    },
+    {
+     "name": "tau",
+     "label": "Doubt about the market's view (tau)",
+     "kind": "number",
+     "choices": [],
+     "value": 0.05
+    }
+   ]
+  },
+  "bond": {
+   "name": "Bond price, duration and convexity",
+   "example_need": "Value a bond and see how sensitive it is to interest rates",
+   "columns": {},
+   "settings": [
+    {
+     "name": "face",
+     "label": "Face value",
+     "kind": "number",
+     "choices": [],
+     "value": 1000
+    },
+    {
+     "name": "coupon_percent",
+     "label": "Coupon a year, %",
+     "kind": "number",
+     "choices": [],
+     "value": 8.5
+    },
+    {
+     "name": "years",
+     "label": "Years left",
+     "kind": "number",
+     "choices": [],
+     "value": 7
+    },
+    {
+     "name": "per_year",
+     "label": "Coupons a year",
+     "kind": "number",
+     "choices": [],
+     "value": 2
+    },
+    {
+     "name": "yield_percent",
+     "label": "Yield a year, %",
+     "kind": "number",
+     "choices": [],
+     "value": 10
+    },
+    {
+     "name": "compounding",
+     "label": "Yield is quoted",
+     "kind": "choice",
+     "choices": [
+      "per coupon",
+      "continuous"
+     ],
+     "value": "per coupon"
+    },
+    {
+     "name": "market_price",
+     "label": "Market price, to find the yield (optional)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "changepoint": {
+   "name": "When did it change (change-point detection)",
+   "example_need": "When did our return rate change level, and by how much?",
+   "columns": {
+    "readings": [
+     {
+      "name": "when",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "caution",
+     "label": "Caution (higher finds fewer changes)",
+     "kind": "number",
+     "choices": [],
+     "value": 3
+    }
+   ]
+  },
+  "circuit": {
+   "name": "Circuit: voltages and currents",
+   "example_need": "Work out the voltage and current in a circuit with two batteries and resistors",
+   "columns": {
+    "parts": [
+     {
+      "name": "part",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "kind",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "from",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "to",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "ground",
+     "label": "Point at 0 volts",
+     "kind": "text",
+     "choices": [],
+     "value": "0"
+    }
+   ]
+  },
+  "classify": {
+   "name": "Sort into kinds from examples (classification)",
+   "example_need": "Learn from past customers to sort new ones into good, watch and bad",
+   "columns": {
+    "rows": [
+     {
+      "name": "outcome",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "new": [
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "clustering": {
+   "name": "Natural groups (k-means clustering)",
+   "example_need": "Segment our customers into natural groups by how they buy",
+   "columns": {
+    "items": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "groups",
+     "label": "Number of groups (empty: find it)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    },
+    {
+     "name": "even_scale",
+     "label": "Give every measurement equal weight",
+     "kind": "choice",
+     "choices": [
+      "yes",
+      "no"
+     ],
+     "value": "yes"
+    }
+   ]
+  },
+  "column": {
+   "name": "Column buckling",
+   "example_need": "How much load can a tall steel column carry before it buckles?",
+   "columns": {},
+   "settings": [
+    {
+     "name": "length",
+     "label": "Length, m",
+     "kind": "number",
+     "choices": [],
+     "value": 4.5
+    },
+    {
+     "name": "stiffness_gpa",
+     "label": "Elastic modulus, GPa",
+     "kind": "number",
+     "choices": [],
+     "value": 200
+    },
+    {
+     "name": "inertia_cm4",
+     "label": "Smallest second moment of area, cm4",
+     "kind": "number",
+     "choices": [],
+     "value": 320
+    },
+    {
+     "name": "area_cm2",
+     "label": "Area, cm2",
+     "kind": "number",
+     "choices": [],
+     "value": 24
+    },
+    {
+     "name": "yield_mpa",
+     "label": "Yield strength, MPa",
+     "kind": "number",
+     "choices": [],
+     "value": 250
+    },
+    {
+     "name": "ends",
+     "label": "How the ends are held",
+     "kind": "choice",
+     "choices": [
+      "pinned both ends",
+      "fixed both ends",
+      "fixed and pinned",
+      "fixed and free"
+     ],
+     "value": "pinned both ends"
+    }
+   ]
+  },
+  "compare-groups": {
+   "name": "Is the difference between groups real (t-test, ANOVA)",
+   "example_need": "Is the average basket really different between branches or is it just chance?",
+   "columns": {
+    "measurements": [
+     {
+      "name": "group",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "control-chart": {
+   "name": "Is the process under control (control chart)",
+   "example_need": "Is our packing process stable or has it drifted out of control?",
+   "columns": {
+    "readings": [
+     {
+      "name": "when",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "baseline",
+     "label": "Readings from when it ran well, counted from the first (empty: all)",
+     "kind": "number",
+     "choices": [],
+     "value": 20
+    }
+   ]
+  },
+  "control-loop": {
+   "name": "Control loop response (PID)",
+   "example_need": "Tune a PID controller so a temperature settles quickly without overshoot",
+   "columns": {},
+   "settings": [
+    {
+     "name": "top",
+     "label": "Process, top of the fraction",
+     "kind": "text",
+     "choices": [],
+     "value": "2"
+    },
+    {
+     "name": "bottom",
+     "label": "Process, bottom of the fraction",
+     "kind": "text",
+     "choices": [],
+     "value": "10, 7, 1"
+    },
+    {
+     "name": "p",
+     "label": "Proportional gain",
+     "kind": "number",
+     "choices": [],
+     "value": 2.5
+    },
+    {
+     "name": "i",
+     "label": "Integral gain",
+     "kind": "number",
+     "choices": [],
+     "value": 0.5
+    },
+    {
+     "name": "d",
+     "label": "Derivative gain",
+     "kind": "number",
+     "choices": [],
+     "value": 2
+    }
+   ]
+  },
+  "cp-sat": {
+   "name": "Roster that keeps every rule (constraint programming)",
+   "example_need": "Build a weekly roster that respects availability, rest and fair shifts",
+   "columns": {
+    "people": [
+     {
+      "name": "person",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "most_shifts",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "shifts": [
+     {
+      "name": "day",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "shift",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "needed",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "unavailable": [
+     {
+      "name": "person",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "day",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "shift",
+      "kind": "text",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "rest_rule",
+     "label": "Nobody works the first shift of a day after the last shift of the day before",
+     "kind": "choice",
+     "choices": [
+      "yes",
+      "no"
+     ],
+     "value": "yes"
+    }
+   ]
+  },
+  "cpm-pert": {
+   "name": "Project schedule risk (CPM, PERT, Monte Carlo)",
+   "example_need": "What is the chance the project finishes by the deadline, and which tasks hold it up?",
+   "columns": {
+    "tasks": [
+     {
+      "name": "task",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "optimistic",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "likely",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "pessimistic",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "waits_for",
+      "kind": "text",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "deadline",
+     "label": "Deadline, in days from the start",
+     "kind": "number",
+     "choices": [],
+     "value": 45
+    }
+   ]
+  },
+  "credit-risk": {
+   "name": "Chance a company defaults (Merton)",
+   "example_need": "Estimate the chance that a listed company defaults on its debt",
+   "columns": {},
+   "settings": [
+    {
+     "name": "equity",
+     "label": "Market value of the shares",
+     "kind": "number",
+     "choices": [],
+     "value": 420
+    },
+    {
+     "name": "equity_volatility_percent",
+     "label": "Volatility of the shares, %",
+     "kind": "number",
+     "choices": [],
+     "value": 45
+    },
+    {
+     "name": "debt",
+     "label": "Debt to repay",
+     "kind": "number",
+     "choices": [],
+     "value": 600
+    },
+    {
+     "name": "years",
+     "label": "Years until then",
+     "kind": "number",
+     "choices": [],
+     "value": 2
+    },
+    {
+     "name": "rate_percent",
+     "label": "Interest rate, %",
+     "kind": "number",
+     "choices": [],
+     "value": 8
+    }
+   ]
+  },
+  "croston": {
+   "name": "Croston for rare demand",
+   "example_need": "Forecast demand for a spare part that sells only some weeks",
+   "columns": {
+    "history": [
+     {
+      "name": "period",
+      "kind": "date",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "every",
+     "label": "Add the records up by",
+     "kind": "choice",
+     "choices": [
+      "day",
+      "week",
+      "month"
+     ],
+     "value": "week"
+    },
+    {
+     "name": "ahead",
+     "label": "Periods ahead",
+     "kind": "number",
+     "choices": [],
+     "value": 13
+    },
+    {
+     "name": "until",
+     "label": "Last day the records cover (empty: the last record)",
+     "kind": "text",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "curve-fit": {
+   "name": "Fit a curve to measurements",
+   "example_need": "Fit a curve to lab measurements that rise and then level off",
+   "columns": {
+    "points": [
+     {
+      "name": "x",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "y",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "shape",
+     "label": "Shape",
+     "kind": "choice",
+     "choices": [
+      "best of all",
+      "levels off",
+      "grows or decays",
+      "power",
+      "saturates",
+      "S-curve",
+      "straight line"
+     ],
+     "value": "best of all"
+    },
+    {
+     "name": "at",
+     "label": "Read off at x (optional)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "cutting-stock": {
+   "name": "Cutting stock and bin packing",
+   "example_need": "Cut these lengths from 6 metre bars with the least waste",
+   "columns": {
+    "pieces": [
+     {
+      "name": "length",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "quantity",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "stock_length",
+     "label": "Length (or capacity) of one stock piece",
+     "kind": "number",
+     "choices": [],
+     "value": 6
+    }
+   ]
+  },
+  "decompose": {
+   "name": "Split a series into trend, season and leftover (STL)",
+   "example_need": "Is the business growing once the seasonal pattern is taken out?",
+   "columns": {
+    "history": [
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "season",
+     "label": "Periods in one cycle",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    }
+   ]
+  },
+  "des": {
+   "name": "Process simulation (discrete events)",
+   "example_need": "Simulate the flow of orders through our process to find the bottleneck and what adding a person would do",
+   "columns": {
+    "stations": [
+     {
+      "name": "station",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "servers",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "minutes",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "variation",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "arrivals_per_hour",
+     "label": "Arrivals an hour",
+     "kind": "number",
+     "choices": [],
+     "value": 36
+    },
+    {
+     "name": "customers",
+     "label": "Customers to simulate",
+     "kind": "number",
+     "choices": [],
+     "value": 60000
+    }
+   ]
+  },
+  "diff-in-diff": {
+   "name": "Did the change work (difference in differences)",
+   "example_need": "Did the new menu increase sales, or did every store grow anyway?",
+   "columns": {
+    "results": [
+     {
+      "name": "group",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "period",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "changed_group",
+     "label": "Group that had the change",
+     "kind": "text",
+     "choices": [],
+     "value": "New_menu"
+    },
+    {
+     "name": "after_period",
+     "label": "Period after the change",
+     "kind": "text",
+     "choices": [],
+     "value": "after"
+    }
+   ]
+  },
+  "efficiency": {
+   "name": "Who does most with least (data envelopment analysis)",
+   "example_need": "Which branches get the most out of their staff and space compared with the others?",
+   "columns": {
+    "units": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "inputs",
+     "label": "Columns that are resources used, separated by commas",
+     "kind": "text",
+     "choices": [],
+     "value": "staff, floor_space"
+    }
+   ]
+  },
+  "eoq": {
+   "name": "Order quantity and reorder point (EOQ)",
+   "example_need": "What order quantity and reorder point should each stock item have?",
+   "columns": {
+    "items": [
+     {
+      "name": "item",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "yearly_demand",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "order_cost",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "holding_cost",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "lead_time_demand",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "lead_time_sd",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "service_level",
+     "label": "Chance of not running out while waiting, percent",
+     "kind": "number",
+     "choices": [],
+     "value": 95
+    }
+   ]
+  },
+  "ets": {
+   "name": "Exponential smoothing (ETS)",
+   "example_need": "Forecast weekly sales for the next three months from past sales",
+   "columns": {
+    "history": [
+     {
+      "name": "period",
+      "kind": "date",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "every",
+     "label": "Add the records up by",
+     "kind": "choice",
+     "choices": [
+      "day",
+      "week",
+      "month"
+     ],
+     "value": "week"
+    },
+    {
+     "name": "ahead",
+     "label": "Periods ahead",
+     "kind": "number",
+     "choices": [],
+     "value": 13
+    },
+    {
+     "name": "until",
+     "label": "Last day the records cover (empty: the last record)",
+     "kind": "text",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "facility-location": {
+   "name": "Where to put sites (covering and facility location)",
+   "example_need": "Where should we open depots so every area is within 45 minutes at the lowest cost?",
+   "columns": {
+    "distances": [
+     {
+      "name": "site",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "area",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "distance",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "site_costs": [
+     {
+      "name": "site",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "cost",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "limit",
+     "label": "Furthest acceptable distance or time",
+     "kind": "number",
+     "choices": [],
+     "value": 45
+    }
+   ]
+  },
+  "factor-model": {
+   "name": "Skill or market? (factor model, alpha and beta)",
+   "example_need": "Does this fund beat the market or just take more risk?",
+   "columns": {
+    "returns": [
+     {
+      "name": "return_percent",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "per_year",
+     "label": "Periods in a year",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    }
+   ]
+  },
+  "factorial-design": {
+   "name": "Which factors matter, and do they interact? (factorial experiment)",
+   "example_need": "Which settings matter in an experiment where each factor was tried high and low?",
+   "columns": {
+    "runs": [
+     {
+      "name": "outcome",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "filter": {
+   "name": "Clean a signal (Butterworth filter)",
+   "example_need": "Smooth a noisy sensor signal by removing the fast vibration",
+   "columns": {
+    "readings": [
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "rate",
+     "label": "Readings a second",
+     "kind": "number",
+     "choices": [],
+     "value": 100
+    },
+    {
+     "name": "cutoff",
+     "label": "Cut-off, cycles a second",
+     "kind": "number",
+     "choices": [],
+     "value": 5
+    },
+    {
+     "name": "keep",
+     "label": "Keep",
+     "kind": "choice",
+     "choices": [
+      "slow changes",
+      "fast changes"
+     ],
+     "value": "slow changes"
+    },
+    {
+     "name": "order",
+     "label": "Sharpness (1 to 8)",
+     "kind": "number",
+     "choices": [],
+     "value": 2
+    }
+   ]
+  },
+  "game-theory": {
+   "name": "Best mix of moves against a rival (zero-sum game)",
+   "example_need": "How should we mix our promotions when a competitor reacts to whatever we do?",
+   "columns": {
+    "payoffs": [
+     {
+      "name": "ours",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "theirs",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "payoff",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "garch": {
+   "name": "Volatility forecast (GARCH)",
+   "example_need": "Forecast the volatility of a share price when calm and wild spells cluster",
+   "columns": {
+    "returns": [
+     {
+      "name": "return_percent",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "ahead",
+     "label": "Periods ahead",
+     "kind": "number",
+     "choices": [],
+     "value": 10
+    }
+   ]
+  },
+  "gaussian-process": {
+   "name": "Choose the next trial (Bayesian optimisation)",
+   "example_need": "We can only run a few expensive experiments: which settings should we try next?",
+   "columns": {
+    "trials": [
+     {
+      "name": "result",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "aim",
+     "label": "Aim for",
+     "kind": "choice",
+     "choices": [
+      "highest",
+      "lowest"
+     ],
+     "value": "highest"
+    }
+   ]
+  },
+  "gbm-forecast": {
+   "name": "Gradient-boosted trees (XGBoost)",
+   "example_need": "Forecast weekly demand from years of records with irregular patterns",
+   "columns": {
+    "history": [
+     {
+      "name": "period",
+      "kind": "date",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "every",
+     "label": "Add the records up by",
+     "kind": "choice",
+     "choices": [
+      "day",
+      "week",
+      "month"
+     ],
+     "value": "week"
+    },
+    {
+     "name": "ahead",
+     "label": "Periods ahead",
+     "kind": "number",
+     "choices": [],
+     "value": 13
+    },
+    {
+     "name": "until",
+     "label": "Last day the records cover (empty: the last record)",
+     "kind": "text",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "global-search": {
+   "name": "Global search (differential evolution)",
+   "example_need": "Find the best machine settings when the response has many peaks and no formula tells us where to look",
+   "columns": {
+    "variables": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "low",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "high",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "objective",
+     "label": "What to maximise or minimise, as a formula",
+     "kind": "text",
+     "choices": [],
+     "value": "90 - (temperature - 205)**2 / 60 - (minutes - 17)**2 / 8 + 6 * sin(temperature / 5) * cos(minutes / 2)"
+    },
+    {
+     "name": "goal",
+     "label": "Goal",
+     "kind": "choice",
+     "choices": [
+      "maximise",
+      "minimise"
+     ],
+     "value": "maximise"
+    }
+   ]
+  },
+  "heat-exchanger": {
+   "name": "Size a heat exchanger (LMTD)",
+   "example_need": "What size heat exchanger cools hot oil with water?",
+   "columns": {},
+   "settings": [
+    {
+     "name": "hot_in",
+     "label": "Hot side in, C",
+     "kind": "number",
+     "choices": [],
+     "value": 90
+    },
+    {
+     "name": "hot_out",
+     "label": "Hot side out, C",
+     "kind": "number",
+     "choices": [],
+     "value": 55
+    },
+    {
+     "name": "cold_in",
+     "label": "Cold side in, C",
+     "kind": "number",
+     "choices": [],
+     "value": 22
+    },
+    {
+     "name": "cold_out",
+     "label": "Cold side out, C",
+     "kind": "number",
+     "choices": [],
+     "value": 38
+    },
+    {
+     "name": "heat_kw",
+     "label": "Heat to move, kW",
+     "kind": "number",
+     "choices": [],
+     "value": 45
+    },
+    {
+     "name": "transfer",
+     "label": "Overall heat transfer, W/m2.K",
+     "kind": "number",
+     "choices": [],
+     "value": 350
+    },
+    {
+     "name": "layout",
+     "label": "Flows run",
+     "kind": "choice",
+     "choices": [
+      "opposite ways",
+      "the same way"
+     ],
+     "value": "opposite ways"
+    }
+   ]
+  },
+  "hidden-markov": {
+   "name": "Hidden states behind what you observe (hidden Markov model)",
+   "example_need": "Work out the hidden condition of a machine from the vibration signs we observe",
+   "columns": {
+    "start": [
+     {
+      "name": "state",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "probability",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "moves": [
+     {
+      "name": "start",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "end",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "probability",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "signs": [
+     {
+      "name": "state",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "sign",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "probability",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "observed": [
+     {
+      "name": "sign",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "hierarchical-bayes": {
+   "name": "Fair rates for small groups (hierarchical Bayes)",
+   "example_need": "Compare small branches fairly when some have very few sales and extreme results may be luck",
+   "columns": {
+    "groups": [
+     {
+      "name": "group",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "estimate",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "error",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "investment-appraisal": {
+   "name": "Is the investment worth it? (NPV, IRR, payback)",
+   "example_need": "Is this machine worth buying, given what it costs and earns each year?",
+   "columns": {
+    "cash": [
+     {
+      "name": "year",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "amount",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "rate_percent",
+     "label": "Return needed, %",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    }
+   ]
+  },
+  "job-shop": {
+   "name": "Machine scheduling (job shop)",
+   "example_need": "Schedule jobs through machines so everything finishes as early as possible",
+   "columns": {
+    "steps": [
+     {
+      "name": "job",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "step",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "machine",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "duration",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "kalman": {
+   "name": "Kalman filter and smoother",
+   "example_need": "Estimate the true stock level from noisy cycle counts with some counts missed",
+   "columns": {
+    "readings": [
+     {
+      "name": "when",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "reading",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "measurement_sd",
+     "label": "Typical reading error (empty: learn it)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    },
+    {
+     "name": "drift_sd",
+     "label": "Typical true change per step (empty: learn it)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "knapsack": {
+   "name": "Budget selection (knapsack)",
+   "example_need": "Which projects should we fund for the most value with a fixed budget?",
+   "columns": {
+    "options": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "cost",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "budget",
+     "label": "Budget",
+     "kind": "number",
+     "choices": [],
+     "value": 400
+    }
+   ]
+  },
+  "loan": {
+   "name": "Loan repayments",
+   "example_need": "Work out the monthly repayment on a loan and what paying extra saves",
+   "columns": {},
+   "settings": [
+    {
+     "name": "amount",
+     "label": "Amount borrowed",
+     "kind": "number",
+     "choices": [],
+     "value": 850000
+    },
+    {
+     "name": "rate_percent",
+     "label": "Interest a year, %",
+     "kind": "number",
+     "choices": [],
+     "value": 11.25
+    },
+    {
+     "name": "years",
+     "label": "Years",
+     "kind": "number",
+     "choices": [],
+     "value": 20
+    },
+    {
+     "name": "per_year",
+     "label": "Payments a year",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    },
+    {
+     "name": "extra",
+     "label": "Extra paid each time",
+     "kind": "number",
+     "choices": [],
+     "value": 1000
+    }
+   ]
+  },
+  "logistic": {
+   "name": "What drives a yes or no (logistic regression)",
+   "example_need": "Which customers are likely to leave, and what makes them leave?",
+   "columns": {
+    "observations": [
+     {
+      "name": "outcome",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "lot-sizing": {
+   "name": "When to order or produce (Wagner-Whitin lot sizing)",
+   "example_need": "When should we order, and how much each time, when demand changes by month and each order has a fixed cost?",
+   "columns": {
+    "periods": [
+     {
+      "name": "period",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "demand",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "order_cost",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "holding_cost",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "lp": {
+   "name": "Linear programme (any variables and rules)",
+   "example_need": "Maximise profit with a linear programme over any variables and limits",
+   "columns": {
+    "variables": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "low",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "high",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "whole_number",
+      "kind": "text",
+      "optional": true
+     }
+    ],
+    "rules": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "expression",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "sense",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "limit",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "objective",
+     "label": "What to maximise or minimise, as a formula",
+     "kind": "text",
+     "choices": [],
+     "value": "3 * soldiers + 2 * trains"
+    },
+    {
+     "name": "goal",
+     "label": "Goal",
+     "kind": "choice",
+     "choices": [
+      "maximise",
+      "minimise"
+     ],
+     "value": "maximise"
+    }
+   ]
+  },
+  "markov-chain": {
+   "name": "Markov chain",
+   "example_need": "What share of customers ends up leaving, and how long do they stay, if they move between active, quiet and gone each month?",
+   "columns": {
+    "moves": [
+     {
+      "name": "start",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "end",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "probability",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "origin",
+     "label": "Starting state (empty: the first listed)",
+     "kind": "text",
+     "choices": [],
+     "value": "new"
+    },
+    {
+     "name": "periods",
+     "label": "Periods to look ahead",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    }
+   ]
+  },
+  "markov-decision": {
+   "name": "Best action in every situation (Markov decision process)",
+   "example_need": "When should we keep running, service or replace a machine as it wears?",
+   "columns": {
+    "options": [
+     {
+      "name": "state",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "action",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "next_state",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "probability",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "reward",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "discount",
+     "label": "Worth today of 1 next period",
+     "kind": "number",
+     "choices": [],
+     "value": 0.95
+    }
+   ]
+  },
+  "math-calculate": {
+   "name": "Calculator",
+   "example_need": "Calculate 1000 (1 + 0.08/12)^24",
+   "columns": {},
+   "settings": [
+    {
+     "name": "expression",
+     "label": "Calculation",
+     "kind": "text",
+     "choices": [],
+     "value": "1000 (1 + 0.08/12)^24"
+    }
+   ]
+  },
+  "math-curve": {
+   "name": "Study and plot a function",
+   "example_need": "Plot x^3 - 3x from -3 to 3",
+   "columns": {},
+   "settings": [
+    {
+     "name": "expression",
+     "label": "Function",
+     "kind": "text",
+     "choices": [],
+     "value": "x^3 - 3x"
+    },
+    {
+     "name": "variable",
+     "label": "Variable (leave empty to use the one there is)",
+     "kind": "text",
+     "choices": [],
+     "value": ""
+    },
+    {
+     "name": "low",
+     "label": "From",
+     "kind": "number",
+     "choices": [],
+     "value": -3
+    },
+    {
+     "name": "high",
+     "label": "To",
+     "kind": "number",
+     "choices": [],
+     "value": 3
+    }
+   ]
+  },
+  "math-derivative": {
+   "name": "Derivative",
+   "example_need": "Derivative of x^2 sin x at x = 1",
+   "columns": {},
+   "settings": [
+    {
+     "name": "expression",
+     "label": "Function",
+     "kind": "text",
+     "choices": [],
+     "value": "x^2 sin x"
+    },
+    {
+     "name": "variable",
+     "label": "Variable (leave empty to use the one there is)",
+     "kind": "text",
+     "choices": [],
+     "value": ""
+    },
+    {
+     "name": "order",
+     "label": "How many times",
+     "kind": "number",
+     "choices": [],
+     "value": 1
+    },
+    {
+     "name": "point",
+     "label": "At this value (optional)",
+     "kind": "text",
+     "choices": [],
+     "value": "1"
+    }
+   ]
+  },
+  "math-describe": {
+   "name": "Describe a list of numbers",
+   "example_need": "Mean and standard deviation of 52, 61, 48, 75, 66, 58, 91, 63",
+   "columns": {
+    "numbers": [
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "math-differential-equation": {
+   "name": "Differential equation",
+   "example_need": "Solve y' = -0.1(y - 20) with y(0) = 90",
+   "columns": {},
+   "settings": [
+    {
+     "name": "equation",
+     "label": "Equation (write y' or dy/dx)",
+     "kind": "text",
+     "choices": [],
+     "value": "y' = -0.1(y - 20)"
+    },
+    {
+     "name": "conditions",
+     "label": "Starting values, such as y(0) = 1",
+     "kind": "text",
+     "choices": [],
+     "value": "y(0) = 90"
+    },
+    {
+     "name": "at",
+     "label": "Value wanted at (optional)",
+     "kind": "text",
+     "choices": [],
+     "value": "10"
+    }
+   ]
+  },
+  "math-forces": {
+   "name": "Resultant of forces",
+   "example_need": "Find the resultant force of three cables pulling on a ring",
+   "columns": {
+    "forces": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "size",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "angle",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "x",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "y",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": []
+  },
+  "math-integral": {
+   "name": "Integral",
+   "example_need": "Integral of x e^x from 0 to 1",
+   "columns": {},
+   "settings": [
+    {
+     "name": "expression",
+     "label": "Function",
+     "kind": "text",
+     "choices": [],
+     "value": "x e^x"
+    },
+    {
+     "name": "variable",
+     "label": "Variable (leave empty to use the one there is)",
+     "kind": "text",
+     "choices": [],
+     "value": ""
+    },
+    {
+     "name": "start",
+     "label": "From (optional)",
+     "kind": "text",
+     "choices": [],
+     "value": "0"
+    },
+    {
+     "name": "end",
+     "label": "To (optional)",
+     "kind": "text",
+     "choices": [],
+     "value": "1"
+    }
+   ]
+  },
+  "math-limit": {
+   "name": "Limit",
+   "example_need": "Limit of sin x / x as x approaches 0",
+   "columns": {},
+   "settings": [
+    {
+     "name": "expression",
+     "label": "Function",
+     "kind": "text",
+     "choices": [],
+     "value": "sin x / x"
+    },
+    {
+     "name": "variable",
+     "label": "Variable (leave empty to use the one there is)",
+     "kind": "text",
+     "choices": [],
+     "value": ""
+    },
+    {
+     "name": "point",
+     "label": "As the variable goes to (a number or infinity)",
+     "kind": "text",
+     "choices": [],
+     "value": "0"
+    },
+    {
+     "name": "side",
+     "label": "From",
+     "kind": "choice",
+     "choices": [
+      "both",
+      "from above",
+      "from below"
+     ],
+     "value": "both"
+    }
+   ]
+  },
+  "math-matrix": {
+   "name": "Matrix and linear system",
+   "example_need": "Determinant of [[2, 1, 1], [1, 3, 2], [1, 0, 0]]",
+   "columns": {},
+   "settings": [
+    {
+     "name": "matrix",
+     "label": "Matrix (rows split by ;)",
+     "kind": "text",
+     "choices": [],
+     "value": "2, 1, 1; 1, 3, 2; 1, 0, 0"
+    },
+    {
+     "name": "right",
+     "label": "Right-hand side b, to solve A x = b (optional)",
+     "kind": "text",
+     "choices": [],
+     "value": "4, 5, 6"
+    }
+   ]
+  },
+  "math-series": {
+   "name": "Taylor series",
+   "example_need": "Taylor series of sin x to order 7",
+   "columns": {},
+   "settings": [
+    {
+     "name": "expression",
+     "label": "Function",
+     "kind": "text",
+     "choices": [],
+     "value": "sin x"
+    },
+    {
+     "name": "variable",
+     "label": "Variable (leave empty to use the one there is)",
+     "kind": "text",
+     "choices": [],
+     "value": ""
+    },
+    {
+     "name": "point",
+     "label": "Around",
+     "kind": "text",
+     "choices": [],
+     "value": "0"
+    },
+    {
+     "name": "terms",
+     "label": "Highest power",
+     "kind": "number",
+     "choices": [],
+     "value": 7
+    }
+   ]
+  },
+  "math-simplify": {
+   "name": "Simplify, expand or factorise",
+   "example_need": "Factorise x^3 - 6x^2 + 11x - 6",
+   "columns": {},
+   "settings": [
+    {
+     "name": "expression",
+     "label": "Expression",
+     "kind": "text",
+     "choices": [],
+     "value": "x^3 - 6x^2 + 11x - 6"
+    },
+    {
+     "name": "action",
+     "label": "Do what",
+     "kind": "choice",
+     "choices": [
+      "simplify",
+      "expand",
+      "factorise",
+      "partial fractions"
+     ],
+     "value": "factorise"
+    }
+   ]
+  },
+  "math-solve": {
+   "name": "Solve equations",
+   "example_need": "Solve x^2 - 5x + 6 = 0",
+   "columns": {},
+   "settings": [
+    {
+     "name": "equations",
+     "label": "Equations, split by commas",
+     "kind": "text",
+     "choices": [],
+     "value": "x^2 - 5x + 6 = 0"
+    },
+    {
+     "name": "variables",
+     "label": "Solve for (optional)",
+     "kind": "text",
+     "choices": [],
+     "value": ""
+    }
+   ]
+  },
+  "math-units": {
+   "name": "Convert units",
+   "example_need": "Convert 250 kPa to psi",
+   "columns": {},
+   "settings": [
+    {
+     "name": "value",
+     "label": "Amount",
+     "kind": "number",
+     "choices": [],
+     "value": 250
+    },
+    {
+     "name": "start",
+     "label": "From unit",
+     "kind": "text",
+     "choices": [],
+     "value": "kPa"
+    },
+    {
+     "name": "end",
+     "label": "To unit",
+     "kind": "text",
+     "choices": [],
+     "value": "psi"
+    }
+   ]
+  },
+  "math-vectors": {
+   "name": "Vectors: dot, cross and angle",
+   "example_need": "Angle between (1, 2, 3) and (4, 5, 6)",
+   "columns": {},
+   "settings": [
+    {
+     "name": "first",
+     "label": "First vector",
+     "kind": "text",
+     "choices": [],
+     "value": "1, 2, 3"
+    },
+    {
+     "name": "second",
+     "label": "Second vector",
+     "kind": "text",
+     "choices": [],
+     "value": "4, 5, 6"
+    }
+   ]
+  },
+  "max-flow": {
+   "name": "Most that can flow through a network",
+   "example_need": "What is the most our process can push through from orders to dispatch, and which links limit it?",
+   "columns": {
+    "links": [
+     {
+      "name": "start",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "end",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "capacity",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "origin",
+     "label": "From",
+     "kind": "text",
+     "choices": [],
+     "value": "Orders"
+    },
+    {
+     "name": "target",
+     "label": "To",
+     "kind": "text",
+     "choices": [],
+     "value": "Dispatch"
+    }
+   ]
+  },
+  "mcmc": {
+   "name": "Fit your own probability model (Bayesian, by MCMC)",
+   "example_need": "How likely is it that promotions bring more visitors, given counts per day and the weather?",
+   "columns": {
+    "observations": [
+     {
+      "name": "outcome",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "kind",
+     "label": "The outcome is",
+     "kind": "choice",
+     "choices": [
+      "a measurement",
+      "a measurement with wild values",
+      "a count",
+      "a yes or no"
+     ],
+     "value": "a count"
+    },
+    {
+     "name": "draws",
+     "label": "Draws",
+     "kind": "number",
+     "choices": [],
+     "value": 20000
+    },
+    {
+     "name": "at_least",
+     "label": "Chance an effect is above",
+     "kind": "number",
+     "choices": [],
+     "value": 0
+    }
+   ]
+  },
+  "measurement-system": {
+   "name": "Can we trust the measurements? (gauge R&R)",
+   "example_need": "Do different people measuring the same part get the same answer?",
+   "columns": {
+    "readings": [
+     {
+      "name": "part",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "person",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "milp": {
+   "name": "Integer programme (yes/no and whole-unit choices)",
+   "example_need": "Decide yes or no on each project with an integer programme",
+   "columns": {
+    "variables": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "low",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "high",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "whole_number",
+      "kind": "text",
+      "optional": true
+     }
+    ],
+    "rules": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "expression",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "sense",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "limit",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "objective",
+     "label": "What to maximise or minimise, as a formula",
+     "kind": "text",
+     "choices": [],
+     "value": "16 * project_1 + 22 * project_2 + 12 * project_3 + 8 * project_4"
+    },
+    {
+     "name": "goal",
+     "label": "Goal",
+     "kind": "choice",
+     "choices": [
+      "maximise",
+      "minimise"
+     ],
+     "value": "maximise"
+    }
+   ]
+  },
+  "monte-carlo": {
+   "name": "Monte Carlo risk of any formula",
+   "example_need": "What is the risk the new kiosk loses money in its first year given uncertain sales, price and costs?",
+   "columns": {
+    "inputs": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "distribution",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "low",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "likely",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "high",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "formula",
+     "label": "Formula over the inputs",
+     "kind": "text",
+     "choices": [],
+     "value": "cups_a_day * 300 * (price - cost_a_cup) - rent - wages - 120000 * breakdown"
+    },
+    {
+     "name": "threshold",
+     "label": "Value to stay above",
+     "kind": "number",
+     "choices": [],
+     "value": 0
+    }
+   ]
+  },
+  "multi-criteria": {
+   "name": "Rank options on several measures (TOPSIS)",
+   "example_need": "Choose between suppliers on price, quality and delivery time together",
+   "columns": {
+    "options": [
+     {
+      "name": "option",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "measures": [
+     {
+      "name": "measure",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "weight",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "better",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "neural-forecast": {
+   "name": "Neural network forecast",
+   "example_need": "Forecast a series with a complicated repeating pattern using a neural network",
+   "columns": {
+    "history": [
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "ahead",
+     "label": "Periods ahead",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    },
+    {
+     "name": "memory",
+     "label": "Periods it looks back on",
+     "kind": "number",
+     "choices": [],
+     "value": 24
+    }
+   ]
+  },
+  "nlp-kkt": {
+   "name": "Nonlinear optimisation with KKT multipliers",
+   "example_need": "Set prices to maximise profit when demand falls as price rises",
+   "columns": {
+    "variables": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "start",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "low",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "high",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "rules": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "expression",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "sense",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "limit",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "objective",
+     "label": "What to maximise or minimise, as a formula",
+     "kind": "text",
+     "choices": [],
+     "value": "(price_a - 20) * (200 - 2 * price_a + 0.5 * price_b) + (price_b - 25) * (180 - 1.5 * price_b + 0.4 * price_a)"
+    },
+    {
+     "name": "goal",
+     "label": "Goal",
+     "kind": "choice",
+     "choices": [
+      "maximise",
+      "minimise"
+     ],
+     "value": "maximise"
+    }
+   ]
+  },
+  "option-price": {
+   "name": "Option price and sensitivities (Black-Scholes)",
+   "example_need": "Price a call option on a share and show what moves its price",
+   "columns": {},
+   "settings": [
+    {
+     "name": "kind",
+     "label": "Call or put",
+     "kind": "choice",
+     "choices": [
+      "call",
+      "put"
+     ],
+     "value": "call"
+    },
+    {
+     "name": "spot",
+     "label": "Price now",
+     "kind": "number",
+     "choices": [],
+     "value": 150
+    },
+    {
+     "name": "strike",
+     "label": "Strike price",
+     "kind": "number",
+     "choices": [],
+     "value": 160
+    },
+    {
+     "name": "years",
+     "label": "Years to expiry",
+     "kind": "number",
+     "choices": [],
+     "value": 0.25
+    },
+    {
+     "name": "rate_percent",
+     "label": "Interest rate, %",
+     "kind": "number",
+     "choices": [],
+     "value": 7
+    },
+    {
+     "name": "volatility_percent",
+     "label": "Volatility a year, %",
+     "kind": "number",
+     "choices": [],
+     "value": 28
+    },
+    {
+     "name": "income_percent",
+     "label": "Dividend yield, %",
+     "kind": "number",
+     "choices": [],
+     "value": 0
+    },
+    {
+     "name": "market_price",
+     "label": "Market price, to find the implied volatility (optional)",
+     "kind": "number",
+     "choices": [],
+     "value": 5.4
+    }
+   ]
+  },
+  "pairs-trading": {
+   "name": "Two prices that move together (cointegration)",
+   "example_need": "Find whether two share prices move together so a gap between them closes",
+   "columns": {
+    "prices": [
+     {
+      "name": "date",
+      "kind": "date",
+      "optional": false
+     },
+     {
+      "name": "first",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "second",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "enter",
+     "label": "Act when the gap passes this many spreads",
+     "kind": "number",
+     "choices": [],
+     "value": 2
+    }
+   ]
+  },
+  "pairwise-choice": {
+   "name": "Turn opinions into weights (AHP)",
+   "example_need": "Weigh up how important price, quality and speed are from pairwise opinions",
+   "columns": {
+    "judgements": [
+     {
+      "name": "better",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "worse",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "times",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "pca": {
+   "name": "Few measures behind many (principal components)",
+   "example_need": "Reduce many branch measurements to the few underlying factors that matter",
+   "columns": {
+    "items": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "even_scale",
+     "label": "Give every measurement equal weight",
+     "kind": "choice",
+     "choices": [
+      "yes",
+      "no"
+     ],
+     "value": "yes"
+    }
+   ]
+  },
+  "performance": {
+   "name": "Judge a track record (Sharpe, drawdown)",
+   "example_need": "Is this trading record good, or could it be luck after trying many strategies?",
+   "columns": {
+    "returns": [
+     {
+      "name": "return_percent",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "per_year",
+     "label": "Periods in a year",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    },
+    {
+     "name": "tried",
+     "label": "How many strategies were tried",
+     "kind": "number",
+     "choices": [],
+     "value": 20
+    }
+   ]
+  },
+  "pipe-flow": {
+   "name": "Pressure lost in a pipe (Darcy-Weisbach)",
+   "example_need": "How much pressure is lost pumping water through a long pipe, and what pump power is needed?",
+   "columns": {},
+   "settings": [
+    {
+     "name": "flow_lps",
+     "label": "Flow, litres a second",
+     "kind": "number",
+     "choices": [],
+     "value": 4
+    },
+    {
+     "name": "diameter_mm",
+     "label": "Inside diameter, mm",
+     "kind": "number",
+     "choices": [],
+     "value": 50
+    },
+    {
+     "name": "length",
+     "label": "Length, m",
+     "kind": "number",
+     "choices": [],
+     "value": 180
+    },
+    {
+     "name": "rough_mm",
+     "label": "Roughness, mm",
+     "kind": "number",
+     "choices": [],
+     "value": 0.0015
+    },
+    {
+     "name": "fittings",
+     "label": "Loss in fittings (sum of K)",
+     "kind": "number",
+     "choices": [],
+     "value": 6
+    },
+    {
+     "name": "rise",
+     "label": "Rise, m",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    },
+    {
+     "name": "density",
+     "label": "Density, kg/m3",
+     "kind": "number",
+     "choices": [],
+     "value": 998
+    },
+    {
+     "name": "viscosity_cst",
+     "label": "Kinematic viscosity, mm2/s",
+     "kind": "number",
+     "choices": [],
+     "value": 1.003
+    },
+    {
+     "name": "pump_percent",
+     "label": "Pump efficiency, %",
+     "kind": "number",
+     "choices": [],
+     "value": 60
+    }
+   ]
+  },
+  "pipe-network": {
+   "name": "Flow in a pipe network",
+   "example_need": "Find the flow and pressure in a water network with loops",
+   "columns": {
+    "pipes": [
+     {
+      "name": "from",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "to",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "length",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "diameter_mm",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "c",
+      "kind": "number",
+      "optional": true
+     }
+    ],
+    "points": [
+     {
+      "name": "point",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "draws_lps",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "head",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "height",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": []
+  },
+  "portfolio": {
+   "name": "Spread risk across investments (mean-variance)",
+   "example_need": "How should we spread money across investments for a target return at the lowest risk?",
+   "columns": {
+    "returns": [
+     {
+      "name": "period",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "asset",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "return_percent",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "target",
+     "label": "Return to reach each period, percent (empty: lowest risk)",
+     "kind": "number",
+     "choices": [],
+     "value": 0.75
+    }
+   ]
+  },
+  "position-size": {
+   "name": "How much to stake (Kelly)",
+   "example_need": "What share of the money should go into each trade, given past wins and losses?",
+   "columns": {
+    "outcomes": [
+     {
+      "name": "return_percent",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "part",
+     "label": "Part of the full amount to use, %",
+     "kind": "number",
+     "choices": [],
+     "value": 50
+    }
+   ]
+  },
+  "predict-number": {
+   "name": "Predict a number from examples (trees and ridge)",
+   "example_need": "Estimate a price from past sales and several features",
+   "columns": {
+    "rows": [
+     {
+      "name": "outcome",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "new": [
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "price-setting": {
+   "name": "Best price (demand curve)",
+   "example_need": "What price makes the most profit, given what sold at past prices?",
+   "columns": {
+    "history": [
+     {
+      "name": "price",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "sold",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "cost",
+     "label": "Cost of each unit",
+     "kind": "number",
+     "choices": [],
+     "value": 14
+    }
+   ]
+  },
+  "process-capability": {
+   "name": "Can the process meet the limits? (Cp, Cpk)",
+   "example_need": "Can our machine keep bottle fill within the allowed limits?",
+   "columns": {
+    "measurements": [
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "lower",
+     "label": "Lower limit",
+     "kind": "number",
+     "choices": [],
+     "value": 747
+    },
+    {
+     "name": "upper",
+     "label": "Upper limit",
+     "kind": "number",
+     "choices": [],
+     "value": 753
+    }
+   ]
+  },
+  "queueing": {
+   "name": "Staffing for a queue (Erlang C)",
+   "example_need": "How many staff do we need each hour so that nobody waits long?",
+   "columns": {
+    "hours": [
+     {
+      "name": "hour",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "arrivals",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "minutes_each",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "target",
+     "label": "Serve within, minutes",
+     "kind": "number",
+     "choices": [],
+     "value": 3
+    },
+    {
+     "name": "level_percent",
+     "label": "For this share of people, %",
+     "kind": "number",
+     "choices": [],
+     "value": 80
+    }
+   ]
+  },
+  "recommend": {
+   "name": "Recommend what someone will like (matrix factorisation)",
+   "example_need": "Recommend products to a customer from what similar customers liked",
+   "columns": {
+    "ratings": [
+     {
+      "name": "who",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "what",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "score",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "who",
+     "label": "Recommend for (empty: the first)",
+     "kind": "text",
+     "choices": [],
+     "value": "customer 4"
+    },
+    {
+     "name": "tastes",
+     "label": "Number of hidden tastes (empty: chosen)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "regression": {
+   "name": "What drives a number (linear regression)",
+   "example_need": "Which factors drive weekly sales, and by how much: price, adverts or rain?",
+   "columns": {
+    "observations": [
+     {
+      "name": "outcome",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "reinforcement-learning": {
+   "name": "Learn what to do from past tries (Q-learning)",
+   "example_need": "Learn the best action in each situation from a log of what we tried and what happened",
+   "columns": {
+    "log": [
+     {
+      "name": "state",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "action",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "reward",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "next_state",
+      "kind": "text",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "patience",
+     "label": "Weight on the future, 0 to 0.99",
+     "kind": "number",
+     "choices": [],
+     "value": 0.9
+    }
+   ]
+  },
+  "risk-parity": {
+   "name": "Share risk equally (risk parity)",
+   "example_need": "Split savings so every investment carries the same share of the risk",
+   "columns": {
+    "returns": [
+     {
+      "name": "period",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "asset",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "return_percent",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "sample-size": {
+   "name": "How big a sample do we need? (power)",
+   "example_need": "How many people do I need in an experiment before the result means something?",
+   "columns": {},
+   "settings": [
+    {
+     "name": "kind",
+     "label": "Compare",
+     "kind": "choice",
+     "choices": [
+      "two averages",
+      "two percentages",
+      "one percentage, to a margin"
+     ],
+     "value": "two percentages"
+    },
+    {
+     "name": "difference",
+     "label": "Smallest difference that matters",
+     "kind": "number",
+     "choices": [],
+     "value": 3
+    },
+    {
+     "name": "spread",
+     "label": "Standard deviation (averages)",
+     "kind": "number",
+     "choices": [],
+     "value": 10
+    },
+    {
+     "name": "base_percent",
+     "label": "Present percentage",
+     "kind": "number",
+     "choices": [],
+     "value": 12
+    },
+    {
+     "name": "power_percent",
+     "label": "Chance of finding it, %",
+     "kind": "number",
+     "choices": [],
+     "value": 80
+    },
+    {
+     "name": "alarm_percent",
+     "label": "False alarm rate, %",
+     "kind": "number",
+     "choices": [],
+     "value": 5
+    }
+   ]
+  },
+  "sat-rules": {
+   "name": "Rule checking and configuration (SAT)",
+   "example_need": "Check which product options can be combined and what a customer's choice forces",
+   "columns": {
+    "rules": [
+     {
+      "name": "rule",
+      "kind": "text",
+      "optional": false
+     }
+    ],
+    "chosen": [
+     {
+      "name": "option",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "shortest-path": {
+   "name": "Shortest path",
+   "example_need": "Find the quickest route between two places on our road network",
+   "columns": {
+    "links": [
+     {
+      "name": "start",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "end",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "length",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "origin",
+     "label": "From",
+     "kind": "text",
+     "choices": [],
+     "value": "Shop"
+    },
+    {
+     "name": "target",
+     "label": "To",
+     "kind": "text",
+     "choices": [],
+     "value": "Depot"
+    },
+    {
+     "name": "two_way",
+     "label": "Links go both ways",
+     "kind": "choice",
+     "choices": [
+      "yes",
+      "no"
+     ],
+     "value": "yes"
+    }
+   ]
+  },
+  "spanning-tree": {
+   "name": "Cheapest way to connect everything",
+   "example_need": "Connect every building with the least cable",
+   "columns": {
+    "links": [
+     {
+      "name": "start",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "end",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "length",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "spectral": {
+   "name": "Hidden cycles (spectral analysis)",
+   "example_need": "Is there a hidden repeating cycle in our daily orders and how long is it?",
+   "columns": {
+    "readings": [
+     {
+      "name": "when",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "stochastic-programming": {
+   "name": "Decide now, adjust later (stochastic programming)",
+   "example_need": "Decide how much to plant or produce now when the season could turn out good, average or bad",
+   "columns": {
+    "products": [
+     {
+      "name": "product",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "cost",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "uses",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "must_have",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "buy_at",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "sell_at",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "sell_limit",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "sell_rest_at",
+      "kind": "number",
+      "optional": true
+     }
+    ],
+    "futures": [
+     {
+      "name": "future",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "chance",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "product",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "yield",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "capacity",
+     "label": "Capacity to share out",
+     "kind": "number",
+     "choices": [],
+     "value": 500
+    },
+    {
+     "name": "caution",
+     "label": "Weight on the worst futures, 0 to 1",
+     "kind": "number",
+     "choices": [],
+     "value": 0
+    }
+   ]
+  },
+  "stress-state": {
+   "name": "Principal stress (Mohr's circle)",
+   "example_need": "Find the largest stress at a point on a loaded part and compare it with its strength",
+   "columns": {},
+   "settings": [
+    {
+     "name": "stress_x",
+     "label": "Stress across (x)",
+     "kind": "number",
+     "choices": [],
+     "value": 80
+    },
+    {
+     "name": "stress_y",
+     "label": "Stress up (y)",
+     "kind": "number",
+     "choices": [],
+     "value": 20
+    },
+    {
+     "name": "shear",
+     "label": "Shear stress",
+     "kind": "number",
+     "choices": [],
+     "value": 45
+    },
+    {
+     "name": "strength",
+     "label": "Yield strength (optional)",
+     "kind": "number",
+     "choices": [],
+     "value": 250
+    }
+   ]
+  },
+  "survival": {
+   "name": "How long things last (Kaplan-Meier and log-rank)",
+   "example_need": "How long do subscribers stay, counting those who have not left yet, and does the plan matter?",
+   "columns": {
+    "subjects": [
+     {
+      "name": "group",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "time",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "ended",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "system-dynamics": {
+   "name": "Stocks, flows and feedback (system dynamics)",
+   "example_need": "Simulate customers joining by word of mouth and leaving over time",
+   "columns": {
+    "stocks": [
+     {
+      "name": "stock",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "start",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "flows": [
+     {
+      "name": "flow",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "from",
+      "kind": "text",
+      "optional": true
+     },
+     {
+      "name": "to",
+      "kind": "text",
+      "optional": true
+     },
+     {
+      "name": "rate",
+      "kind": "text",
+      "optional": false
+     }
+    ],
+    "constants": [
+     {
+      "name": "name",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "value",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "until",
+     "label": "Run until",
+     "kind": "number",
+     "choices": [],
+     "value": 60
+    }
+   ]
+  },
+  "system-reliability": {
+   "name": "Reliability of a system of parts",
+   "example_need": "How reliable is a machine made of several parts, and where should we add a backup?",
+   "columns": {
+    "parts": [
+     {
+      "name": "stage",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "part",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "reliability_percent",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "needed",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": []
+  },
+  "text-sorting": {
+   "name": "Sort short texts by what they say (naive Bayes)",
+   "example_need": "Sort customer emails into complaints, orders and questions by their words",
+   "columns": {
+    "texts": [
+     {
+      "name": "text",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "kind",
+      "kind": "text",
+      "optional": false
+     }
+    ],
+    "new": [
+     {
+      "name": "text",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "tolerance-stack": {
+   "name": "Will the parts fit together? (tolerance stack)",
+   "example_need": "Do these parts still fit if every one is at the edge of its tolerance?",
+   "columns": {
+    "parts": [
+     {
+      "name": "part",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "size",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "tolerance",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "direction",
+      "kind": "number",
+      "optional": true
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "smallest",
+     "label": "Smallest gap allowed",
+     "kind": "number",
+     "choices": [],
+     "value": 0
+    },
+    {
+     "name": "largest",
+     "label": "Largest gap allowed (optional)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "trade-execution": {
+   "name": "Buy or sell a large holding gradually (Almgren-Chriss)",
+   "example_need": "Sell a large block of shares over a day without pushing the price down",
+   "columns": {},
+   "settings": [
+    {
+     "name": "shares",
+     "label": "Units to trade",
+     "kind": "number",
+     "choices": [],
+     "value": 200000
+    },
+    {
+     "name": "periods",
+     "label": "Periods to finish in",
+     "kind": "number",
+     "choices": [],
+     "value": 8
+    },
+    {
+     "name": "volatility",
+     "label": "Price swing each period",
+     "kind": "number",
+     "choices": [],
+     "value": 0.5
+    },
+    {
+     "name": "impact",
+     "label": "Price move for each unit traded in a period",
+     "kind": "number",
+     "choices": [],
+     "value": 2.5e-06
+    },
+    {
+     "name": "risk_aversion",
+     "label": "Dislike of risk",
+     "kind": "number",
+     "choices": [],
+     "value": 1e-06
+    }
+   ]
+  },
+  "transport": {
+   "name": "Shipping plan (transportation problem)",
+   "example_need": "Ship stock from warehouses to shops at the lowest transport cost",
+   "columns": {
+    "sources": [
+     {
+      "name": "source",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "supply",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "destinations": [
+     {
+      "name": "destination",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "demand",
+      "kind": "number",
+      "optional": false
+     }
+    ],
+    "costs": [
+     {
+      "name": "source",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "destination",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "cost",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "truss": {
+   "name": "Truss: force in every member",
+   "example_need": "Find the tension and compression in each member of a roof truss",
+   "columns": {
+    "joints": [
+     {
+      "name": "joint",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "x",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "y",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "load_x",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "load_y",
+      "kind": "number",
+      "optional": true
+     },
+     {
+      "name": "held",
+      "kind": "text",
+      "optional": true
+     }
+    ],
+    "members": [
+     {
+      "name": "from",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "to",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": []
+  },
+  "value-at-risk": {
+   "name": "Value at risk and expected shortfall",
+   "example_need": "How much could this investment lose on a bad day?",
+   "columns": {
+    "returns": [
+     {
+      "name": "return_percent",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "value",
+     "label": "Amount held",
+     "kind": "number",
+     "choices": [],
+     "value": 250000
+    },
+    {
+     "name": "confidence",
+     "label": "Confidence, %",
+     "kind": "number",
+     "choices": [],
+     "value": 95
+    },
+    {
+     "name": "days",
+     "label": "Periods held",
+     "kind": "number",
+     "choices": [],
+     "value": 5
+    }
+   ]
+  },
+  "var": {
+   "name": "Forecast series that drive each other (VAR)",
+   "example_need": "Forecast sales and advertising together when each one affects the other",
+   "columns": {
+    "series": [
+     {
+      "name": "*",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "ahead",
+     "label": "Periods ahead",
+     "kind": "number",
+     "choices": [],
+     "value": 8
+    },
+    {
+     "name": "lags",
+     "label": "Periods of memory (empty: chosen)",
+     "kind": "number",
+     "choices": [],
+     "value": null
+    }
+   ]
+  },
+  "vehicle-routing": {
+   "name": "Delivery routes (travelling salesman and vehicle routing)",
+   "example_need": "Plan delivery routes for two vans so the total distance is shortest",
+   "columns": {
+    "stops": [
+     {
+      "name": "stop",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "x",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "y",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "load",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "vehicles",
+     "label": "Vehicles",
+     "kind": "number",
+     "choices": [],
+     "value": 2
+    },
+    {
+     "name": "capacity",
+     "label": "Most one vehicle carries (empty: no limit)",
+     "kind": "number",
+     "choices": [],
+     "value": 18
+    }
+   ]
+  },
+  "weibull": {
+   "name": "When equipment fails (Weibull reliability)",
+   "example_need": "When will the grinder parts wear out and should we replace them before they fail?",
+   "columns": {
+    "units": [
+     {
+      "name": "unit",
+      "kind": "text",
+      "optional": false
+     },
+     {
+      "name": "age",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "failed",
+      "kind": "text",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "age",
+     "label": "Chance of surviving to this age (empty: half life)",
+     "kind": "number",
+     "choices": [],
+     "value": 500
+    }
+   ]
+  },
+  "yield-curve": {
+   "name": "Yield curve (Nelson-Siegel)",
+   "example_need": "Fit a smooth yield curve through bond yields and read a missing maturity",
+   "columns": {
+    "yields": [
+     {
+      "name": "years",
+      "kind": "number",
+      "optional": false
+     },
+     {
+      "name": "yield_percent",
+      "kind": "number",
+      "optional": false
+     }
+    ]
+   },
+   "settings": [
+    {
+     "name": "at",
+     "label": "Years to read off",
+     "kind": "number",
+     "choices": [],
+     "value": 4
+    }
+   ]
+  }
+ }
+}

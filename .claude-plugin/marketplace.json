@@ -1,0 +1,15 @@
+{
+  "name": "dysium",
+  "owner": {
+    "name": "Keenan"
+  },
+  "description": "Plan and build apps and websites from a person's own words: the plan is kept as one map, and commands write the code from it.",
+  "plugins": [
+    {
+      "name": "dysium",
+      "source": "./plugins/dysium",
+      "description": "Plan and build apps and websites from a person's own words: the plan is kept as one map, and commands write the code from it.",
+      "category": "development"
+    }
+  ]
+}

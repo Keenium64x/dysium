@@ -1,0 +1,7 @@
+interface:
+  display_name: "Desyium Operations"
+  short_description: "Run safe, standard Desyium operations"
+  default_prompt: "Use $desyium-operations to inspect and perform this Desyium change through the owning entity and focused validation route."
+policy:
+  allow_implicit_invocation: true
+

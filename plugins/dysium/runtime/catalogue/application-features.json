@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "id": "native-mobile-runtime",
+      "name": "Native mobile runtime",
+      "status": "ready",
+      "runtime": "capacitor",
+      "job": "Add secure Frappe mobile sessions, protected native navigation, production availability, and pull-to-refresh to a Vue application.",
+      "requires": ["vue", "vue-router", "frappe-backend"],
+      "frontendDependencies": [
+        "@aparajita/capacitor-secure-storage",
+        "@capacitor/app",
+        "@capacitor/core",
+        "@capacitor/network",
+        "lucide-vue-next"
+      ],
+      "developmentDependencies": ["@capacitor/android", "@capacitor/cli", "@capacitor/ios"],
+      "backendDependencies": ["PyJWT"],
+      "securityContract": [
+        "Passwords are never persisted.",
+        "Refresh tokens are stored only in the native keychain or keystore and hashed on the server.",
+        "Access tokens are short-lived and refresh tokens rotate as one revocable family.",
+        "Only authentication rejection clears a saved session; network and gateway failures preserve it.",
+        "The frontend never receives or stores the JWT signing secret."
+      ]
+    }
+  ]
+}

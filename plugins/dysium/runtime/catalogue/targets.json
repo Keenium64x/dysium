@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "rule": "Layers 1-4 (product, design, data, composition) are stack-free. A target is the only stack-specific layer: one record here and one module under lib/targets/, except a target whose module is \"existing\", which names in owner the generators that realise it. A new language or framework adds a target; it never edits another target or the stack-free layers. See Projects/WebsiteDevPipeline/architecture/STACK_TARGETS.md.",
+  "targets": [
+    {
+      "id": "vue-vite",
+      "kind": "ui",
+      "name": "Vue 3 + Vite (existing generators)",
+      "language": "javascript",
+      "toolchain": ["node", "npm"],
+      "status": "ready",
+      "module": "existing",
+      "owner": "No lib/targets module: desyium sync (bin/desyium.mjs synchronize, with lib/generate.mjs) writes the component route and theme, and desyium system compile (lib/system.mjs compileSystem) writes the system contracts.",
+      "emit": "desyium sync",
+      "detect": { "files": ["package.json"], "packages": ["vue"], "configFiles": ["vite.config.*"] },
+      "components": "Registry providers (shadcn-vue, project, specialist) through the System* route.",
+      "data": ["frappe-session"],
+      "deploy": ["netlify"],
+      "architecture": "vue-vite"
+    },
+    {
+      "id": "static-web",
+      "kind": "ui",
+      "name": "Plain HTML, CSS and JavaScript",
+      "language": "javascript",
+      "toolchain": ["browser"],
+      "status": "ready",
+      "module": "./static-web.mjs",
+      "export": "emitStaticWeb",
+      "detect": { "files": ["index.html"], "absent": ["package.json", "pubspec.yaml"] },
+      "components": "Dependency-free custom elements styled only by the token CSS variables.",
+      "data": ["frappe-jwt", "supabase", "local"],
+      "deploy": ["netlify"],
+      "architecture": "generic-web"
+    },
+    {
+      "id": "flutter",
+      "kind": "ui",
+      "name": "Flutter (Dart)",
+      "language": "dart",
+      "toolchain": ["flutter", "dart"],
+      "status": "ready",
+      "module": "./flutter.mjs",
+      "export": "emitFlutter",
+      "detect": { "files": ["pubspec.yaml"] },
+      "components": "Flutter widgets that read only DysiumColors and the token scales. Desktop components implement the stack-free contracts navigation-menu, sidebar, table, badge, progress, alert, empty-state, error-state, list-view, form-control, text-input, textarea, select, checkbox, number-field, file-uploader (as local path selection), dialog and confirm-destructive.",
+      "platforms": {
+        "mobile": "Default. sqflite in the platform databases folder.",
+        "desktop": "stack.platform \"desktop\" or --platform desktop: sqflite_common_ffi in the app support folder, ordered DysiumMigration steps, a DysiumPathPicker capability (file_selector) and the desktop components in lib/dysium/desktop/."
+      },
+      "data": ["frappe-jwt", "local"]
+    },
+    {
+      "id": "frappe-jwt",
+      "kind": "data",
+      "name": "Frappe REST with JWT bearer tokens",
+      "status": "ready",
+      "requires": ["frappe-server"],
+      "description": "Clients call /api/resource and /api/method with a short-lived access token, refreshed automatically on 401."
+    },
+    {
+      "id": "local",
+      "kind": "data",
+      "name": "On-device local database",
+      "status": "ready",
+      "requires": [],
+      "description": "Flutter: sqflite tables generated from the data contract. Static web: localStorage. Same repository contract as frappe-jwt."
+    },
+    {
+      "id": "frappe-session",
+      "kind": "data",
+      "name": "Frappe cookie session (existing Vue/Doppio path)",
+      "status": "ready",
+      "requires": [],
+      "description": "frappe-ui resources under the logged-in Desk session; unchanged by this target layer."
+    },
+    {
+      "id": "supabase",
+      "kind": "data",
+      "name": "Supabase (PostgREST + GoTrue) with row-level security",
+      "status": "ready",
+      "requires": ["supabase-schema"],
+      "description": "Static clients call /rest/v1 and /auth/v1 with the public anon key and the user's access token; the generated migration's RLS policies authorise every row. Same repository contract as frappe-jwt."
+    },
+    {
+      "id": "frappe-server",
+      "kind": "server",
+      "name": "Frappe app with Dysium JWT authentication",
+      "language": "python",
+      "toolchain": ["bench"],
+      "status": "ready",
+      "module": "./frappe-server.mjs",
+      "export": "emitFrappeServer",
+      "detect": { "files": ["hooks.py"] },
+      "reuses": "desyium frappe scaffold for DocTypes and dysium_services.py"
+    },
+    {
+      "id": "supabase-schema",
+      "kind": "server",
+      "name": "Supabase SQL migration from the data contract",
+      "language": "sql",
+      "toolchain": ["supabase"],
+      "status": "ready",
+      "module": "./supabase.mjs",
+      "export": "emitSupabaseSchema",
+      "detect": { "files": ["supabase"] },
+      "reuses": "the stack-free data contract; services become RPC stubs like dysium_services.py"
+    },
+    {
+      "id": "netlify",
+      "kind": "deploy",
+      "name": "Netlify static hosting",
+      "toolchain": ["netlify"],
+      "status": "ready",
+      "module": "./netlify.mjs",
+      "export": "emitNetlify",
+      "detect": { "files": ["netlify.toml"] },
+      "description": "netlify.toml with security and revalidation headers on node 24 (stack.nodeVersion overrides). static-web: a build step that writes the backend config from site environment variables, refusing a service-role key. vue-vite: npm run build published from dist, hashed /assets cached immutably, and a single-page fallback only when the site is not prerendered with vite-ssg."
+    }
+  ]
+}

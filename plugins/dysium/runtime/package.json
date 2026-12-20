@@ -1,0 +1,59 @@
+{
+  "name": "@keenium86x/desyium",
+  "version": "0.5.0",
+  "description": "Plan and build apps and websites from a person's own words: the plan is kept as one map, and commands write the code from it.",
+  "type": "module",
+  "bin": {
+    "dysium": "bin/desyium.mjs",
+    "desyium": "bin/desyium.mjs",
+    "desyium-questions": "bin/desyium-questions.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "catalogue",
+    "assets",
+    "schema",
+    "hooks",
+    "scripts",
+    "skills/dysium",
+    "skills/desyium-operations",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node bin/desyium.mjs registry check && node bin/desyium.mjs release check && node scripts/check-system-alignment.mjs",
+    "test": "node --test",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm test && npm run check && npm run pack:check",
+    "sync:skills": "node bin/desyium.mjs skills sync --apply",
+    "test:system": "node --test test/system-blueprint.test.mjs test/system-builder-alignment.test.mjs",
+    "check:alignment": "node scripts/check-system-alignment.mjs",
+    "blueprint": "node bin/desyium.mjs product blueprint",
+    "blueprint:work": "node bin/desyium.mjs product blueprint work",
+    "plugins": "node bin/desyium.mjs release plugins --to dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "design-system",
+    "vue",
+    "vite",
+    "cli",
+    "frappe-ui",
+    "shadcn-vue",
+    "visual-primitives",
+    "visual-recipes",
+    "brand-themes",
+    "website-blocks",
+    "gsap",
+    "threejs",
+    "motion-design"
+  ],
+  "author": "Keenan",
+  "license": "MIT"
+}

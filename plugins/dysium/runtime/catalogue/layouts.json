@@ -1,0 +1,1530 @@
+{
+  "schemaVersion": 1,
+  "evidence": {
+    "desyium-system-builder-brief": {
+      "title": "Desyium system-builder vision brief",
+      "supports": "Layouts must be a reusable registry built on the 12, 8, 4, and 1 column responsive design idea."
+    },
+    "utopia-grid": {
+      "title": "Utopia grid calculator",
+      "url": "https://utopia.fyi/grid/calculator/",
+      "supports": "Responsive grid tracks and fluid gap decisions should be tokenized rather than guessed locally."
+    },
+    "designlib-landing-patterns": {
+      "title": "DesignLib landing pattern catalogue",
+      "supports": "Section order, primary CTA placement, colour strategy and conversion guidance captured from real shipped pages, so a page layout is converted from observed practice rather than invented."
+    },
+    "application-templates": {
+      "title": "Application templates",
+      "supports": "the owner, 2026-12-15: 'I want the layout generator to be used to create these or use kind of like a tempalte of what works well.' An application template is chosen for a page by its fits predicate over the page's role and its first block's selection; zero or several fits is a template owed, never a silent pick."
+    }
+  },
+  "layouts": [
+    {
+      "id": "responsive-command-surface",
+      "name": "Responsive command surface",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "application",
+      "purpose": "Arrange dense operational tools with a persistent command/navigation area and a primary work surface.",
+      "useWhen": "A dashboard or admin app needs repeated navigation, status scanning, and one main task area.",
+      "avoidWhen": "A public landing page needs narrative scrolling or one-off editorial pacing.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "navigation",
+          "status",
+          "work",
+          "review"
+        ]
+      },
+      "areas": [
+        {
+          "id": "navigation",
+          "job": "Expose stable system movement without stealing the main work focus."
+        },
+        {
+          "id": "status",
+          "job": "Show the current operational state and next action."
+        },
+        {
+          "id": "work",
+          "job": "Hold the primary form, table, list, or decision tool."
+        },
+        {
+          "id": "review",
+          "job": "Separate evidence, posting, confirmation, or audit information from the main edit surface."
+        }
+      ],
+      "responsive": {
+        "rule": "Desktop uses a 12-column command surface, intermediate view compresses to 8 columns, mobile recomposes into task-first flow, and the smallest view uses one readable column."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-s-m",
+        "padding": "--spacing-m-l"
+      },
+      "validation": [
+        "The main task remains visible before secondary review content.",
+        "Navigation does not force dense forms into unreadable mobile columns.",
+        "Status, work, and review areas can be identified in source without visual inspection."
+      ],
+      "sourceIds": [
+        "desyium-system-builder-brief",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "bulk-operations-shell",
+      "name": "Bulk operations shell",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "application",
+      "purpose": "Provide the default signed-in operations app shell with a desktop sidebar, fixed icon rail, auth action area, mobile app frame, and stable bottom mobile navigation.",
+      "useWhen": "A generated dashboard, admin, mobile, or Frappe operations app needs operations-app navigation alignment, login/logout placement, shell microinteractions, and phone-sized mobile screens without custom adjustment.",
+      "avoidWhen": "A public marketing page, editorial page, or immersive landing page should own its own first-viewport composition.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "sidebar",
+          "topbar",
+          "work",
+          "mobile-nav"
+        ]
+      },
+      "areas": [
+        {
+          "id": "sidebar",
+          "job": "Hold stable desktop navigation, icon buttons, labels, expansion state, and logout access."
+        },
+        {
+          "id": "topbar",
+          "job": "Show the current surface, account state, and primary auth command without changing content width."
+        },
+        {
+          "id": "work",
+          "job": "Constrain dashboard content to a predictable operational reading width."
+        },
+        {
+          "id": "mobile-nav",
+          "job": "Pin touch navigation to the mobile viewport bottom with fixed icon and label sizing."
+        }
+      ],
+      "responsive": {
+        "rule": "Desktop uses a fixed sidebar rail that can expand without moving icon centers, tablet preserves the sidebar contract, mobile switches to a 430px max app frame with fixed bottom navigation and safe-area padding.",
+        "desktop": "Sidebar rail width remains stable, expanded labels reveal beside fixed-size icons, and the work area fills the remaining viewport.",
+        "mobile": "The app frame is width-constrained, min-height uses 100dvh, content scrolls inside the shell, and bottom navigation keeps equal touch targets."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-s-m",
+        "padding": "--spacing-s-l",
+        "sidebarCollapsed": "--shell-sidebar-collapsed",
+        "sidebarExpanded": "--shell-sidebar-expanded",
+        "mobileFrame": "--shell-mobile-frame",
+        "iconButton": "--shell-icon-button",
+        "touchTarget": "--shell-touch-target"
+      },
+      "interactions": {
+        "sidebarExpansion": "Hover and focus-within may reveal labels on pointer devices while preserving icon alignment.",
+        "auth": "Login and logout actions occupy a stable command area in the shell.",
+        "microinteractions": "Use short transform, background, and border transitions with reduced-motion fallbacks."
+      },
+      "validation": [
+        "Desktop sidebar icons keep the same center point when labels expand.",
+        "Login and logout commands have stable shell slots instead of being page-specific buttons.",
+        "Mobile content is constrained to the app frame and bottom navigation touch targets do not resize with labels.",
+        "Safe-area padding and reduced-motion behavior are present in the generated source.",
+        "The shell can be identified from source metadata without image inspection."
+      ],
+      "sourceIds": [
+        "desyium-system-builder-brief",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "narrative-proof-stack",
+      "name": "Narrative proof stack",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Turn a public page into a sequence of claim, proof, comparison, action, and trust sections.",
+      "useWhen": "A website needs to explain value, build confidence, and route the visitor to one primary decision.",
+      "avoidWhen": "A signed-in operational app needs repeated task execution rather than persuasion.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "claim",
+          "proof",
+          "detail",
+          "action"
+        ]
+      },
+      "areas": [
+        {
+          "id": "claim",
+          "job": "State the offer or product plainly."
+        },
+        {
+          "id": "proof",
+          "job": "Show evidence, result, comparison, or social trust."
+        },
+        {
+          "id": "detail",
+          "job": "Explain the supporting mechanism without crowding the first decision."
+        },
+        {
+          "id": "action",
+          "job": "Carry the next route or conversion point."
+        }
+      ],
+      "responsive": {
+        "rule": "Desktop can pair claim and proof across 12 columns, intermediate view reduces horizontal comparison, and mobile keeps the claim before proof before action."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-m-l",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "The first area answers what is being offered.",
+        "Proof follows the claim before decorative or secondary detail.",
+        "The action is reachable without depending on a visual-only cue."
+      ],
+      "sourceIds": [
+        "desyium-system-builder-brief",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "stack-rhythm",
+      "name": "Stack",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "primitive",
+      "purpose": "Own the vertical rhythm of one column of content so spacing is never set per child.",
+      "useWhen": "Content inside a block area reads top to bottom and needs one consistent gap.",
+      "avoidWhen": "Two or more things must sit side by side, which is split, switcher or cluster.",
+      "composition": {
+        "strategy": "stack",
+        "columns": [
+          1
+        ],
+        "defaultAreas": [
+          "items"
+        ]
+      },
+      "areas": [
+        {
+          "id": "items",
+          "job": "Each child in reading order, spaced by one owned value."
+        }
+      ],
+      "responsive": {
+        "rule": "Spacing is a token, so it already scales with the fluid scale at every width; the stack itself does not change at a breakpoint."
+      },
+      "tokens": {
+        "grid": "--grid-1",
+        "gap": "--spacing-m"
+      },
+      "validation": [
+        "No child sets its own vertical margin.",
+        "The gap comes from a spacing token, not a literal."
+      ]
+    },
+    {
+      "id": "cluster-row",
+      "name": "Cluster",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "primitive",
+      "purpose": "Wrap a row of related items, such as actions, tags or metadata, without a media query.",
+      "useWhen": "An unknown number of small items must share a row and wrap when they no longer fit.",
+      "avoidWhen": "The items are a ranked sequence a reader must follow in order, which is a stack.",
+      "composition": {
+        "strategy": "flex",
+        "columns": [
+          1
+        ],
+        "defaultAreas": [
+          "items"
+        ]
+      },
+      "areas": [
+        {
+          "id": "items",
+          "job": "Each item, wrapping onto a new line when the row is full."
+        }
+      ],
+      "responsive": {
+        "rule": "Wrapping is intrinsic: items reflow at any width without a breakpoint."
+      },
+      "tokens": {
+        "grid": "--grid-1",
+        "gap": "--spacing-s"
+      },
+      "validation": [
+        "No breakpoint is needed for the row to wrap.",
+        "Alignment is set once on the cluster, not per item."
+      ]
+    },
+    {
+      "id": "split-pair",
+      "name": "Split",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "primitive",
+      "purpose": "Divide an area into two parts at a declared fraction, such as copy beside media.",
+      "useWhen": "Exactly two things share an area and their relative width carries meaning.",
+      "avoidWhen": "The number of items is unknown or may grow, which is a cluster or a switcher.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          1
+        ],
+        "defaultAreas": [
+          "lead",
+          "counterpart"
+        ]
+      },
+      "areas": [
+        {
+          "id": "lead",
+          "job": "The part that carries the message."
+        },
+        {
+          "id": "counterpart",
+          "job": "The part that supports or proves it."
+        }
+      ],
+      "responsive": {
+        "rule": "The fraction holds at 12 and 8 columns and collapses to one column at mobile, keeping the lead first."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter"
+      },
+      "validation": [
+        "The lead area comes first in document order at every width.",
+        "The fraction is declared, not implied by content width."
+      ]
+    },
+    {
+      "id": "sidebar-companion",
+      "name": "Sidebar",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "primitive",
+      "purpose": "Place a fixed-width companion beside fluid content, which wraps when the content can no longer hold its minimum.",
+      "useWhen": "A navigation rail, filter panel or summary must sit beside the main content.",
+      "avoidWhen": "Both parts should share the width proportionally, which is a split.",
+      "composition": {
+        "strategy": "flex",
+        "columns": [
+          12,
+          8,
+          1
+        ],
+        "defaultAreas": [
+          "aside",
+          "content"
+        ]
+      },
+      "areas": [
+        {
+          "id": "aside",
+          "job": "The companion, at a declared width."
+        },
+        {
+          "id": "content",
+          "job": "The main content, fluid down to its own minimum."
+        }
+      ],
+      "responsive": {
+        "rule": "The wrap is intrinsic: the companion drops below once the content reaches its minimum inline size, with no breakpoint."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "aside": "--shell-sidebar-expanded"
+      },
+      "validation": [
+        "The companion width is a token, not a literal.",
+        "The content declares a minimum inline size so the wrap point is intentional."
+      ]
+    },
+    {
+      "id": "switcher-threshold",
+      "name": "Switcher",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "primitive",
+      "purpose": "Hold items side by side until a declared threshold, then switch the whole set to one column at once.",
+      "useWhen": "Two or three equal items should sit in a row while they fit and stack together rather than one at a time.",
+      "avoidWhen": "The items should wrap individually as space allows, which is a cluster.",
+      "composition": {
+        "strategy": "flex",
+        "columns": [
+          12,
+          1
+        ],
+        "defaultAreas": [
+          "items"
+        ]
+      },
+      "areas": [
+        {
+          "id": "items",
+          "job": "Each equal item, side by side above the threshold and stacked below it."
+        }
+      ],
+      "responsive": {
+        "rule": "The switch is intrinsic at the declared threshold: every item moves together, so no item is ever orphaned on its own row."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter"
+      },
+      "validation": [
+        "The threshold is declared as a token or an explicit measure.",
+        "All items switch together rather than wrapping one by one."
+      ]
+    },
+    {
+      "id": "reel-overflow",
+      "name": "Reel",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "primitive",
+      "purpose": "Carry a one-direction overflow of items that the reader scrolls, with snap positions.",
+      "useWhen": "More items exist than the width can show and the sequence matters more than seeing all of it.",
+      "avoidWhen": "Every item must be visible at once for comparison, which is a switcher or a grid.",
+      "composition": {
+        "strategy": "flow",
+        "columns": [
+          1
+        ],
+        "defaultAreas": [
+          "items"
+        ]
+      },
+      "areas": [
+        {
+          "id": "items",
+          "job": "Each item at a declared basis, snapping to the start edge."
+        }
+      ],
+      "responsive": {
+        "rule": "The reel scrolls at every width; it does not become a grid at a breakpoint, so the interaction stays the same."
+      },
+      "tokens": {
+        "grid": "--grid-1",
+        "gap": "--spacing-s"
+      },
+      "validation": [
+        "Overflow is scrollable by keyboard as well as by pointer.",
+        "Item basis is declared so the next item is always partly visible."
+      ]
+    },
+    {
+      "id": "center-measure",
+      "name": "Center",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "primitive",
+      "purpose": "Hold a readable measure and centre it, so prose never runs the full width of a wide screen.",
+      "useWhen": "A column of prose or a narrow form needs a maximum measure.",
+      "avoidWhen": "The content is a layout of its own and needs the full area, which is a grid layout.",
+      "composition": {
+        "strategy": "flow",
+        "columns": [
+          1
+        ],
+        "defaultAreas": [
+          "content"
+        ]
+      },
+      "areas": [
+        {
+          "id": "content",
+          "job": "The content, at a maximum measure with its own gutter."
+        }
+      ],
+      "responsive": {
+        "rule": "The measure is a token and the gutter a token, so the centre holds at every width without a breakpoint."
+      },
+      "tokens": {
+        "grid": "--grid-1",
+        "gap": "--spacing-m",
+        "measure": "--grid-max-width"
+      },
+      "validation": [
+        "The measure is a token, not a literal.",
+        "Padding is inside the measure so the content never touches the edge."
+      ]
+    },
+    {
+      "id": "operations-evidence-landing",
+      "name": "Operations evidence landing",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Convert an operator who already has the problem, by showing the product working on real state before explaining it.",
+      "useWhen": "The product monitors, records or coordinates live work, and the visitor's question is whether it handles their reality rather than what the category is.",
+      "avoidWhen": "The visitor does not yet know the category exists, where a live preview reads as noise before the problem is named.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "live-proof",
+          "indicators",
+          "mechanism",
+          "commitment"
+        ]
+      },
+      "areas": [
+        {
+          "id": "live-proof",
+          "job": "Show the product on real or representative state, so the claim is visible before it is argued."
+        },
+        {
+          "id": "indicators",
+          "job": "Carry the few numbers an operator judges the product by, each with its direction legible."
+        },
+        {
+          "id": "mechanism",
+          "job": "Explain how it works, once the reader has reason to care."
+        },
+        {
+          "id": "commitment",
+          "job": "Carry the one action, repeated in the navigation and after the indicators."
+        }
+      ],
+      "responsive": {
+        "rule": "Live proof leads at every width. At mobile the indicators stack and keep their direction readable without relying on a wide row."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "The live proof renders before the mechanism, not after it.",
+        "Every indicator states its direction through a sign or label and not through hue alone.",
+        "The primary action appears in the navigation and again after the indicators."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "trust-authority-landing",
+      "name": "Trust and authority landing",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Carry a buyer who must justify the choice to someone else, by leading with credibility and keeping the accent for the action.",
+      "useWhen": "The purchase is considered, delegated or signed off, and the reader is assembling an argument rather than making an impulse decision.",
+      "avoidWhen": "The product is self-serve and low commitment, where credibility sections delay a decision the reader is ready to make.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "mission",
+          "proof",
+          "solution",
+          "contact-path"
+        ]
+      },
+      "areas": [
+        {
+          "id": "mission",
+          "job": "State the mission and the credibility that makes it plausible."
+        },
+        {
+          "id": "proof",
+          "job": "Carry the evidence that survives scrutiny: references, certifications, measured results."
+        },
+        {
+          "id": "solution",
+          "job": "Explain the solution once the reader accepts the organisation is capable of it."
+        },
+        {
+          "id": "contact-path",
+          "job": "Carry a low-friction route to a person, as the primary action."
+        }
+      ],
+      "responsive": {
+        "rule": "Proof holds a comparable row at 12 and 8 columns and stacks at mobile without becoming a logo wall the reader scrolls past."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "The accent colour is reserved for the action and is not spent on a proof element.",
+        "Every proof item is checkable: no invented reference, certification or metric.",
+        "The contact route asks for the least the organisation can act on."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "pricing-decision-page",
+      "name": "Pricing decision page",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Carry the moment a reader decides what to pay, by stating the plans, letting them be compared, and answering the objection that stops them.",
+      "useWhen": "The product is sold on plans and the reader has already decided they want it.",
+      "avoidWhen": "Pricing is quoted per customer, where published tiers invite a comparison the product cannot honour.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "value-restatement",
+          "plans",
+          "comparison",
+          "objections",
+          "commitment"
+        ]
+      },
+      "areas": [
+        {
+          "id": "value-restatement",
+          "job": "Restate what is being bought, briefly, so the price has something to attach to."
+        },
+        {
+          "id": "plans",
+          "job": "Carry the plans side by side, with the recommended one distinguished."
+        },
+        {
+          "id": "comparison",
+          "job": "Let the plans be compared feature by feature, for the reader who needs to be sure."
+        },
+        {
+          "id": "objections",
+          "job": "Answer the questions that stop a decision, rather than restating features."
+        },
+        {
+          "id": "commitment",
+          "job": "Carry the action again, after the objections are answered."
+        }
+      ],
+      "responsive": {
+        "rule": "Plans sit side by side at 12 and 8 columns and stack at mobile with the recommended plan first, so the recommendation survives the reflow."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "One plan is distinguished as recommended and the distinction is not carried by colour alone.",
+        "The comparison answers feature questions rather than repeating the plan cards.",
+        "The objections section answers real questions and does not advertise."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "answer-first-support-page",
+      "name": "Answer-first support page",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Let someone with a question find the answer themselves, and reach a person when it is not there.",
+      "useWhen": "The product generates recurring questions and the reader arrived already knowing what they need to ask.",
+      "avoidWhen": "The questions are not yet known, where a search box over an empty corpus returns nothing and reads as neglect.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "search",
+          "categories",
+          "answers",
+          "escalation"
+        ]
+      },
+      "areas": [
+        {
+          "id": "search",
+          "job": "Carry the search as the primary action, because the reader already has their question."
+        },
+        {
+          "id": "categories",
+          "job": "Offer the common routes for a reader who cannot phrase the question."
+        },
+        {
+          "id": "answers",
+          "job": "Carry the answers themselves, each openable without leaving the page."
+        },
+        {
+          "id": "escalation",
+          "job": "Carry a named route to a person for the question the page does not answer."
+        }
+      ],
+      "responsive": {
+        "rule": "Search leads at every width. At mobile the categories collapse before the answers do, since a reader on a phone usually arrived with a specific question."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "Search is the first interactive element and is reachable without scrolling.",
+        "Every answer is openable in place rather than routing to a separate page.",
+        "The escalation route is visible without exhausting the answers first, because a reader who needs a person should not have to prove it."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "audience-routed-gateway",
+      "name": "Audience-routed gateway",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Route several different readers to the part of the product that is theirs, when one message cannot serve them all.",
+      "useWhen": "The product serves distinct audiences whose first question differs, and a single pitch would be wrong for most of them.",
+      "avoidWhen": "One audience dominates, where a routing step delays the only reader who matters.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "mission",
+          "by-situation",
+          "by-role",
+          "credibility",
+          "contact-path"
+        ]
+      },
+      "areas": [
+        {
+          "id": "mission",
+          "job": "State what the organisation does, in terms every audience shares."
+        },
+        {
+          "id": "by-situation",
+          "job": "Route by the reader's situation, in their words rather than by internal structure."
+        },
+        {
+          "id": "by-role",
+          "job": "Route by what the reader does, for the reader whose situation is not listed."
+        },
+        {
+          "id": "credibility",
+          "job": "Carry the evidence that holds for every audience rather than for one."
+        },
+        {
+          "id": "contact-path",
+          "job": "Carry the primary route to a person, with sign-in kept secondary and distinct."
+        }
+      ],
+      "responsive": {
+        "rule": "Routing options hold a comparable row at 12 and 8 columns and stack at mobile, where the order states which audience is most common rather than leaving it to chance."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "Routing is phrased in the reader's terms, not by internal team or product names.",
+        "Sign-in is visually distinct from the primary action, so a returning user is not routed into a sales path.",
+        "Every credibility item is checkable: no invented client, logo or figure."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "searchable-inventory-landing",
+      "name": "Searchable inventory landing",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Carry a reader who wants to find one item among many, making the search itself the primary action.",
+      "useWhen": "The product's value is the inventory, and the reader arrives wanting to look rather than to be told.",
+      "avoidWhen": "The inventory is small enough to show at once, where a search box adds a step to something already visible.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "search",
+          "categories",
+          "featured",
+          "assurance",
+          "supply-side"
+        ]
+      },
+      "areas": [
+        {
+          "id": "search",
+          "job": "Carry the search as the hero, since looking is what the reader came to do."
+        },
+        {
+          "id": "categories",
+          "job": "Offer the routes for a reader who does not know what to type."
+        },
+        {
+          "id": "featured",
+          "job": "Show representative real items, so the inventory's quality is visible before a search."
+        },
+        {
+          "id": "assurance",
+          "job": "Answer the safety and reliability questions that stop a first transaction."
+        },
+        {
+          "id": "supply-side",
+          "job": "Carry the secondary action for the reader who wants to list rather than find."
+        }
+      ],
+      "responsive": {
+        "rule": "Search leads and stays reachable at every width. Featured items reduce in number at mobile rather than shrinking below a legible size."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "Search is the first interactive element and needs no scrolling to reach.",
+        "Featured items are real records rather than placeholders, because a fabricated listing is a fabricated claim about the inventory.",
+        "The supply-side action is clearly secondary to the search."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "honest-comparison-page",
+      "name": "Honest comparison page",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Carry a reader who is choosing between this product and a named alternative, by laying the difference out where they can check it.",
+      "useWhen": "The reader is already comparing, and refusing to name the alternative leaves them to compare without the product's own account of it.",
+      "avoidWhen": "The product does not actually win on the axes the reader cares about, where a comparison invites the reader to confirm the opposite.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "problem",
+          "matrix",
+          "deep-dive",
+          "commitment"
+        ]
+      },
+      "areas": [
+        {
+          "id": "problem",
+          "job": "State the decision the reader is making, in their terms."
+        },
+        {
+          "id": "matrix",
+          "job": "Lay the alternatives out on the axes that decide it, with this product's column distinguished."
+        },
+        {
+          "id": "deep-dive",
+          "job": "Explain the few differences that actually change the outcome."
+        },
+        {
+          "id": "commitment",
+          "job": "Carry the action, after the comparison rather than before it."
+        }
+      ],
+      "responsive": {
+        "rule": "The matrix holds a comparable row at 12 and 8 columns. At mobile it becomes one block per axis rather than a horizontally scrolling table, so no column is hidden by default."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "Every claim about an alternative is checkable and current: a comparison that misstates a competitor is a claim about this product's honesty.",
+        "This product's column is distinguished by more than colour, since a reader who cannot see the highlight must still read the table correctly.",
+        "Axes are the ones that decide the reader's choice, not the ones this product happens to win.",
+        "No axis is omitted because the answer is unfavourable; an omitted axis is a claim that it does not matter."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "progressive-disclosure-funnel",
+      "name": "Progressive disclosure funnel",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Carry a reader through one decision at a time, showing only what the current step needs.",
+      "useWhen": "The product requires the reader to understand a problem before the solution makes sense, and showing everything at once loses them.",
+      "avoidWhen": "The reader already knows what they want, where staged disclosure delays an action they came to take.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "opening",
+          "problem",
+          "mechanism",
+          "outcome",
+          "commitment"
+        ]
+      },
+      "areas": [
+        {
+          "id": "opening",
+          "job": "State what this is, briefly, so the first step has a frame."
+        },
+        {
+          "id": "problem",
+          "job": "Name the problem in the reader's own experience rather than in product terms."
+        },
+        {
+          "id": "mechanism",
+          "job": "Show how it is solved, once the reader recognises the problem."
+        },
+        {
+          "id": "outcome",
+          "job": "Show what changes, as the result rather than as a promise."
+        },
+        {
+          "id": "commitment",
+          "job": "Carry the action, available at each step for a reader who is already convinced."
+        }
+      ],
+      "responsive": {
+        "rule": "One column at every width: the steps already divide the reading, so a second column divides it twice. Progress remains visible without scrolling back."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "Each step shows only what that step needs, and the reader can act before reaching the last one.",
+        "Step colour is never the only signal of position: a number or label states it too.",
+        "The problem is stated in the reader's experience and not as a restatement of the product's features."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "ranked-capability-grid",
+      "name": "Ranked capability grid",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Let a reader scan a product's capabilities at a glance, with the cells sized by what matters rather than evenly.",
+      "useWhen": "The product does several things, the reader does not yet know which one is theirs, and a list would flatten the differences.",
+      "avoidWhen": "Only one capability carries the decision, where a grid of equals buries it among things nobody came for.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "claim",
+          "capability-grid",
+          "detail",
+          "commitment"
+        ]
+      },
+      "areas": [
+        {
+          "id": "claim",
+          "job": "State what the product is, once, before the grid."
+        },
+        {
+          "id": "capability-grid",
+          "job": "Carry the capabilities as cells sized by importance, so the ranking is visible without being read."
+        },
+        {
+          "id": "detail",
+          "job": "Expand the few capabilities that need more than a cell."
+        },
+        {
+          "id": "commitment",
+          "job": "Carry the action after the grid, reachable without returning to the top."
+        }
+      ],
+      "responsive": {
+        "rule": "The grid holds its ranking at 12 and 8 columns by cell size. At mobile it stacks in rank order, because the size signal is lost and the order has to carry it instead."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "Cell size states importance and matches the order the cells stack in at mobile, or the ranking reverses on a phone.",
+        "A cell carries one capability, not a category containing several.",
+        "Density serves scanning: a cell that needs to be read twice is two cells or one fewer.",
+        "No cell exists to fill a gap in the grid, since a capability invented for symmetry is a claim the product does not support."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "demonstration-first-page",
+      "name": "Demonstration-first page",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "website",
+      "purpose": "Show the product being used before describing it, for a reader who will believe a demonstration over a description.",
+      "useWhen": "The product's value is visible in seconds of use and hard to convey in a sentence.",
+      "avoidWhen": "The product's value is a commitment or an outcome over time, which no demonstration can show honestly.",
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "defaultAreas": [
+          "claim",
+          "demonstration",
+          "breakdown",
+          "commitment"
+        ]
+      },
+      "areas": [
+        {
+          "id": "claim",
+          "job": "State what the reader is about to watch, so the demonstration has a frame."
+        },
+        {
+          "id": "demonstration",
+          "job": "Carry the product in use, as a real capture rather than an illustration."
+        },
+        {
+          "id": "breakdown",
+          "job": "Explain what was just shown, feature by feature, in the order it appeared."
+        },
+        {
+          "id": "commitment",
+          "job": "Carry the action beside the demonstration and again after the breakdown."
+        }
+      ],
+      "responsive": {
+        "rule": "The demonstration leads at every width and never autoplays with sound. At mobile it keeps its aspect rather than cropping to a shape that hides the interface being shown."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--grid-gutter",
+        "padding": "--spacing-l-xl"
+      },
+      "validation": [
+        "The demonstration is a real capture of the product, not a mockup presented as one.",
+        "It is operable by keyboard and carries a visible control, since a demonstration that cannot be paused is a demonstration that cannot be examined.",
+        "The breakdown follows the order of the demonstration, so a reader can map explanation to what they saw.",
+        "Reduced motion gets a still frame and the breakdown, not an empty space."
+      ],
+      "sourceIds": [
+        "designlib-landing-patterns",
+        "utopia-grid"
+      ]
+    },
+    {
+      "id": "record-overview",
+      "name": "Record overview",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "application",
+      "template": true,
+      "purpose": "One record of a growable collection in full: the record leads across the page, then its related parts in a main and side column.",
+      "useWhen": "The page's first block is one record (record page or detail sheet) of an object that can have many records.",
+      "avoidWhen": "The object has one record only (settings) or the page starts from a collection.",
+      "fits": {
+        "role": {
+          "in": [
+            "source"
+          ]
+        },
+        "first.cardinality": {
+          "in": [
+            "record"
+          ]
+        },
+        "first.bound": {
+          "notIn": [
+            "one"
+          ]
+        },
+        "first.entryMode": {
+          "notIn": [
+            "document-intake"
+          ]
+        }
+      },
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "spans": [
+          12
+        ],
+        "then": [
+          8,
+          4
+        ]
+      },
+      "areas": [
+        {
+          "id": "subject",
+          "job": "The record itself, with its state and the action it needs."
+        },
+        {
+          "id": "related",
+          "job": "Its parts, most used first."
+        },
+        {
+          "id": "aside",
+          "job": "Read-only context from other pages, each linking home."
+        }
+      ],
+      "responsive": {
+        "rule": "Blocks stack in map order below desktop, so what matters most stays first."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-s-m",
+        "padding": "--spacing-m-l"
+      },
+      "evidence": [
+        "desyium-system-builder-brief"
+      ],
+      "validation": [
+        "The record and the action it needs are visible without scrolling.",
+        "Information homed on another page is read-only and links home."
+      ]
+    },
+    {
+      "id": "collection-workspace",
+      "name": "Collection workspace",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "application",
+      "template": true,
+      "purpose": "A growable collection that is found, paged and opened, given the full width so it can scale.",
+      "useWhen": "The page's first block is a collection shown as a list, table, cards, gallery, status board, ledger or contacts.",
+      "avoidWhen": "The collection's point is when things happen (calendar, timeline) or moving them through stages (kanban).",
+      "fits": {
+        "role": {
+          "in": [
+            "source"
+          ]
+        },
+        "first.cardinality": {
+          "in": [
+            "collection"
+          ]
+        },
+        "first.representation": {
+          "notIn": [
+            "calendar",
+            "kanban",
+            "timeline"
+          ]
+        },
+        "first.bound": {
+          "notIn": [
+            "one"
+          ]
+        },
+        "first.entryMode": {
+          "notIn": [
+            "document-intake"
+          ]
+        }
+      },
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "spans": [
+          12
+        ],
+        "then": [
+          12
+        ]
+      },
+      "areas": [
+        {
+          "id": "collection",
+          "job": "The collection, with find, filter and paging."
+        },
+        {
+          "id": "detail",
+          "job": "Further blocks, full width in priority order."
+        }
+      ],
+      "responsive": {
+        "rule": "Blocks stack in map order below desktop, so what matters most stays first."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-s-m",
+        "padding": "--spacing-m-l"
+      },
+      "evidence": [
+        "desyium-system-builder-brief"
+      ],
+      "validation": [
+        "The collection finds and pages past 12 records.",
+        "Opening a record keeps the person's place in the collection."
+      ]
+    },
+    {
+      "id": "schedule-board",
+      "name": "Schedule board",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "application",
+      "template": true,
+      "purpose": "Time or stage is the question: the board takes most of the row with a narrow rail beside it for what is due or unassigned.",
+      "useWhen": "The page's first block is a calendar, kanban or timeline.",
+      "avoidWhen": "Dates or stages are incidental to the records.",
+      "fits": {
+        "role": {
+          "in": [
+            "source"
+          ]
+        },
+        "first.representation": {
+          "in": [
+            "calendar",
+            "kanban",
+            "timeline"
+          ]
+        },
+        "first.entryMode": {
+          "notIn": [
+            "document-intake"
+          ]
+        }
+      },
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "spans": [
+          9,
+          3
+        ],
+        "then": [
+          12
+        ]
+      },
+      "areas": [
+        {
+          "id": "board",
+          "job": "The calendar, board or timeline, paged by period or stage."
+        },
+        {
+          "id": "rail",
+          "job": "What is due, unassigned or needs follow-up, each opening its item."
+        }
+      ],
+      "responsive": {
+        "rule": "Blocks stack in map order below desktop, so what matters most stays first."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-s-m",
+        "padding": "--spacing-m-l"
+      },
+      "evidence": [
+        "desyium-system-builder-brief"
+      ],
+      "validation": [
+        "The board pages by period or stage, never loading all of time.",
+        "Every rail item opens the item it names."
+      ]
+    },
+    {
+      "id": "utility-digest",
+      "name": "Utility digest",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "application",
+      "template": true,
+      "purpose": "A viewer page over other pages' information: the most urgent digest leads, then the rest in two columns, every item exiting to its home.",
+      "useWhen": "The page holds no information of its own (its data contract is not applicable with a reason), such as Today.",
+      "avoidWhen": "The page is the home of anything; give it a source template.",
+      "fits": {
+        "role": {
+          "in": [
+            "utility"
+          ]
+        }
+      },
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "spans": [
+          12
+        ],
+        "then": [
+          6,
+          6
+        ]
+      },
+      "areas": [
+        {
+          "id": "lead",
+          "job": "What needs attention now."
+        },
+        {
+          "id": "digest",
+          "job": "Grouped summaries, each linking to its home."
+        }
+      ],
+      "responsive": {
+        "rule": "Blocks stack in map order below desktop, so what matters most stays first."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-s-m",
+        "padding": "--spacing-m-l"
+      },
+      "evidence": [
+        "desyium-system-builder-brief"
+      ],
+      "validation": [
+        "Similar events are grouped, never one row per record.",
+        "Every item exits to the page that is its home."
+      ]
+    },
+    {
+      "id": "settings-sections",
+      "name": "Settings sections",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "application",
+      "template": true,
+      "purpose": "A single-record configuration form: every block edits one part of an object that has exactly one record, stacked in a readable measure.",
+      "useWhen": "Every block shows one subject of an object whose maxRecords is 1.",
+      "avoidWhen": "Any block shows a collection; that is a collection workspace with its own home.",
+      "fits": {
+        "role": {
+          "in": [
+            "source"
+          ]
+        },
+        "every.scope": {
+          "in": [
+            "one-subject"
+          ]
+        },
+        "every.bound": {
+          "in": [
+            "one"
+          ]
+        },
+        "first.entryMode": {
+          "notIn": [
+            "document-intake"
+          ]
+        }
+      },
+      "composition": {
+        "strategy": "stack",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "spans": [
+          12
+        ],
+        "then": [
+          12
+        ]
+      },
+      "areas": [
+        {
+          "id": "section",
+          "job": "One settings section, saved on its own."
+        }
+      ],
+      "responsive": {
+        "rule": "Blocks stack in map order below desktop, so what matters most stays first."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-s-m",
+        "padding": "--spacing-m-l"
+      },
+      "evidence": [
+        "desyium-system-builder-brief"
+      ],
+      "validation": [
+        "Each section saves on its own and says it saved.",
+        "No section lists a growable collection."
+      ]
+    },
+    {
+      "id": "intake-review",
+      "name": "Intake review",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "application",
+      "template": true,
+      "purpose": "Whole-form entry with an optional document beside it: the form leads, the document preview sits beside it, then matched and new records below.",
+      "useWhen": "The page's first block is entered through a form layout whose entry mode is document-intake.",
+      "avoidWhen": "Entry is quick and single-record; use the record or collection template with a sheet form.",
+      "fits": {
+        "first.entryMode": {
+          "in": [
+            "document-intake"
+          ]
+        }
+      },
+      "composition": {
+        "strategy": "grid",
+        "columns": [
+          12,
+          8,
+          4,
+          1
+        ],
+        "spans": [
+          7,
+          5
+        ],
+        "then": [
+          12
+        ]
+      },
+      "areas": [
+        {
+          "id": "form",
+          "job": "The whole form, filled by hand or prefilled from the scan."
+        },
+        {
+          "id": "document",
+          "job": "The uploaded document, with each prefilled field's source."
+        },
+        {
+          "id": "matches",
+          "job": "Matched, candidate and new records, each switchable before approval."
+        }
+      ],
+      "responsive": {
+        "rule": "Blocks stack in map order below desktop, so what matters most stays first."
+      },
+      "tokens": {
+        "grid": "--grid-12",
+        "gap": "--spacing-s-m",
+        "padding": "--spacing-m-l"
+      },
+      "evidence": [
+        "desyium-system-builder-brief"
+      ],
+      "validation": [
+        "The whole form works with no document attached.",
+        "Nothing is written before approval, and every new record can be switched to an existing match."
+      ]
+    }
+  ]
+}

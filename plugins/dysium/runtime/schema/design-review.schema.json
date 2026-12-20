@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design-review.schema.json",
+  "title": "Desyium design acceptance review",
+  "type": "object",
+  "required": ["schemaVersion", "status", "technicalStatus", "designStatus", "checks", "userVerdict"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "status": { "enum": ["candidate", "accepted", "rejected"] },
+    "technicalStatus": { "enum": ["pending", "pass", "fail"] },
+    "designStatus": { "enum": ["pending", "pass", "fail"] },
+    "reviewedAt": { "type": ["string", "null"] },
+    "reviewedBy": { "type": ["string", "null"] },
+    "evidence": { "type": "object" },
+    "checks": { "type": "object" },
+    "userVerdict": { "type": "object" }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "integrations": [
+    {
+      "id": "paystack-payments",
+      "name": "Paystack payments",
+      "status": "ready",
+      "family": "payment-gateway",
+      "job": "Initialize, verify, and reconcile Paystack checkout transactions through backend-owned Frappe services.",
+      "detect": ["paystack", "payment gateway", "transaction verify"],
+      "surfaces": ["website", "dashboard", "mobile", "ecommerce"],
+      "requires": ["frappe-backend", "checkout", "orders"],
+      "frontendDependencies": [],
+      "backendDependencies": ["requests"],
+      "environment": ["PAYSTACK_SECRET_KEY"],
+      "backendServices": ["initialize_paystack_transaction", "verify_paystack_transaction", "handle_paystack_webhook"],
+      "frontendFiles": ["client.js"],
+      "securityContract": [
+        "The Paystack secret key is never generated into frontend code.",
+        "Transaction initialization and verification run from Frappe backend services.",
+        "The frontend receives only authorization URL, access code, reference, status, and safe error states.",
+        "Webhook handling must verify the event source before mutating order or payment state."
+      ],
+      "proof": ["backend secret not exposed", "initialize transaction service exists", "verify transaction service exists", "checkout block consumes backend status"]
+    },
+    {
+      "id": "firebase-web-notifications",
+      "name": "Firebase web notifications",
+      "status": "ready",
+      "family": "notification-provider",
+      "job": "Register Firebase Cloud Messaging for browser notifications with explicit permission, token, foreground, and service-worker boundaries.",
+      "detect": ["firebase", "fcm", "push notification", "notifications", "cloud messaging"],
+      "surfaces": ["website", "dashboard", "mobile"],
+      "requires": ["https", "service-worker", "browser-permission"],
+      "frontendDependencies": ["firebase"],
+      "backendDependencies": [],
+      "environment": ["VITE_FIREBASE_API_KEY", "VITE_FIREBASE_PROJECT_ID", "VITE_FIREBASE_MESSAGING_SENDER_ID", "VITE_FIREBASE_APP_ID", "VITE_FIREBASE_VAPID_KEY"],
+      "backendServices": ["register_firebase_messaging_token", "revoke_firebase_messaging_token"],
+      "frontendFiles": ["messaging.js", "firebase-messaging-sw.js"],
+      "securityContract": [
+        "Notification permission is requested explicitly by the visible workflow.",
+        "Firebase web messaging runs only on HTTPS-capable origins.",
+        "FCM tokens are registered with the backend and can be revoked.",
+        "The service worker owns background messages; the foreground app owns onMessage handling."
+      ],
+      "proof": ["HTTPS origin check", "service worker file exists", "token registration service exists", "permission denial state handled"]
+    },
+    {
+      "id": "ai-upload-form",
+      "name": "AI upload form",
+      "status": "ready",
+      "family": "form-intelligence",
+      "job": "Read an uploaded paper into the record's own form for a person to check and save. Make it with desyium form make <id> --reads, which writes the reader, its server side and its schema from the form; nothing here is written by hand.",
+      "detect": ["ai form", "upload", "receipt", "ocr", "document ai", "evidence", "file upload"],
+      "surfaces": ["dashboard", "mobile", "admin"],
+      "requires": ["frappe-backend", "file-upload", "review-state", "typed-schema"],
+      "frontendDependencies": [],
+      "backendDependencies": ["pydantic"],
+      "environment": ["DOCUMENT_AI_MODEL"],
+      "backendServices": ["upload_ai_form_file", "propose_ai_form_extraction", "approve_ai_form_proposal", "reject_ai_form_proposal"],
+      "frontendFiles": ["uploadForm.js"],
+      "securityContract": [
+        "Uploads are stored through Frappe-controlled file permissions.",
+        "AI extraction returns a proposal and does not write business records directly.",
+        "A human review or explicit workflow approval is required before posting.",
+        "The visible form exposes only upload, review, correction, and submit controls."
+      ],
+      "proof": ["upload permission check", "proposal schema validation", "review state enforced", "posting path is deterministic"]
+    },
+    {
+      "id": "structured-importer",
+      "name": "Structured importer",
+      "status": "ready",
+      "family": "importer",
+      "job": "Import CSV or workbook data through explicit header validation, typed row normalization, preview, and deterministic apply steps.",
+      "detect": ["importer", "import", "csv", "xlsx", "spreadsheet", "master sheet", "workbook"],
+      "surfaces": ["dashboard", "admin", "all-forms"],
+      "requires": ["frappe-backend", "header-validation", "preview", "deterministic-apply"],
+      "frontendDependencies": [],
+      "backendDependencies": ["openpyxl", "pydantic"],
+      "environment": [],
+      "backendServices": ["validate_import_headers", "preview_structured_import", "apply_structured_import"],
+      "frontendFiles": ["importer.js"],
+      "securityContract": [
+        "Required workbook or CSV headers are validated before records are changed.",
+        "Import preview and apply are separate service calls.",
+        "Relative dates stay relative unless the workbook supplies calendar dates.",
+        "Imported rows produce auditable counts, errors, and skipped-record reasons."
+      ],
+      "proof": ["missing header rejection", "preview has no writes", "apply is idempotent", "row errors are visible"]
+    },
+    {
+      "id": "pydantic-schema-engine",
+      "name": "Pydantic schema engine",
+      "status": "ready",
+      "family": "python-validation",
+      "job": "Define typed backend validation schemas for imports and service payloads. Reading a document does not need one written: desyium form make <id> --reads builds the PydanticAI answer from the form's own fields.",
+      "detect": ["pydantic", "schema validation", "typed proposal", "validated payload"],
+      "surfaces": ["dashboard", "admin"],
+      "requires": ["frappe-backend", "typed-schema"],
+      "frontendDependencies": [],
+      "backendDependencies": ["pydantic"],
+      "environment": [],
+      "backendServices": ["validate_typed_payload"],
+      "frontendFiles": ["schemaClient.js"],
+      "securityContract": [
+        "Unknown fields are rejected or explicitly allowed by the backend schema.",
+        "Frontend forms consume validation results instead of duplicating backend validity rules.",
+        "AI output is parsed through a schema before review or apply."
+      ],
+      "proof": ["invalid payload rejected", "schema errors returned", "frontend displays backend validation state"]
+    },
+    {
+      "id": "pyomo-optimization",
+      "name": "Pyomo optimization",
+      "status": "ready",
+      "family": "optimization",
+      "job": "Run backend-owned optimization models for planning, allocation, scheduling, or costing decisions.",
+      "detect": ["pyomo", "optimization", "solver", "schedule optimization", "allocation", "linear programming"],
+      "surfaces": ["dashboard", "admin"],
+      "requires": ["frappe-backend", "solver-configuration", "scenario-review"],
+      "frontendDependencies": [],
+      "backendDependencies": ["pyomo"],
+      "environment": ["PYOMO_SOLVER"],
+      "backendServices": ["build_optimization_scenario", "solve_optimization_scenario", "apply_optimization_result"],
+      "frontendFiles": ["optimization.js"],
+      "securityContract": [
+        "Optimization runs on the backend and never blocks primary UI rendering.",
+        "Solver choice and time limits are configured outside frontend code.",
+        "Results are reviewed before mutating business records unless the workflow explicitly allows automatic apply."
+      ],
+      "proof": ["scenario validation", "solver failure state", "review before apply", "time limit configured"]
+    }
+  ]
+}

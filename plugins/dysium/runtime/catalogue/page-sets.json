@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "evidence": "Page sets answer which pages a product type needs before any block is ordered. A wrong page set compounds through every later block, layout, and design decision, so each record carries the conditions that should force a revisit.",
+  "pageSets": [
+    {
+      "id": "marketing-site",
+      "name": "Marketing site",
+      "status": "ready",
+      "productType": "marketing",
+      "purpose": "Convert an unfamiliar visitor who arrived from search, referral, or an ad into one clear action.",
+      "useWhen": "The product is explained and sold before it is used, and the buying decision happens off-platform.",
+      "avoidWhen": "Visitors already own an account and arrive to do work, or the catalogue is large enough to need browsing and search.",
+      "pages": [
+        { "id": "home", "route": "/", "job": "State the thesis, prove it immediately, and route to the dominant action.", "required": true, "blocks": ["global-navigation", "thesis-hero", "immediate-proof", "problem-mechanism", "sequential-features", "final-cta", "footer"] },
+        { "id": "pricing", "route": "/pricing", "job": "Let a qualified visitor self-select a tier and remove cost objections.", "required": true, "blocks": ["global-navigation", "pricing", "comparison", "faq", "final-cta", "footer"] },
+        { "id": "about", "route": "/about", "job": "Establish who is behind the promise when trust is the blocker.", "required": false, "blocks": ["global-navigation", "brand-story", "values-principles", "team", "footer"] },
+        { "id": "contact", "route": "/contact", "job": "Capture a lead whose decision needs a human.", "required": false, "blocks": ["global-navigation", "contact-lead-form", "footer"] }
+      ],
+      "revisitWhen": [
+        "Visitors arrive already knowing the product, which makes the thesis hero redundant.",
+        "The dominant action turns out to be a demo request rather than a self-serve signup.",
+        "Pricing cannot be stated publicly, which collapses the pricing page into contact."
+      ]
+    },
+    {
+      "id": "saas-product-site",
+      "name": "SaaS product site",
+      "status": "ready",
+      "productType": "saas",
+      "purpose": "Explain a product whose value is only legible once its mechanism and use cases are shown.",
+      "useWhen": "The product does something non-obvious, serves more than one distinct user type, or competes on capability rather than price.",
+      "avoidWhen": "A single page can carry the whole argument, or the product is bought on brand rather than capability.",
+      "pages": [
+        { "id": "home", "route": "/", "job": "Carry the primary thesis and route each distinct audience to its own path.", "required": true, "blocks": ["global-navigation", "thesis-hero", "immediate-proof", "product-demonstration", "capability-overview", "customer-logo-wall", "final-cta", "footer"] },
+        { "id": "product", "route": "/product", "job": "Show the mechanism in enough depth that an evaluator can picture using it.", "required": true, "blocks": ["global-navigation", "product-demonstration", "how-it-works", "sequential-features", "final-cta", "footer"] },
+        { "id": "use-cases", "route": "/use-cases", "job": "Let each distinct audience recognize its own situation.", "required": true, "blocks": ["global-navigation", "use-case-chapter", "case-study", "testimonial", "final-cta", "footer"] },
+        { "id": "pricing", "route": "/pricing", "job": "Convert an evaluator who has already accepted the capability argument.", "required": true, "blocks": ["global-navigation", "pricing", "comparison", "faq", "trust-security", "final-cta", "footer"] },
+        { "id": "customers", "route": "/customers", "job": "Prove the claim with named outcomes when the buyer needs external evidence.", "required": false, "blocks": ["global-navigation", "case-study", "metric-proof", "testimonial", "footer"] }
+      ],
+      "revisitWhen": [
+        "The audience analysis finds only one real user type, which collapses use-cases into product.",
+        "Security or compliance turns out to be the primary objection, which promotes trust-security to its own page.",
+        "Evaluators consistently ask the same question, which means it belongs on the product page rather than in an FAQ."
+      ]
+    },
+    {
+      "id": "content-publication",
+      "name": "Content publication",
+      "status": "ready",
+      "productType": "blog",
+      "purpose": "Make a body of writing discoverable, readable, and worth subscribing to.",
+      "useWhen": "The recurring value is published material rather than a product, and search or subscription drives return visits.",
+      "avoidWhen": "Writing exists only to support a product sale, in which case it is a section of a marketing site rather than its own page set.",
+      "pages": [
+        { "id": "home", "route": "/", "job": "Surface the most worthwhile entry point rather than the most recent one.", "required": true, "blocks": ["global-navigation", "editorial-feature", "resource-discovery", "newsletter", "footer"] },
+        { "id": "archive", "route": "/archive", "job": "Let a returning reader find a specific piece or browse by theme.", "required": true, "blocks": ["global-navigation", "resource-discovery", "footer"] },
+        { "id": "article", "route": "/article/:slug", "job": "Carry one piece of writing with its own reading experience and next step.", "required": true, "blocks": ["global-navigation", "editorial-feature", "newsletter", "footer"] },
+        { "id": "about", "route": "/about", "job": "Establish the authority behind the writing.", "required": false, "blocks": ["global-navigation", "manifesto", "brand-story", "footer"] }
+      ],
+      "revisitWhen": [
+        "Readers arrive almost entirely on individual articles from search, which makes the home page a low-value surface.",
+        "The archive grows past what browsing can serve, which promotes search from a component to a page."
+      ]
+    },
+    {
+      "id": "operational-system",
+      "name": "Operational system",
+      "status": "ready",
+      "productType": "system",
+      "purpose": "Let an authenticated operator complete recurring work with the fewest visible controls that still do the job.",
+      "useWhen": "Users are known, trained, and returning, and the app exists to do work rather than to explain itself.",
+      "avoidWhen": "The audience is anonymous or still deciding whether to use the product.",
+      "pages": [
+        { "id": "login", "route": "/login", "job": "Authenticate without asking anything the operator does not already know.", "required": true, "blocks": ["authentication-entry"] },
+        { "id": "overview", "route": "/", "job": "Answer what needs attention right now, not everything that could be measured.", "required": true, "blocks": ["dashboard-overview", "state-boundary"] },
+        { "id": "records", "route": "/records", "job": "Find and act on one record among many.", "required": true, "blocks": ["operational-list", "state-boundary"] },
+        { "id": "record-detail", "route": "/records/:id", "job": "Carry one record's full state and the actions available on it.", "required": true, "blocks": ["record-detail", "system-form"] },
+        { "id": "settings", "route": "/settings", "job": "Expose only the settings an operator genuinely changes.", "required": false, "blocks": ["settings", "system-form"] }
+      ],
+      "backendOwned": [
+        "Rare configuration an operator touches less than a few times a year belongs in the Frappe admin panel, not this page set.",
+        "Reference data setup, permission changes, and schema corrections stay backend-owned even when they are technically renderable."
+      ],
+      "revisitWhen": [
+        "The overview accumulates stats nobody acts on, which means it is reporting rather than directing attention.",
+        "A settings page fills with controls used once at setup, which means those controls belong in the backend admin.",
+        "One record type dominates all work, which may collapse the list and detail pages into a single focused surface."
+      ]
+    }
+  ]
+}

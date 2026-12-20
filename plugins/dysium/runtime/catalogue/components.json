@@ -1,0 +1,4141 @@
+{
+  "schemaVersion": 1,
+  "evidence": {
+    "shadcn-components": {
+      "title": "shadcn-vue Components",
+      "url": "https://www.shadcn-vue.com/docs/components/accordion",
+      "supports": "General Vue component implementation inventory and CLI-owned source model."
+    },
+    "frappe-components": {
+      "title": "Frappe UI components and published 0.1.278 export surface",
+      "url": "https://ui.frappe.io/docs/components",
+      "supports": "Current Vue form and operational component inventory. Executable records are shadcn-vue, reka, native platform controls, or project wrappers over them."
+    },
+    "wai-aria-apg": {
+      "title": "WAI-ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+      "supports": "Interaction semantics and keyboard expectations for common composite widgets."
+    },
+    "uswds-components": {
+      "title": "USWDS Components",
+      "url": "https://designsystem.digital.gov/components/overview/",
+      "supports": "Mature public-service component taxonomy and usage guidance."
+    },
+    "carbon-components": {
+      "title": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/overview/",
+      "supports": "Application and data-display component taxonomy."
+    },
+    "polaris-components": {
+      "title": "Shopify Polaris components",
+      "url": "https://polaris-react.shopify.com/components",
+      "supports": "Commerce and application component taxonomy."
+    },
+    "desyium-component-contract": {
+      "title": "Desyium component contract",
+      "url": "https://www.npmjs.com/package/@keenium86x/desyium",
+      "supports": "System wrapper, provider ownership, treatments, micro-effects, and project-owned composition components."
+    }
+  },
+  "ownerEvidence": {
+    "shadcn-vue": [
+      "shadcn-components",
+      "wai-aria-apg",
+      "uswds-components"
+    ],
+    "frappe-ui": [
+      "frappe-components",
+      "wai-aria-apg",
+      "carbon-components"
+    ],
+    "specialist": [
+      "wai-aria-apg",
+      "carbon-components",
+      "polaris-components"
+    ],
+    "project": [
+      "desyium-component-contract",
+      "wai-aria-apg"
+    ]
+  },
+  "providers": [
+    {
+      "id": "shadcn-vue",
+      "role": "General website and application UI",
+      "rule": "Use official CLI-generated source below System* wrappers. Reka UI remains an internal behavior dependency."
+    },
+    {
+      "id": "specialist",
+      "role": "Charts, flows, editors, scheduling, and complex widgets",
+      "rule": "Use the best official specialist package through a System* adapter."
+    },
+    {
+      "id": "project",
+      "role": "Reusable product or brand behavior",
+      "rule": "Compose System* components; create project-owned code only when no registered provider owns the job."
+    }
+  ],
+  "contract": {
+    "hierarchy": [
+      "page",
+      "block type",
+      "component job",
+      "System* public component",
+      "provider implementation",
+      "brand treatment",
+      "named micro-effect"
+    ],
+    "rule": "Pages and blocks select stable component jobs and import only System* exports. Provider choice, brand styling, variants, and effects are decided once at the component boundary.",
+    "extensionRule": "If no approved treatment fits, add and validate a named treatment or micro-effect on the component record; never redesign the control inside a page.",
+    "evidenceRule": "Every component job inherits implementation/taxonomy evidence from its declared owner and interaction evidence from WAI-ARIA APG. Executable records require an actually known provider export and install route.",
+    "providerPriority": [
+      "shadcn-vue for general UI, forms, and operational app defaults",
+      "specialist for narrow complex capabilities",
+      "project for a wrapper that owns the field conventions, or a genuine registry gap"
+    ]
+  },
+  "designSchemaByCategory": {
+    "Actions": "action-control",
+    "Data display": "content-display",
+    "Disclosure": "disclosure-control",
+    "Navigation": "navigation-control",
+    "Overlay": "overlay-control",
+    "Feedback": "feedback-indicator",
+    "Forms": "form-control",
+    "Operational data": "operational-surface",
+    "Specialist": "specialist-surface",
+    "Project": "content-display"
+  },
+  "designSchemas": {
+    "action-control": {
+      "anatomy": [
+        "interactive root",
+        "optional leading visual",
+        "label",
+        "optional trailing visual",
+        "optional progress state"
+      ],
+      "tokenBindings": [
+        "theme-primary",
+        "theme-primary-foreground",
+        "theme-border",
+        "component-radius-button",
+        "spacing",
+        "motion"
+      ],
+      "stateRules": [
+        "hover strengthens affordance",
+        "focus-visible is never removed",
+        "active confirms press",
+        "loading prevents duplicate action",
+        "disabled remains legible"
+      ],
+      "brandKnobs": [
+        "treatment",
+        "size",
+        "radius",
+        "weight",
+        "icon relationship",
+        "micro-effect"
+      ],
+      "responsive": "Preserve accessible target size and allow full-width composition without changing semantics.",
+      "constraints": [
+        "One dominant action per decision region.",
+        "Navigation uses links rather than action buttons."
+      ]
+    },
+    "content-display": {
+      "anatomy": [
+        "semantic root",
+        "identity or value",
+        "supporting metadata",
+        "optional action boundary"
+      ],
+      "tokenBindings": [
+        "theme-surface",
+        "theme-text",
+        "theme-text-muted",
+        "theme-border",
+        "component-radius-block",
+        "shadow"
+      ],
+      "stateRules": [
+        "selected and interactive states are explicit",
+        "loading preserves structure",
+        "disabled content remains understandable"
+      ],
+      "brandKnobs": [
+        "containment",
+        "density",
+        "radius",
+        "border",
+        "depth",
+        "media treatment"
+      ],
+      "responsive": "Recompose internal hierarchy and never shrink essential content below readability.",
+      "constraints": [
+        "Containment must add meaning.",
+        "Do not make nested controls part of one giant link."
+      ]
+    },
+    "disclosure-control": {
+      "anatomy": [
+        "trigger",
+        "state indicator",
+        "controlled panel",
+        "optional group relationship"
+      ],
+      "tokenBindings": [
+        "theme-text",
+        "theme-border",
+        "theme-surface",
+        "focus",
+        "motion"
+      ],
+      "stateRules": [
+        "expanded state is exposed",
+        "focus remains predictable",
+        "content is not animated when reduced motion is requested"
+      ],
+      "brandKnobs": [
+        "separator",
+        "indicator",
+        "panel spacing",
+        "reveal motion"
+      ],
+      "responsive": "Retain trigger-panel association and adequate target size.",
+      "constraints": [
+        "Do not hide content most users need.",
+        "Disclosure animation never gates access."
+      ]
+    },
+    "navigation-control": {
+      "anatomy": [
+        "navigation context",
+        "items",
+        "current state",
+        "focus path",
+        "overflow or mobile form"
+      ],
+      "tokenBindings": [
+        "theme-text",
+        "theme-text-muted",
+        "theme-primary",
+        "focus",
+        "spacing"
+      ],
+      "stateRules": [
+        "current differs from hover",
+        "keyboard sequence matches reading order",
+        "collapsed navigation returns focus"
+      ],
+      "brandKnobs": [
+        "orientation",
+        "indicator",
+        "spacing",
+        "current treatment",
+        "transition"
+      ],
+      "responsive": "Recompose navigation explicitly; never hide destinations without an accessible mobile route.",
+      "constraints": [
+        "Use real links for routes.",
+        "Current location is programmatically exposed."
+      ]
+    },
+    "overlay-control": {
+      "anatomy": [
+        "trigger",
+        "overlay root",
+        "title or accessible name",
+        "content",
+        "actions or dismissal",
+        "focus return"
+      ],
+      "tokenBindings": [
+        "theme-popup",
+        "theme-text",
+        "theme-border",
+        "component-radius-block",
+        "shadow",
+        "motion"
+      ],
+      "stateRules": [
+        "opening moves focus appropriately",
+        "escape and dismissal follow task safety",
+        "closing returns focus",
+        "background interaction matches modal state"
+      ],
+      "brandKnobs": [
+        "surface depth",
+        "radius",
+        "width",
+        "placement",
+        "entry transition"
+      ],
+      "responsive": "Recompose large dialogs to sheets or full-width surfaces only when interaction remains equivalent.",
+      "constraints": [
+        "Complex tasks use a dialog rather than an overloaded popover.",
+        "Essential content is never hover-only."
+      ]
+    },
+    "feedback-indicator": {
+      "anatomy": [
+        "status semantics",
+        "message or value",
+        "optional progress",
+        "optional recovery action"
+      ],
+      "tokenBindings": [
+        "theme-success",
+        "theme-warning",
+        "theme-error",
+        "theme-text",
+        "theme-surface",
+        "motion"
+      ],
+      "stateRules": [
+        "meaning never relies on color",
+        "live announcements match urgency",
+        "completion and failure are distinct"
+      ],
+      "brandKnobs": [
+        "tone",
+        "icon",
+        "surface weight",
+        "duration",
+        "motion"
+      ],
+      "responsive": "Keep message, state, and recovery action together.",
+      "constraints": [
+        "Critical recovery is not transient-only.",
+        "Indeterminate motion has a reduced-motion form."
+      ]
+    },
+    "form-control": {
+      "anatomy": [
+        "persistent label",
+        "control",
+        "description",
+        "required or optional cue",
+        "validation message"
+      ],
+      "tokenBindings": [
+        "theme-field",
+        "theme-text",
+        "theme-text-muted",
+        "theme-border",
+        "theme-error",
+        "component-radius-field",
+        "focus"
+      ],
+      "stateRules": [
+        "focus is visible",
+        "readonly differs from disabled",
+        "invalid state links to a message",
+        "loading preserves entered data"
+      ],
+      "brandKnobs": [
+        "density",
+        "field height",
+        "radius",
+        "border weight",
+        "focus treatment"
+      ],
+      "responsive": "Use task-appropriate readable widths and a semantic mobile field order.",
+      "constraints": [
+        "Labels do not disappear into placeholders.",
+        "Provider behavior and native semantics are preserved."
+      ]
+    },
+    "operational-surface": {
+      "anatomy": [
+        "task context",
+        "controls",
+        "data region",
+        "selection",
+        "actions",
+        "empty/loading/error states"
+      ],
+      "tokenBindings": [
+        "theme-canvas",
+        "theme-surface",
+        "theme-text",
+        "theme-border",
+        "theme-primary",
+        "status colors",
+        "density"
+      ],
+      "stateRules": [
+        "selection and focus are distinct",
+        "sorting/filtering is exposed",
+        "empty/error states include a next action"
+      ],
+      "brandKnobs": [
+        "density",
+        "row height",
+        "border rhythm",
+        "toolbar composition",
+        "selected treatment"
+      ],
+      "responsive": "Preserve task-critical information through reflow, alternate views, or controlled scrolling.",
+      "constraints": [
+        "Pages import the System wrapper, not the raw provider.",
+        "Wrapper owns provider upgrade containment."
+      ]
+    },
+    "specialist-surface": {
+      "anatomy": [
+        "owned wrapper",
+        "provider canvas or DOM",
+        "toolbar",
+        "legend or controls",
+        "loading/empty/error states",
+        "accessible alternative"
+      ],
+      "tokenBindings": [
+        "resolved CSS tokens",
+        "provider theme API",
+        "documented slots or parts",
+        "canvas/WebGL theme object"
+      ],
+      "stateRules": [
+        "theme changes propagate",
+        "runtime resources are cleaned up",
+        "fallback remains usable"
+      ],
+      "brandKnobs": [
+        "provider theme",
+        "toolbar composition",
+        "data encoding",
+        "interaction",
+        "performance budget"
+      ],
+      "responsive": "Choose a provider-appropriate compact or alternate representation rather than blind scaling.",
+      "constraints": [
+        "Install only for a capability that justifies the dependency.",
+        "Use official APIs before narrow selectors."
+      ]
+    }
+  },
+  "treatmentVocabulary": [
+    {
+      "id": "default",
+      "job": "Use the brand-approved normal treatment."
+    },
+    {
+      "id": "primary",
+      "job": "Express the dominant action or emphasis."
+    },
+    {
+      "id": "secondary",
+      "job": "Express an available but subordinate action."
+    },
+    {
+      "id": "quiet",
+      "job": "Reduce visual weight while retaining operability."
+    },
+    {
+      "id": "destructive",
+      "job": "Signal a consequential destructive action."
+    },
+    {
+      "id": "accent",
+      "job": "Use the brand accent for a deliberately exceptional emphasis."
+    },
+    {
+      "id": "positive",
+      "job": "Carry a value whose direction is favourable, such as money in or a figure moving the right way. This describes a value's direction, not a control's emphasis."
+    },
+    {
+      "id": "negative",
+      "job": "Carry a value whose direction is unfavourable, such as money out or a shortfall, so it does not read the same as money in."
+    },
+    {
+      "id": "neutral",
+      "job": "Carry a value whose direction is not meaningful, so a quantity is never given a polarity it does not have."
+    }
+  ],
+  "microEffectVocabulary": [
+    {
+      "id": "none",
+      "job": "No additional effect beyond provider states."
+    },
+    {
+      "id": "lift",
+      "job": "Small hover elevation for a bounded interactive surface.",
+      "reducedMotion": "Remove translation; retain focus shadow."
+    },
+    {
+      "id": "press",
+      "job": "Tactile active-state compression for direct controls.",
+      "reducedMotion": "Remove scale and retain color change."
+    },
+    {
+      "id": "icon-shift",
+      "job": "Move a directional icon slightly to reinforce navigation.",
+      "reducedMotion": "Keep the icon static."
+    },
+    {
+      "id": "glow-focus",
+      "job": "Strengthen hover and keyboard focus for a focal brand action.",
+      "reducedMotion": "Static focus ring remains."
+    },
+    {
+      "id": "sheen",
+      "job": "Rare highlight sweep for one signature conversion action.",
+      "reducedMotion": "Disable the sweep."
+    }
+  ],
+  "jobs": [
+    {
+      "id": "button",
+      "category": "Actions",
+      "job": "Trigger a discrete action.",
+      "owner": "shadcn-vue",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "accessibility": "Use native button semantics, an accessible name, visible focus, and disabled/loading behavior that cannot double-submit.",
+      "selectionRule": "Use for actions; use link for navigation.",
+      "implementation": "button"
+    },
+    {
+      "id": "button-group",
+      "category": "Actions",
+      "job": "Present closely related actions with an explicit relationship.",
+      "owner": "shadcn-vue",
+      "states": [
+        "horizontal",
+        "vertical",
+        "disabled"
+      ],
+      "accessibility": "Preserve each button name and keyboard behavior; label the group when its purpose is not obvious.",
+      "selectionRule": "Use only when actions share one context.",
+      "implementation": null
+    },
+    {
+      "id": "link",
+      "category": "Actions",
+      "job": "Navigate to another resource or location.",
+      "owner": "project",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "visited",
+        "current"
+      ],
+      "accessibility": "Use anchor semantics, meaningful link text, and visible focus; disclose new windows when used.",
+      "selectionRule": "Use for navigation, never action submission.",
+      "implementation": "link"
+    },
+    {
+      "id": "icon-button",
+      "category": "Actions",
+      "job": "Trigger a common compact action using an icon.",
+      "owner": "shadcn-vue",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "accessibility": "Always provide an accessible name and adequate target size.",
+      "selectionRule": "Use only for highly recognizable actions or pair with a tooltip.",
+      "implementation": "button"
+    },
+    {
+      "id": "badge",
+      "category": "Status and metadata",
+      "job": "Show compact status, category, or metadata.",
+      "owner": "shadcn-vue",
+      "states": [
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "accessibility": "Do not rely on color alone; use readable text.",
+      "selectionRule": "Use for short non-interactive labels.",
+      "implementation": "badge"
+    },
+    {
+      "id": "avatar",
+      "category": "Identity",
+      "job": "Represent a person or entity with image and fallback.",
+      "owner": "shadcn-vue",
+      "states": [
+        "image",
+        "fallback",
+        "loading",
+        "unavailable"
+      ],
+      "accessibility": "Use meaningful alt text only when the image adds information; otherwise mark it decorative.",
+      "selectionRule": "Use when visual identity aids recognition.",
+      "implementation": "avatar"
+    },
+    {
+      "id": "card",
+      "category": "Content containers",
+      "job": "Contain one coherent content unit when a boundary adds meaning.",
+      "owner": "shadcn-vue",
+      "states": [
+        "default",
+        "interactive",
+        "selected",
+        "disabled",
+        "loading"
+      ],
+      "accessibility": "Keep semantic heading order and avoid making nested interactive controls part of one giant link.",
+      "selectionRule": "Use only when containment, comparison, or repeated scanning benefits.",
+      "implementation": "card"
+    },
+    {
+      "id": "separator",
+      "category": "Content containers",
+      "job": "Separate related regions without creating a new container.",
+      "owner": "shadcn-vue",
+      "states": [
+        "horizontal",
+        "vertical"
+      ],
+      "accessibility": "Mark decorative separators hidden; use separator semantics only when the division is meaningful.",
+      "selectionRule": "Use sparingly when spacing alone is insufficient.",
+      "implementation": "separator"
+    },
+    {
+      "id": "accordion",
+      "category": "Disclosure",
+      "job": "Reveal one or more optional content regions in place.",
+      "owner": "shadcn-vue",
+      "states": [
+        "collapsed",
+        "expanded",
+        "disabled"
+      ],
+      "accessibility": "Trigger exposes expanded state and controls its panel; keyboard order remains logical.",
+      "selectionRule": "Use for optional scannable content, not required sequential reading.",
+      "implementation": "accordion"
+    },
+    {
+      "id": "collapsible",
+      "category": "Disclosure",
+      "job": "Reveal one subordinate region from a single trigger.",
+      "owner": "shadcn-vue",
+      "states": [
+        "collapsed",
+        "expanded",
+        "disabled"
+      ],
+      "accessibility": "Expose expanded state and preserve focus when content changes.",
+      "selectionRule": "Use for one local disclosure; use accordion for a set.",
+      "implementation": "collapsible"
+    },
+    {
+      "id": "tabs",
+      "category": "Navigation",
+      "job": "Switch among peer views without leaving the current context.",
+      "owner": "shadcn-vue",
+      "states": [
+        "active",
+        "inactive",
+        "focus-visible",
+        "disabled"
+      ],
+      "accessibility": "Implement tablist, tab, and tabpanel keyboard semantics.",
+      "selectionRule": "Use only for true peer views; use link for a route.",
+      "implementation": "tabs"
+    },
+    {
+      "id": "breadcrumb",
+      "category": "Navigation",
+      "job": "Show location within a hierarchy and provide ancestor navigation.",
+      "owner": "shadcn-vue",
+      "states": [
+        "ancestor",
+        "current",
+        "collapsed"
+      ],
+      "accessibility": "Label the navigation and identify the current page.",
+      "selectionRule": "Use for real hierarchy, not browsing history.",
+      "implementation": null
+    },
+    {
+      "id": "pagination",
+      "category": "Navigation",
+      "job": "Move through a bounded sequence of result pages.",
+      "owner": "shadcn-vue",
+      "states": [
+        "first",
+        "middle",
+        "last",
+        "current",
+        "disabled"
+      ],
+      "accessibility": "Provide navigation labels and mark the current page.",
+      "selectionRule": "Use when results are intentionally page-based; use data-table virtual scrolling when the set is continuous.",
+      "implementation": "pagination"
+    },
+    {
+      "id": "navigation-menu",
+      "category": "Navigation",
+      "job": "Expose primary site destinations and grouped subnavigation.",
+      "owner": "shadcn-vue",
+      "states": [
+        "closed",
+        "open",
+        "current",
+        "focus-visible"
+      ],
+      "accessibility": "Support keyboard navigation, escape, focus return, and semantic links.",
+      "selectionRule": "Use for site navigation, not application commands.",
+      "implementation": "navigation-menu"
+    },
+    {
+      "id": "dialog",
+      "category": "Overlays",
+      "job": "Interrupt the current context for a focused decision or task.",
+      "owner": "shadcn-vue",
+      "states": [
+        "closed",
+        "opening",
+        "open",
+        "closing"
+      ],
+      "accessibility": "Trap focus, label the dialog, support escape where safe, and return focus to the trigger.",
+      "selectionRule": "Use only when the task requires focus or confirmation.",
+      "implementation": "dialog"
+    },
+    {
+      "id": "drawer",
+      "category": "Overlays",
+      "job": "Reveal contextual content or tasks from an edge.",
+      "owner": "shadcn-vue",
+      "states": [
+        "closed",
+        "open",
+        "dragging"
+      ],
+      "accessibility": "Provide dialog semantics when modal, focus management, escape, and an explicit close control.",
+      "selectionRule": "Use where spatial continuity matters, especially on mobile.",
+      "implementation": "drawer"
+    },
+    {
+      "id": "popover",
+      "category": "Overlays",
+      "job": "Show a small contextual interactive surface anchored to a trigger.",
+      "owner": "shadcn-vue",
+      "states": [
+        "closed",
+        "open"
+      ],
+      "accessibility": "Manage focus according to content and dismiss without trapping the user.",
+      "selectionRule": "Use for compact contextual interaction; use dialog for complex tasks.",
+      "implementation": "popover"
+    },
+    {
+      "id": "tooltip",
+      "category": "Overlays",
+      "job": "Provide brief supplementary meaning for a control or term.",
+      "owner": "shadcn-vue",
+      "states": [
+        "hidden",
+        "visible"
+      ],
+      "accessibility": "Available on keyboard focus and pointer hover; never contains essential interactive content.",
+      "selectionRule": "Use as support, never as the only label for unfamiliar critical actions.",
+      "implementation": null
+    },
+    {
+      "id": "dropdown-menu",
+      "category": "Menus",
+      "job": "Expose a compact set of commands from a trigger.",
+      "owner": "shadcn-vue",
+      "states": [
+        "closed",
+        "open",
+        "highlighted",
+        "checked",
+        "disabled"
+      ],
+      "accessibility": "Use menu keyboard semantics and return focus after dismissal.",
+      "selectionRule": "Use for commands; use select for choosing a form value.",
+      "implementation": "dropdown-menu"
+    },
+    {
+      "id": "command-palette",
+      "category": "Menus",
+      "job": "Search and execute commands across a product.",
+      "owner": "shadcn-vue",
+      "states": [
+        "closed",
+        "searching",
+        "results",
+        "empty",
+        "loading"
+      ],
+      "accessibility": "Use combobox/listbox semantics, announced results, and complete keyboard operation.",
+      "selectionRule": "Use for expert or broad command access, not as the only navigation.",
+      "implementation": null
+    },
+    {
+      "id": "alert",
+      "category": "Feedback",
+      "job": "Communicate important contextual status or guidance.",
+      "owner": "shadcn-vue",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "accessibility": "Use suitable live-region behavior only for dynamically introduced urgent messages; include text or icon beyond color.",
+      "selectionRule": "Use when the message must remain visible in context.",
+      "implementation": "alert"
+    },
+    {
+      "id": "toast",
+      "category": "Feedback",
+      "job": "Confirm a transient result without blocking work.",
+      "owner": "shadcn-vue",
+      "states": [
+        "entering",
+        "visible",
+        "leaving",
+        "actionable"
+      ],
+      "accessibility": "Announce politely, allow enough time, and keep critical recovery outside a transient toast.",
+      "selectionRule": "Use for non-critical confirmations and lightweight undo.",
+      "implementation": null
+    },
+    {
+      "id": "progress",
+      "category": "Feedback",
+      "job": "Show determinate or indeterminate operation progress.",
+      "owner": "shadcn-vue",
+      "states": [
+        "indeterminate",
+        "determinate",
+        "complete",
+        "error"
+      ],
+      "accessibility": "Expose an accessible value or status label and do not rely on animation alone.",
+      "selectionRule": "Use when waiting is long enough that progress helps.",
+      "implementation": "progress"
+    },
+    {
+      "id": "skeleton",
+      "category": "Feedback",
+      "job": "Reserve content shape during predictable loading.",
+      "owner": "shadcn-vue",
+      "states": [
+        "loading",
+        "resolved"
+      ],
+      "accessibility": "Hide decorative skeletons and announce the parent loading state.",
+      "selectionRule": "Use only when the final layout is predictable.",
+      "implementation": "skeleton"
+    },
+    {
+      "id": "form-control",
+      "category": "Forms",
+      "job": "Provide a labeled field shell with description, validation, and message handoff.",
+      "owner": "project",
+      "states": [
+        "default",
+        "focus",
+        "disabled",
+        "readonly",
+        "required",
+        "invalid",
+        "valid"
+      ],
+      "accessibility": "Associate label, help, required state, and error with the input.",
+      "selectionRule": "Use as the normal operational form field boundary.",
+      "implementation": "form-control"
+    },
+    {
+      "id": "record-form",
+      "category": "Forms",
+      "job": "Build a whole form from its fields: container, columns, headings, controls, checks, save, correct and remove, by the form standard.",
+      "owner": "project",
+      "states": [
+        "creating",
+        "editing",
+        "checking",
+        "invalid",
+        "saving",
+        "failed",
+        "unsaved",
+        "removing"
+      ],
+      "accessibility": "Every control is labelled, every problem is announced beside its field, and saving moves focus to the first problem.",
+      "selectionRule": "Use for every form that enters or corrects a record. Describe the fields with desyium form make; never lay a form out by hand.",
+      "implementation": "record-form"
+    },
+    {
+      "id": "text-input",
+      "category": "Forms",
+      "job": "Capture a short single-line text value.",
+      "owner": "shadcn-vue",
+      "states": [
+        "empty",
+        "filled",
+        "focus",
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
+      "accessibility": "Use a persistent label and correct input type/autocomplete attributes.",
+      "selectionRule": "Use for short text; use textarea for prose.",
+      "implementation": "text-input"
+    },
+    {
+      "id": "textarea",
+      "category": "Forms",
+      "job": "Capture multiline prose or notes.",
+      "owner": "shadcn-vue",
+      "states": [
+        "empty",
+        "filled",
+        "focus",
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
+      "accessibility": "Use a persistent label and communicate limits or errors programmatically.",
+      "selectionRule": "Use for multiline plain text, not rich content.",
+      "implementation": "textarea"
+    },
+    {
+      "id": "select",
+      "category": "Forms",
+      "job": "Choose one value from a known manageable set.",
+      "owner": "shadcn-vue",
+      "states": [
+        "empty",
+        "selected",
+        "open",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Expose name, current value, options, keyboard navigation, and error state.",
+      "selectionRule": "Use for a bounded list; use combobox when search is necessary.",
+      "implementation": "select",
+      "picker": {
+        "scale": false,
+        "needs": [],
+        "bound": "A known set of 12 or fewer; past that use combobox."
+      }
+    },
+    {
+      "id": "combobox",
+      "category": "Forms",
+      "job": "Search and choose one value from a large or remote set.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "searching",
+        "results",
+        "selected",
+        "empty-results",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Use combobox/listbox semantics and announce result changes.",
+      "selectionRule": "Use when ordinary select scanning becomes inefficient.",
+      "implementation": "combobox",
+      "picker": {
+        "scale": true,
+        "needs": [
+          "search",
+          "paging or virtual results"
+        ]
+      }
+    },
+    {
+      "id": "multi-select",
+      "category": "Forms",
+      "job": "Search and choose several values from a large or remote set.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "searching",
+        "results",
+        "selected",
+        "empty-results",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Expose selected values, removal controls, search results, and count without relying on visual chips alone.",
+      "selectionRule": "Use for several choices when a visible checkbox group is too large.",
+      "implementation": "multi-select",
+      "picker": {
+        "scale": true,
+        "needs": [
+          "search",
+          "paging or virtual results",
+          "chosen count"
+        ]
+      }
+    },
+    {
+      "id": "tile-picker",
+      "category": "Forms",
+      "job": "Choose one or several records from a growable collection shown as visible tiles, each with its own status.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "searching",
+        "results",
+        "selected",
+        "empty-results",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Group tiles under one label with radio or checkbox semantics and aria-checked, keep the search field always shown, and announce the chosen count.",
+      "selectionRule": "Use when seeing each record (a photo, a status) helps the choice; past 12 records the search is always shown and the tiles page, otherwise use multi-select.",
+      "implementation": null,
+      "picker": {
+        "scale": true,
+        "needs": [
+          "search",
+          "paging",
+          "chosen count"
+        ]
+      }
+    },
+    {
+      "id": "checkbox",
+      "category": "Forms",
+      "job": "Toggle one independent binary choice or select multiple independent options.",
+      "owner": "shadcn-vue",
+      "states": [
+        "unchecked",
+        "checked",
+        "indeterminate",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Associate each checkbox with visible label text and expose mixed state when relevant.",
+      "selectionRule": "Use for independent choices; use radio-group for one-of-many.",
+      "implementation": "checkbox",
+      "picker": {
+        "scale": false,
+        "needs": [],
+        "bound": "A visible checkbox group of 12 or fewer; past that use multi-select."
+      }
+    },
+    {
+      "id": "radio-group",
+      "category": "Forms",
+      "job": "Choose exactly one option from a visible small set.",
+      "owner": "project",
+      "states": [
+        "unselected",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Group under one legend or label and support arrow-key navigation.",
+      "selectionRule": "Use when comparing all choices at once is useful.",
+      "implementation": "radio-group",
+      "picker": {
+        "scale": false,
+        "needs": [],
+        "bound": "A visible one-of-many set of 12 or fewer; past that use combobox."
+      }
+    },
+    {
+      "id": "switch",
+      "category": "Forms",
+      "job": "Toggle an immediately applied setting.",
+      "owner": "shadcn-vue",
+      "states": [
+        "off",
+        "on",
+        "disabled"
+      ],
+      "accessibility": "Expose checked state and a clear label; avoid for submit-time choices.",
+      "selectionRule": "Use for immediate state changes; use checkbox for form agreement.",
+      "implementation": "switch"
+    },
+    {
+      "id": "date-picker",
+      "category": "Date and time",
+      "job": "Choose one date using typed input and calendar assistance.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "open",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Support keyboard date entry/navigation, localized format, and a persistent label.",
+      "selectionRule": "Use for a single date; do not force calendar navigation for easily typed dates.",
+      "implementation": "date-picker"
+    },
+    {
+      "id": "date-range-picker",
+      "category": "Date and time",
+      "job": "Choose a start and end date with a clear inclusive range.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "start-selected",
+        "range-selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Announce start/end roles, range constraints, and selected dates.",
+      "selectionRule": "Use only when the range is one semantic value.",
+      "implementation": "date-range-picker"
+    },
+    {
+      "id": "date-time-picker",
+      "category": "Date and time",
+      "job": "Choose one date and time as a single operational value.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "open",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Keep date and time labels, format, keyboard entry, and time-zone meaning explicit.",
+      "selectionRule": "Use when date and time are committed together; otherwise use date-picker and time-picker as two controls.",
+      "implementation": "date-time-picker"
+    },
+    {
+      "id": "month-picker",
+      "category": "Date and time",
+      "job": "Choose a calendar month without implying a specific day.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "open",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Expose month and year clearly and retain keyboard operation.",
+      "selectionRule": "Use for month-granularity periods such as billing or reporting.",
+      "implementation": "month-picker"
+    },
+    {
+      "id": "time-picker",
+      "category": "Date and time",
+      "job": "Choose a time with locale and precision appropriate to the task.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "open",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Provide labeled keyboard-operable inputs and communicate time zone when relevant.",
+      "selectionRule": "Use only to the precision the task genuinely needs.",
+      "implementation": "time-picker"
+    },
+    {
+      "id": "slider",
+      "category": "Forms",
+      "job": "Choose an approximate value within a bounded numeric range.",
+      "owner": "project",
+      "states": [
+        "minimum",
+        "intermediate",
+        "maximum",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Expose numeric value, bounds, step, keyboard controls, and a precise alternative when accuracy matters.",
+      "selectionRule": "Use for relative adjustment; use number-field when exact entry is primary.",
+      "implementation": "slider"
+    },
+    {
+      "id": "rating",
+      "category": "Forms",
+      "job": "Record or display a bounded ordinal rating.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "partial",
+        "complete",
+        "focus",
+        "disabled",
+        "readonly"
+      ],
+      "accessibility": "Expose the selected value, scale, keyboard control, and textual meaning beyond icons.",
+      "selectionRule": "Use only when a rating scale is a genuine domain value.",
+      "implementation": "rating"
+    },
+    {
+      "id": "document-reader",
+      "category": "Forms",
+      "job": "Read a photo, PDF or text document into the form it is for, for a person to check and save.",
+      "owner": "project",
+      "states": [
+        "choosing",
+        "uploading",
+        "reading",
+        "matching",
+        "already-filed",
+        "which-form",
+        "checking",
+        "by-hand",
+        "saved"
+      ],
+      "accessibility": "Each stage is announced, every answer that needs a look says why beside its field, and the form can always be filled in by hand.",
+      "selectionRule": "Use wherever what is typed is printed on a paper someone holds: receipts, invoices, delivery notes, reports, cards. Make it with desyium form make <id> --reads; never call a model from a project's own code to fill a form.",
+      "implementation": "document-reader"
+    },
+    {
+      "id": "file-uploader",
+      "category": "Forms",
+      "job": "Select, upload, validate, and remove files.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "drag-over",
+        "uploading",
+        "uploaded",
+        "invalid",
+        "failed"
+      ],
+      "accessibility": "Provide a native file route, announced progress/errors, constraints, and keyboard-operable removal.",
+      "selectionRule": "Use for file input with visible type/size constraints.",
+      "implementation": "file-uploader"
+    },
+    {
+      "id": "data-table",
+      "category": "Operational data",
+      "job": "Compare and act on structured records across columns.",
+      "owner": "project",
+      "states": [
+        "loading",
+        "empty",
+        "populated",
+        "sorted",
+        "filtered",
+        "selected",
+        "error"
+      ],
+      "accessibility": "Use table semantics, labeled sorting, keyboard access to row actions, and responsive alternatives.",
+      "selectionRule": "Use when cross-row and cross-column comparison is central.",
+      "implementation": "list-view"
+    },
+    {
+      "id": "tree",
+      "category": "Operational data",
+      "job": "Navigate or edit hierarchical records.",
+      "owner": "project",
+      "states": [
+        "loading",
+        "empty",
+        "collapsed",
+        "expanded",
+        "selected",
+        "error"
+      ],
+      "accessibility": "Implement tree keyboard semantics, levels, expanded state, and selected state.",
+      "selectionRule": "Use only for genuine parent-child hierarchy.",
+      "implementation": "tree"
+    },
+    {
+      "id": "calendar",
+      "category": "Operational data",
+      "job": "View and manipulate scheduled events across time.",
+      "owner": "project",
+      "states": [
+        "loading",
+        "empty",
+        "populated",
+        "selected",
+        "error"
+      ],
+      "accessibility": "Provide keyboard access and a list/agenda alternative for dense visual schedules.",
+      "selectionRule": "Use when spatial time comparison is central.",
+      "implementation": "calendar"
+    },
+    {
+      "id": "chart",
+      "category": "Specialist",
+      "job": "Explain a data relationship through an appropriate visual encoding.",
+      "owner": "specialist",
+      "states": [
+        "loading",
+        "empty",
+        "populated",
+        "selected",
+        "error"
+      ],
+      "accessibility": "Provide title, summary, values or data table, non-color cues, and keyboard interaction where needed.",
+      "selectionRule": "Choose chart type from the analytical question, not decoration.",
+      "implementation": "chart"
+    },
+    {
+      "id": "calculation",
+      "category": "Specialist",
+      "job": "Show one thing the system worked out with an established method: the answer in words, its figures, charts and tables, and what it takes for granted.",
+      "owner": "project",
+      "states": [
+        "working",
+        "answered",
+        "refused",
+        "failed"
+      ],
+      "accessibility": "The answer is a sentence before it is a picture, every chart's numbers open as a table, and a new answer is announced.",
+      "selectionRule": "Use for a forecast, an order size, a schedule, a price, a risk or an engineering figure, beside the decision it serves. Make it with desyium calculation make; never write the mathematics or draw its chart by hand. Use metric or stat for a figure that is only counted or added up.",
+      "implementation": "calculation"
+    },
+    {
+      "id": "trace",
+      "category": "Specialist",
+      "job": "Show what led to one thing, what was done about it, what would move it on and everything it touches.",
+      "owner": "project",
+      "states": [
+        "loading",
+        "drawn",
+        "folded",
+        "failed"
+      ],
+      "accessibility": "The same trace is written out as ordered words under the graph, and every box that opens something is reachable by keyboard.",
+      "selectionRule": "Use whenever the question is why something is so, or where it came from, and the answer has more than one part: an alert, a follow-up, a difference, a total, a failed run. Use timeline when the events are one plain sequence. Make it with desyium trace make; never draw a graph by hand.",
+      "implementation": "trace"
+    },
+    {
+      "id": "flow",
+      "category": "Specialist",
+      "job": "View or edit nodes and relationships on a spatial canvas.",
+      "owner": "specialist",
+      "states": [
+        "empty",
+        "populated",
+        "selected",
+        "connecting",
+        "error"
+      ],
+      "accessibility": "Provide keyboard operations and a structured alternative for critical graph information.",
+      "selectionRule": "Use only when spatial relationships improve comprehension or editing.",
+      "implementation": "flow"
+    },
+    {
+      "id": "rich-text-editor",
+      "category": "Specialist",
+      "job": "Author structured rich content with controlled formatting.",
+      "owner": "specialist",
+      "states": [
+        "empty",
+        "editing",
+        "readonly",
+        "invalid",
+        "saving",
+        "error"
+      ],
+      "accessibility": "Expose toolbar names/states, keyboard shortcuts, document structure, and reliable focus.",
+      "selectionRule": "Use only when plain text cannot meet content needs.",
+      "implementation": "rich-text-editor"
+    },
+    {
+      "id": "map",
+      "category": "Specialist",
+      "job": "Explore or choose geographically located information.",
+      "owner": "specialist",
+      "states": [
+        "loading",
+        "empty",
+        "populated",
+        "selected",
+        "error"
+      ],
+      "accessibility": "Provide search/list alternatives and keyboard access to essential markers and controls.",
+      "selectionRule": "Use when geography is intrinsic to the task.",
+      "implementation": null
+    },
+    {
+      "id": "responsive-media",
+      "category": "Content",
+      "job": "Render image or video with deliberate crop, loading, caption, and aspect behavior.",
+      "owner": "project",
+      "states": [
+        "loading",
+        "loaded",
+        "error",
+        "playback"
+      ],
+      "accessibility": "Provide appropriate alternative text, captions/transcript, controls, and reduced-motion autoplay behavior.",
+      "selectionRule": "Use for all meaningful block media so crop and loading rules stay centralized.",
+      "implementation": "responsive-media"
+    },
+    {
+      "id": "logo",
+      "category": "Identity",
+      "job": "Render the approved brand mark with controlled variant, sizing, clear space, and destination behavior.",
+      "owner": "project",
+      "states": [
+        "default",
+        "inverse",
+        "compact"
+      ],
+      "accessibility": "Use the organization name as the accessible name when the mark links home; hide redundant internal artwork.",
+      "selectionRule": "Use the registered brand asset component everywhere; never redraw or restyle the mark inside a block.",
+      "implementation": "logo"
+    },
+    {
+      "id": "timeline",
+      "category": "Content",
+      "job": "Present an ordered set of meaningful events with date, change, and consequence.",
+      "owner": "project",
+      "states": [
+        "default",
+        "active",
+        "complete"
+      ],
+      "accessibility": "Use an ordered semantic list and keep all milestones readable without motion.",
+      "selectionRule": "Use only when chronology is central to comprehension.",
+      "implementation": "timeline"
+    },
+    {
+      "id": "stat",
+      "category": "Content",
+      "job": "Present one quantitative proof point with label and qualification.",
+      "owner": "project",
+      "states": [
+        "default",
+        "loading",
+        "unavailable"
+      ],
+      "accessibility": "Keep value, unit, label, and qualification in a sensible reading order.",
+      "selectionRule": "Use only for a specific sourced measure.",
+      "implementation": "stat"
+    },
+    {
+      "id": "quote",
+      "category": "Content",
+      "job": "Present attributed testimony or an editorial quotation.",
+      "owner": "project",
+      "states": [
+        "default",
+        "featured"
+      ],
+      "accessibility": "Use quotation semantics and keep attribution distinct.",
+      "selectionRule": "Use only for genuine quoted material.",
+      "implementation": "quote"
+    },
+    {
+      "id": "price",
+      "category": "Content",
+      "job": "Present price, billing unit, interval, and qualifications as one readable value.",
+      "owner": "project",
+      "states": [
+        "standard",
+        "discounted",
+        "unavailable"
+      ],
+      "accessibility": "Read price and interval unambiguously; do not encode discount by strike-through alone.",
+      "selectionRule": "Use wherever price appears so formatting remains consistent.",
+      "implementation": "price"
+    },
+    {
+      "id": "number-field",
+      "category": "Forms",
+      "job": "Enter an exact number, with increment and decrement controls whose step comes from the quantity being measured.",
+      "owner": "shadcn-vue",
+      "states": [
+        "default",
+        "focus",
+        "at-minimum",
+        "at-maximum",
+        "disabled",
+        "readonly",
+        "invalid",
+        "empty"
+      ],
+      "accessibility": "Expose role spinbutton with value, min, max and step; arrow keys change by one step and page keys by ten; the typed value stays authoritative over the buttons.",
+      "selectionRule": "Use when the exact number matters. Use slider for relative adjustment, and quantity-field when a unit travels with the number.",
+      "implementation": "number-field"
+    },
+    {
+      "id": "quantity-field",
+      "category": "Forms",
+      "job": "Enter a measured amount together with the unit it is measured in, so the number cannot be read against the wrong scale.",
+      "owner": "project",
+      "states": [
+        "default",
+        "focus",
+        "unit-ambiguous",
+        "at-minimum",
+        "at-maximum",
+        "converted",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": "Name the unit in the accessible label rather than only beside the field, and announce a conversion when the unit changes.",
+      "selectionRule": "Use whenever a number carries a unit. Use number-field for a bare count.",
+      "implementation": "quantity-field"
+    },
+    {
+      "id": "search-field",
+      "category": "Forms",
+      "job": "Narrow a visible set by typing, with the current query always visible and reversible.",
+      "owner": "shadcn-vue",
+      "states": [
+        "empty",
+        "typing",
+        "debouncing",
+        "results",
+        "no-results",
+        "cleared",
+        "disabled"
+      ],
+      "accessibility": "Expose role searchbox, announce the result count as it changes, and keep a reachable clear control.",
+      "selectionRule": "Use to narrow something already on screen. Use combobox to choose one value from a large set.",
+      "implementation": "search-field"
+    },
+    {
+      "id": "filter-bar",
+      "category": "Operational data",
+      "job": "Narrow a record set by named criteria, showing every active criterion and how to remove it.",
+      "owner": "project",
+      "states": [
+        "none-active",
+        "one-active",
+        "many-active",
+        "conflicting",
+        "no-results",
+        "loading",
+        "cleared"
+      ],
+      "accessibility": "Each active filter is a labelled removable control, and the result count is announced when the set changes.",
+      "selectionRule": "Use when a list is long enough that scanning fails. A filter nobody can see they applied is the defect this prevents.",
+      "implementation": "filter-bar"
+    },
+    {
+      "id": "sort-control",
+      "category": "Operational data",
+      "job": "Order a record set by a named field, showing which field and which direction are active.",
+      "owner": "project",
+      "states": [
+        "unsorted",
+        "ascending",
+        "descending",
+        "multi-field",
+        "disabled"
+      ],
+      "accessibility": "Expose aria-sort on the sorted column and name the direction in the control, not only by an arrow.",
+      "selectionRule": "Use with any list long enough to need an order. Pair with filter-bar rather than replacing it.",
+      "implementation": "sort-control"
+    },
+    {
+      "id": "empty-state",
+      "category": "Feedback",
+      "job": "Say why there is nothing here and what would put something here.",
+      "owner": "project",
+      "states": [
+        "never-populated",
+        "filtered-to-nothing",
+        "search-found-nothing",
+        "permission-denied",
+        "failed-to-load"
+      ],
+      "accessibility": "Announce the change to empty, and keep the recovery action reachable by keyboard.",
+      "selectionRule": "Required wherever a list can be empty. The five states are different messages, and showing one for another is the defect.",
+      "implementation": "empty-state"
+    },
+    {
+      "id": "error-state",
+      "category": "Feedback",
+      "job": "Say what failed, whether it can be retried, and what is safe to do next.",
+      "owner": "project",
+      "states": [
+        "transient",
+        "permanent",
+        "permission",
+        "offline",
+        "partial-success"
+      ],
+      "accessibility": "Announce the failure, associate it with what failed, and never rely on colour alone.",
+      "selectionRule": "Required wherever a request can fail. Distinct from empty-state: nothing-here and it-broke are different facts.",
+      "implementation": "error-state"
+    },
+    {
+      "id": "confirm-destructive",
+      "category": "Overlays",
+      "job": "Make an irreversible action require a deliberate second act that names what will be lost.",
+      "owner": "project",
+      "states": [
+        "idle",
+        "naming-consequence",
+        "awaiting-confirmation",
+        "in-flight",
+        "failed",
+        "succeeded"
+      ],
+      "accessibility": "Focus the dialog, name the consequence in the accessible description, and make cancel the default action.",
+      "selectionRule": "Required for any delete or irreversible write. A plain dialog with Yes and No does not name what is lost.",
+      "implementation": "confirm-destructive"
+    },
+    {
+      "id": "scheduler",
+      "category": "Date and time",
+      "job": "Place repeating and one-off work on a timeline, showing collisions and gaps.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "loading",
+        "populated",
+        "collision",
+        "dragging",
+        "out-of-range",
+        "readonly"
+      ],
+      "accessibility": "Every placed item is reachable and movable by keyboard, and a collision is announced rather than only coloured.",
+      "selectionRule": "Use when work is assigned to times. Use calendar to read a schedule and scheduler to change one.",
+      "implementation": "scheduler"
+    },
+    {
+      "id": "assignment-list",
+      "category": "Operational data",
+      "job": "Show one person what they are responsible for, in the order it must happen, with somewhere to report a problem.",
+      "owner": "project",
+      "states": [
+        "empty",
+        "ordered",
+        "in-progress",
+        "blocked",
+        "complete",
+        "printable"
+      ],
+      "accessibility": "Ordered semantics rather than visual order alone, and each item's state in text.",
+      "selectionRule": "Use for the list a worker follows. Distinct from data-table, which is for comparing records rather than working through them.",
+      "implementation": "assignment-list"
+    },
+    {
+      "id": "metric",
+      "category": "Status and metadata",
+      "job": "Display a business-rule output whose movement means something, stating which direction is good so the reading cannot be interpreted backwards.",
+      "owner": "project",
+      "states": [
+        "no-basis",
+        "flat",
+        "improving",
+        "worsening",
+        "neutral-movement"
+      ],
+      "accessibility": "State the direction in text and in shape as well as colour, and name what the figure is measured against.",
+      "selectionRule": "Use when a figure's movement carries a judgement. Use stat for a figure that is simply a fact, and price for a monetary amount with no trend.",
+      "implementation": "metric"
+    }
+  ],
+  "components": [
+    {
+      "id": "link",
+      "name": "Link",
+      "job": "Navigate with stable semantics and external-link safety",
+      "category": "Project",
+      "provider": "project",
+      "source": "@/components/desyium/link/SystemLink.vue",
+      "bundledSource": "assets/components/link",
+      "projectSource": "src/components/desyium/link",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "visited",
+        "current"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemLink",
+          "class": "system-link"
+        }
+      ]
+    },
+    {
+      "id": "collapsible",
+      "name": "Collapsible",
+      "job": "One reusable operational card whose supporting content is collapsed by default",
+      "category": "Disclosure",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/collapsible",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "collapsible"
+        ]
+      },
+      "states": [
+        "collapsed",
+        "expanded",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "Collapsible",
+          "public": "SystemCollapsible"
+        },
+        {
+          "source": "CollapsibleTrigger",
+          "public": "SystemCollapsibleTrigger"
+        },
+        {
+          "source": "CollapsibleContent",
+          "public": "SystemCollapsibleContent"
+        }
+      ]
+    },
+    {
+      "id": "logo",
+      "name": "Logo",
+      "job": "Render the approved brand identity with controlled variants",
+      "category": "Project",
+      "provider": "project",
+      "source": "@/components/desyium/logo/SystemLogo.vue",
+      "bundledSource": "assets/components/logo",
+      "projectSource": "src/components/desyium/logo",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "default",
+        "inverse",
+        "compact"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemLogo",
+          "class": "system-logo"
+        }
+      ]
+    },
+    {
+      "id": "responsive-media",
+      "name": "Responsive media",
+      "job": "Render image or video with deliberate crop, loading, caption, and alternatives",
+      "category": "Project",
+      "provider": "project",
+      "source": "@/components/desyium/responsive-media/SystemResponsiveMedia.vue",
+      "bundledSource": "assets/components/responsive-media",
+      "projectSource": "src/components/desyium/responsive-media",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "loading",
+        "loaded",
+        "error",
+        "playback"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemResponsiveMedia",
+          "class": "system-media"
+        }
+      ]
+    },
+    {
+      "id": "stat",
+      "name": "Stat",
+      "job": "Present one sourced quantitative proof point",
+      "category": "Project",
+      "provider": "project",
+      "source": "@/components/desyium/stat/SystemStat.vue",
+      "bundledSource": "assets/components/stat",
+      "projectSource": "src/components/desyium/stat",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "default",
+        "loading",
+        "unavailable"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemStat",
+          "class": "system-stat"
+        }
+      ],
+      "treatments": [
+        {
+          "id": "default"
+        },
+        {
+          "id": "positive"
+        },
+        {
+          "id": "negative"
+        },
+        {
+          "id": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "quote",
+      "name": "Quote",
+      "job": "Present genuine attributed testimony or editorial quotation",
+      "category": "Project",
+      "provider": "project",
+      "source": "@/components/desyium/quote/SystemQuote.vue",
+      "bundledSource": "assets/components/quote",
+      "projectSource": "src/components/desyium/quote",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "default",
+        "featured"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemQuote",
+          "class": "system-quote"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "name": "Price",
+      "job": "Present price, interval, comparison, and qualification as one value",
+      "category": "Project",
+      "provider": "project",
+      "source": "@/components/desyium/price/SystemPrice.vue",
+      "bundledSource": "assets/components/price",
+      "projectSource": "src/components/desyium/price",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "standard",
+        "discounted",
+        "unavailable"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemPrice",
+          "class": "system-price"
+        }
+      ],
+      "treatments": [
+        {
+          "id": "default"
+        },
+        {
+          "id": "positive"
+        },
+        {
+          "id": "negative"
+        },
+        {
+          "id": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "calculation",
+      "name": "Calculation",
+      "job": "Show one thing the system worked out: the answer in words, its figures, charts, tables and assumptions.",
+      "category": "Specialist",
+      "provider": "project",
+      "source": "@/components/desyium/calculation/SystemCalculation.vue",
+      "bundledSource": "assets/components/calculation",
+      "projectSource": "src/components/desyium/calculation",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button",
+          "table"
+        ],
+        "packages": [
+          "echarts",
+          "vue-echarts"
+        ]
+      },
+      "states": [
+        "working",
+        "answered",
+        "refused",
+        "failed"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemCalculation",
+          "class": "system-calculation"
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "name": "Trace",
+      "job": "Show what led to one thing, what was done, what is next and what it touches.",
+      "category": "Specialist",
+      "provider": "project",
+      "source": "@/components/desyium/trace/SystemTrace.vue",
+      "bundledSource": "assets/components/trace",
+      "projectSource": "src/components/desyium/trace",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button",
+          "dialog"
+        ],
+        "packages": [
+          "@xyflow/vue"
+        ]
+      },
+      "states": [
+        "loading",
+        "drawn",
+        "folded",
+        "failed"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemTrace",
+          "class": "system-trace"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "job": "Present an ordered chronology with dates, changes, and consequences",
+      "category": "Project",
+      "provider": "project",
+      "source": "@/components/desyium/timeline/SystemTimeline.vue",
+      "bundledSource": "assets/components/timeline",
+      "projectSource": "src/components/desyium/timeline",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "default",
+        "active",
+        "complete"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemTimeline",
+          "class": "system-timeline"
+        }
+      ]
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "job": "Primary and secondary general actions",
+      "category": "Actions",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/button",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button"
+        ]
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "treatments": [
+        {
+          "id": "default"
+        },
+        {
+          "id": "primary"
+        },
+        {
+          "id": "secondary"
+        },
+        {
+          "id": "quiet"
+        },
+        {
+          "id": "destructive"
+        },
+        {
+          "id": "accent"
+        }
+      ],
+      "microEffects": [
+        {
+          "id": "none"
+        },
+        {
+          "id": "lift"
+        },
+        {
+          "id": "press"
+        },
+        {
+          "id": "icon-shift"
+        },
+        {
+          "id": "glow-focus"
+        },
+        {
+          "id": "sheen"
+        }
+      ],
+      "exports": [
+        {
+          "source": "Button",
+          "public": "SystemButton",
+          "class": "system-button"
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "job": "Compact status, category, or metadata",
+      "category": "Data display",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/badge",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "badge"
+        ]
+      },
+      "states": [
+        "default",
+        "muted",
+        "success",
+        "warning",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "Badge",
+          "public": "SystemBadge",
+          "class": "system-badge"
+        }
+      ]
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "job": "Person or entity identity image and fallback",
+      "category": "Data display",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/avatar",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "avatar"
+        ]
+      },
+      "states": [
+        "image",
+        "fallback",
+        "loading"
+      ],
+      "exports": [
+        {
+          "source": "Avatar",
+          "public": "SystemAvatar",
+          "class": "system-avatar"
+        },
+        {
+          "source": "AvatarImage",
+          "public": "SystemAvatarImage"
+        },
+        {
+          "source": "AvatarFallback",
+          "public": "SystemAvatarFallback"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "job": "Bounded content surface when containment is meaningful",
+      "category": "Data display",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/card",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "card"
+        ]
+      },
+      "states": [
+        "default",
+        "interactive",
+        "selected",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "Card",
+          "public": "SystemCard",
+          "class": "system-card"
+        },
+        {
+          "source": "CardHeader",
+          "public": "SystemCardHeader"
+        },
+        {
+          "source": "CardTitle",
+          "public": "SystemCardTitle"
+        },
+        {
+          "source": "CardDescription",
+          "public": "SystemCardDescription"
+        },
+        {
+          "source": "CardContent",
+          "public": "SystemCardContent"
+        },
+        {
+          "source": "CardFooter",
+          "public": "SystemCardFooter"
+        }
+      ]
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "job": "Progressive disclosure and FAQ groups",
+      "category": "Disclosure",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/accordion",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "accordion"
+        ]
+      },
+      "states": [
+        "closed",
+        "open",
+        "focus",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "Accordion",
+          "public": "SystemAccordion"
+        },
+        {
+          "source": "AccordionItem",
+          "public": "SystemAccordionItem"
+        },
+        {
+          "source": "AccordionTrigger",
+          "public": "SystemAccordionTrigger"
+        },
+        {
+          "source": "AccordionContent",
+          "public": "SystemAccordionContent"
+        }
+      ]
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "job": "Focused modal task or decision",
+      "category": "Overlay",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/dialog",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "dialog"
+        ]
+      },
+      "states": [
+        "closed",
+        "open",
+        "focus-trapped",
+        "dismissed"
+      ],
+      "exports": [
+        {
+          "source": "Dialog",
+          "public": "SystemDialog",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DialogTrigger",
+          "public": "SystemDialogTrigger"
+        },
+        {
+          "source": "DialogContent",
+          "public": "SystemDialogContent",
+          "class": "system-popup",
+          "dataAttributes": false
+        },
+        {
+          "source": "DialogHeader",
+          "public": "SystemDialogHeader"
+        },
+        {
+          "source": "DialogTitle",
+          "public": "SystemDialogTitle"
+        },
+        {
+          "source": "DialogDescription",
+          "public": "SystemDialogDescription"
+        },
+        {
+          "source": "DialogFooter",
+          "public": "SystemDialogFooter"
+        },
+        {
+          "source": "DialogClose",
+          "public": "SystemDialogClose"
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "job": "Peer views inside one stable context",
+      "category": "Navigation",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/tabs",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "tabs"
+        ]
+      },
+      "states": [
+        "inactive",
+        "active",
+        "focus",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "Tabs",
+          "public": "SystemTabs"
+        },
+        {
+          "source": "TabsList",
+          "public": "SystemTabsList"
+        },
+        {
+          "source": "TabsTrigger",
+          "public": "SystemTabsTrigger"
+        },
+        {
+          "source": "TabsContent",
+          "public": "SystemTabsContent"
+        }
+      ]
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "job": "Move through a bounded sequence of operational result pages",
+      "category": "Navigation",
+      "provider": "project",
+      "source": "@/components/desyium/pagination/SystemPagination.vue",
+      "bundledSource": "assets/components/pagination",
+      "projectSource": "src/components/desyium/pagination",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button"
+        ]
+      },
+      "states": [
+        "first",
+        "middle",
+        "last",
+        "current",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemPagination",
+          "class": "system-pagination"
+        }
+      ]
+    },
+    {
+      "id": "navigation-menu",
+      "name": "Navigation menu",
+      "job": "Primary website destinations and grouped subnavigation",
+      "category": "Navigation",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/navigation-menu",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "navigation-menu"
+        ]
+      },
+      "states": [
+        "closed",
+        "open",
+        "current",
+        "focus-visible"
+      ],
+      "exports": [
+        {
+          "source": "NavigationMenu",
+          "public": "SystemNavigationMenu",
+          "class": "system-navigation-menu"
+        },
+        {
+          "source": "NavigationMenuContent",
+          "public": "SystemNavigationMenuContent"
+        },
+        {
+          "source": "NavigationMenuIndicator",
+          "public": "SystemNavigationMenuIndicator"
+        },
+        {
+          "source": "NavigationMenuItem",
+          "public": "SystemNavigationMenuItem"
+        },
+        {
+          "source": "NavigationMenuLink",
+          "public": "SystemNavigationMenuLink"
+        },
+        {
+          "source": "NavigationMenuList",
+          "public": "SystemNavigationMenuList"
+        },
+        {
+          "source": "NavigationMenuTrigger",
+          "public": "SystemNavigationMenuTrigger"
+        },
+        {
+          "source": "NavigationMenuViewport",
+          "public": "SystemNavigationMenuViewport"
+        }
+      ]
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "job": "Persistent application navigation that collapses to an icon rail and becomes a sheet on a phone",
+      "category": "Navigation",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/sidebar",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "sidebar"
+        ]
+      },
+      "states": [
+        "expanded",
+        "collapsed",
+        "mobile-open",
+        "mobile-closed",
+        "current",
+        "focus-visible"
+      ],
+      "exports": [
+        {
+          "source": "SidebarProvider",
+          "public": "SystemSidebarProvider",
+          "class": "system-sidebar-provider"
+        },
+        {
+          "source": "Sidebar",
+          "public": "SystemSidebar",
+          "class": "system-sidebar"
+        },
+        {
+          "source": "SidebarTrigger",
+          "public": "SystemSidebarTrigger"
+        },
+        {
+          "source": "SidebarRail",
+          "public": "SystemSidebarRail"
+        },
+        {
+          "source": "SidebarInset",
+          "public": "SystemSidebarInset"
+        },
+        {
+          "source": "SidebarHeader",
+          "public": "SystemSidebarHeader"
+        },
+        {
+          "source": "SidebarContent",
+          "public": "SystemSidebarContent"
+        },
+        {
+          "source": "SidebarFooter",
+          "public": "SystemSidebarFooter"
+        },
+        {
+          "source": "SidebarSeparator",
+          "public": "SystemSidebarSeparator"
+        },
+        {
+          "source": "SidebarGroup",
+          "public": "SystemSidebarGroup"
+        },
+        {
+          "source": "SidebarGroupLabel",
+          "public": "SystemSidebarGroupLabel"
+        },
+        {
+          "source": "SidebarGroupContent",
+          "public": "SystemSidebarGroupContent"
+        },
+        {
+          "source": "SidebarGroupAction",
+          "public": "SystemSidebarGroupAction"
+        },
+        {
+          "source": "SidebarMenu",
+          "public": "SystemSidebarMenu"
+        },
+        {
+          "source": "SidebarMenuItem",
+          "public": "SystemSidebarMenuItem"
+        },
+        {
+          "source": "SidebarMenuButton",
+          "public": "SystemSidebarMenuButton"
+        },
+        {
+          "source": "SidebarMenuAction",
+          "public": "SystemSidebarMenuAction"
+        },
+        {
+          "source": "SidebarMenuBadge",
+          "public": "SystemSidebarMenuBadge"
+        },
+        {
+          "source": "SidebarMenuSkeleton",
+          "public": "SystemSidebarMenuSkeleton"
+        },
+        {
+          "source": "SidebarMenuSub",
+          "public": "SystemSidebarMenuSub"
+        },
+        {
+          "source": "SidebarMenuSubItem",
+          "public": "SystemSidebarMenuSubItem"
+        },
+        {
+          "source": "SidebarMenuSubButton",
+          "public": "SystemSidebarMenuSubButton"
+        },
+        {
+          "source": "SidebarInput",
+          "public": "SystemSidebarInput"
+        }
+      ]
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "job": "Mobile or edge-based contextual navigation and tasks",
+      "category": "Overlay",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/drawer",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "drawer"
+        ]
+      },
+      "states": [
+        "closed",
+        "open",
+        "dragging",
+        "dismissed"
+      ],
+      "exports": [
+        {
+          "source": "Drawer",
+          "public": "SystemDrawer"
+        },
+        {
+          "source": "DrawerClose",
+          "public": "SystemDrawerClose"
+        },
+        {
+          "source": "DrawerContent",
+          "public": "SystemDrawerContent",
+          "class": "system-popup",
+          "dataAttributes": false
+        },
+        {
+          "source": "DrawerDescription",
+          "public": "SystemDrawerDescription"
+        },
+        {
+          "source": "DrawerFooter",
+          "public": "SystemDrawerFooter"
+        },
+        {
+          "source": "DrawerHeader",
+          "public": "SystemDrawerHeader"
+        },
+        {
+          "source": "DrawerTitle",
+          "public": "SystemDrawerTitle"
+        },
+        {
+          "source": "DrawerTrigger",
+          "public": "SystemDrawerTrigger"
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "job": "General progress indication",
+      "category": "Feedback",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/progress",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "progress"
+        ]
+      },
+      "states": [
+        "indeterminate",
+        "partial",
+        "complete"
+      ],
+      "exports": [
+        {
+          "source": "Progress",
+          "public": "SystemProgress",
+          "class": "system-feedback"
+        }
+      ]
+    },
+    {
+      "id": "form-control",
+      "name": "Form control",
+      "job": "Default labelled application field",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/form-control/SystemFormControl.vue",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "default",
+        "focus",
+        "disabled",
+        "invalid",
+        "readonly"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemFormControl",
+          "class": "system-field",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/form-control",
+      "projectSource": "src/components/desyium/form-control"
+    },
+    {
+      "id": "record-form",
+      "name": "Record Form",
+      "job": "Build a whole form from its fields, by the form standard.",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/record-form/SystemRecordForm.vue",
+      "bundledSource": "assets/components/record-form",
+      "projectSource": "src/components/desyium/record-form",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button",
+          "dialog",
+          "select"
+        ],
+        "packages": [
+          "vee-validate"
+        ]
+      },
+      "states": [
+        "creating",
+        "editing",
+        "checking",
+        "invalid",
+        "saving",
+        "failed",
+        "unsaved",
+        "removing"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemRecordForm",
+          "class": "system-record-form"
+        }
+      ]
+    },
+    {
+      "id": "radio-group",
+      "name": "Radio Group",
+      "job": "Choose exactly one option from a visible small set",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/radio-group/SystemRadioGroup.vue",
+      "bundledSource": "assets/components/radio-group",
+      "projectSource": "src/components/desyium/radio-group",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "unselected",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemRadioGroup",
+          "class": "system-radio-group"
+        }
+      ]
+    },
+    {
+      "id": "text-input",
+      "name": "Text input",
+      "job": "Operational single-line text entry",
+      "category": "Forms",
+      "provider": "shadcn-vue",
+      "source": "@/components/desyium/text-input/SystemTextInput.vue",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "input"
+        ]
+      },
+      "states": [
+        "default",
+        "focus",
+        "disabled",
+        "invalid",
+        "readonly"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemInput",
+          "class": "system-input",
+          "name": "input"
+        }
+      ],
+      "bundledSource": "assets/components/text-input",
+      "projectSource": "src/components/desyium/text-input"
+    },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "job": "Operational multi-line text entry",
+      "category": "Forms",
+      "provider": "shadcn-vue",
+      "source": "@/components/desyium/textarea/SystemTextarea.vue",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "textarea"
+        ]
+      },
+      "states": [
+        "default",
+        "focus",
+        "disabled",
+        "invalid",
+        "readonly"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemTextarea",
+          "class": "system-textarea"
+        }
+      ],
+      "bundledSource": "assets/components/textarea",
+      "projectSource": "src/components/desyium/textarea"
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "job": "Operational option selection",
+      "category": "Forms",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/select",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "select"
+        ]
+      },
+      "states": [
+        "closed",
+        "open",
+        "selected",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "Select",
+          "public": "SystemSelect",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectTrigger",
+          "public": "SystemSelectTrigger",
+          "class": "system-select-trigger",
+          "name": "select-trigger"
+        },
+        {
+          "source": "SelectValue",
+          "public": "SystemSelectValue",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectContent",
+          "public": "SystemSelectContent",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectGroup",
+          "public": "SystemSelectGroup",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectItem",
+          "public": "SystemSelectItem",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectItemText",
+          "public": "SystemSelectItemText",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectLabel",
+          "public": "SystemSelectLabel",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectSeparator",
+          "public": "SystemSelectSeparator",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectScrollDownButton",
+          "public": "SystemSelectScrollDownButton",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "SelectScrollUpButton",
+          "public": "SystemSelectScrollUpButton",
+          "adapter": "passthrough"
+        }
+      ]
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "job": "Operational boolean or multiple selection",
+      "category": "Forms",
+      "provider": "shadcn-vue",
+      "source": "@/components/desyium/checkbox/SystemCheckbox.vue",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "checkbox"
+        ]
+      },
+      "states": [
+        "unchecked",
+        "checked",
+        "indeterminate",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemCheckbox",
+          "class": "system-checkbox"
+        }
+      ],
+      "bundledSource": "assets/components/checkbox",
+      "projectSource": "src/components/desyium/checkbox"
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "job": "Search and choose one operational value",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/combobox/SystemCombobox.vue",
+      "bundledSource": "assets/components/combobox",
+      "projectSource": "src/components/desyium/combobox",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button",
+          "command",
+          "popover"
+        ]
+      },
+      "states": [
+        "empty",
+        "searching",
+        "results",
+        "selected",
+        "empty-results",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemCombobox",
+          "class": "system-combobox"
+        }
+      ]
+    },
+    {
+      "id": "barcode-scanner",
+      "name": "Barcode scanner",
+      "job": "Scan one retail or custom barcode through a guided live camera, device controls, fast decoding, and still-frame recovery",
+      "category": "Overlay",
+      "provider": "project",
+      "source": "@/components/desyium/barcode-scanner/SystemBarcodeScanner.vue",
+      "bundledSource": "assets/components/barcode-scanner",
+      "projectSource": "src/components/desyium/barcode-scanner",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button",
+          "dialog"
+        ],
+        "packages": [
+          "zxing-wasm"
+        ]
+      },
+      "states": [
+        "idle",
+        "starting",
+        "scanning",
+        "guidance",
+        "best-frame",
+        "checking-frame",
+        "decoded",
+        "permission-denied",
+        "error"
+      ],
+      "capabilities": [
+        "native-barcode-detection",
+        "wasm-decoder-fallback",
+        "best-frame-retention",
+        "frame-quality-guidance",
+        "fast-live-decoding",
+        "strong-still-frame-decoding",
+        "continuous-camera-focus",
+        "optional-camera-torch",
+        "user-controlled-camera-zoom",
+        "audible-and-haptic-confirmation"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemBarcodeScanner",
+          "class": "system-barcode-scanner"
+        }
+      ]
+    },
+    {
+      "id": "multi-select",
+      "name": "Multi-select",
+      "job": "Search and choose several operational values",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/multi-select/SystemMultiSelect.vue",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button",
+          "command",
+          "popover"
+        ]
+      },
+      "states": [
+        "empty",
+        "searching",
+        "results",
+        "selected",
+        "empty-results",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemMultiSelect",
+          "class": "system-field",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/multi-select",
+      "projectSource": "src/components/desyium/multi-select"
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "job": "Binary operational setting",
+      "category": "Forms",
+      "provider": "shadcn-vue",
+      "source": "@/components/desyium/switch/SystemSwitch.vue",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "switch"
+        ]
+      },
+      "states": [
+        "off",
+        "on",
+        "focus",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemSwitch",
+          "class": "system-switch"
+        }
+      ],
+      "bundledSource": "assets/components/switch",
+      "projectSource": "src/components/desyium/switch"
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "job": "Choose an approximate bounded numeric value",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/slider/SystemSlider.vue",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "slider"
+        ]
+      },
+      "states": [
+        "minimum",
+        "intermediate",
+        "maximum",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemSlider",
+          "class": "system-field",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/slider",
+      "projectSource": "src/components/desyium/slider"
+    },
+    {
+      "id": "rating",
+      "name": "Rating",
+      "job": "Record or display a bounded ordinal rating",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/rating/SystemRating.vue",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "empty",
+        "partial",
+        "complete",
+        "focus",
+        "disabled",
+        "readonly"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemRating",
+          "class": "system-field",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/rating",
+      "projectSource": "src/components/desyium/rating"
+    },
+    {
+      "id": "date-picker",
+      "name": "Date picker",
+      "job": "Choose one operational date through a complete accessible trigger, popover, calendar, and clear flow",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/date-picker/SystemDatePicker.vue",
+      "bundledSource": "assets/components/date-picker",
+      "projectSource": "src/components/desyium/date-picker",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button",
+          "calendar",
+          "popover"
+        ]
+      },
+      "states": [
+        "empty",
+        "selected",
+        "open",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemDatePicker",
+          "class": "system-date-picker"
+        }
+      ]
+    },
+    {
+      "id": "date-range-picker",
+      "name": "Date range picker",
+      "job": "Choose one operational start and end date range",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/date-range-picker/SystemDateRangePicker.vue",
+      "bundledSource": "assets/components/date-range-picker",
+      "projectSource": "src/components/desyium/date-range-picker",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button",
+          "popover",
+          "range-calendar"
+        ]
+      },
+      "states": [
+        "empty",
+        "start-selected",
+        "range-selected",
+        "open",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemDateRangePicker",
+          "class": "system-date-range-picker"
+        }
+      ]
+    },
+    {
+      "id": "date-time-picker",
+      "name": "Date-time picker",
+      "job": "Choose one operational date and time",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/date-time-picker/SystemDateTimePicker.vue",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "empty",
+        "selected",
+        "open",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemDateTimePicker",
+          "class": "system-field",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/date-time-picker",
+      "projectSource": "src/components/desyium/date-time-picker"
+    },
+    {
+      "id": "month-picker",
+      "name": "Month picker",
+      "job": "Choose one operational calendar month",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/month-picker/SystemMonthPicker.vue",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "empty",
+        "selected",
+        "open",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemMonthPicker",
+          "class": "system-field",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/month-picker",
+      "projectSource": "src/components/desyium/month-picker"
+    },
+    {
+      "id": "time-picker",
+      "name": "Time picker",
+      "job": "Choose one operational time value",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/time-picker/SystemTimePicker.vue",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "empty",
+        "selected",
+        "open",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemTimePicker",
+          "class": "system-field",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/time-picker",
+      "projectSource": "src/components/desyium/time-picker"
+    },
+    {
+      "id": "document-reader",
+      "name": "Document Reader",
+      "job": "Read a document into the form it is for.",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/document-reader/SystemDocumentReader.vue",
+      "bundledSource": "assets/components/document-reader",
+      "projectSource": "src/components/desyium/document-reader",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "button"
+        ]
+      },
+      "states": [
+        "choosing",
+        "uploading",
+        "reading",
+        "matching",
+        "already-filed",
+        "which-form",
+        "checking",
+        "by-hand",
+        "saved"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemDocumentReader",
+          "class": "system-document-reader"
+        }
+      ]
+    },
+    {
+      "id": "file-uploader",
+      "name": "File uploader",
+      "job": "File selection and upload flow",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/file-uploader/SystemFileUploader.vue",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "empty",
+        "uploading",
+        "uploaded",
+        "error",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemFileUploader",
+          "class": "system-field",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/file-uploader",
+      "projectSource": "src/components/desyium/file-uploader"
+    },
+    {
+      "id": "list-view",
+      "name": "List view",
+      "job": "Operational records, selection, and row actions",
+      "category": "Operational data",
+      "provider": "project",
+      "source": "@/components/desyium/list-view/SystemListView.vue",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "table"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "populated",
+        "selected",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemListView",
+          "class": "frappe-data-surface",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/list-view",
+      "projectSource": "src/components/desyium/list-view"
+    },
+    {
+      "id": "tree",
+      "name": "Tree",
+      "job": "Operational hierarchy",
+      "category": "Operational data",
+      "provider": "project",
+      "source": "@/components/desyium/tree/SystemTree.vue",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "loading",
+        "empty",
+        "collapsed",
+        "expanded",
+        "selected",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemTree",
+          "class": "frappe-tree-surface",
+          "providerClass": "provider-adapter"
+        }
+      ],
+      "bundledSource": "assets/components/tree",
+      "projectSource": "src/components/desyium/tree"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "job": "Accessible date selection and compact operational calendar surface",
+      "category": "Operational data",
+      "provider": "shadcn-vue",
+      "source": "@/components/desyium/calendar/SystemCalendar.vue",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "calendar"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "populated",
+        "selected",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemCalendar",
+          "class": "system-calendar"
+        }
+      ],
+      "bundledSource": "assets/components/calendar",
+      "projectSource": "src/components/desyium/calendar"
+    },
+    {
+      "id": "flow",
+      "name": "Flow canvas",
+      "job": "Node graphs and workflow diagrams",
+      "category": "Specialist",
+      "provider": "specialist",
+      "source": "@vue-flow/core",
+      "install": {
+        "type": "npm",
+        "packages": [
+          "@vue-flow/core"
+        ]
+      },
+      "styles": [
+        "@vue-flow/core/dist/style.css",
+        "@vue-flow/core/dist/theme-default.css"
+      ],
+      "states": [
+        "empty",
+        "populated",
+        "selected",
+        "connecting",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "VueFlow",
+          "public": "SystemFlow",
+          "class": "system-flow",
+          "providerClass": "specialist-adapter"
+        }
+      ]
+    },
+    {
+      "id": "chart",
+      "name": "Chart",
+      "job": "Accessible, configurable data visualization",
+      "category": "Specialist",
+      "provider": "specialist",
+      "source": "vue-echarts",
+      "install": {
+        "type": "npm",
+        "packages": [
+          "echarts",
+          "vue-echarts"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "populated",
+        "selected",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemChart",
+          "class": "system-chart",
+          "providerClass": "specialist-adapter"
+        }
+      ]
+    },
+    {
+      "id": "rich-text-editor",
+      "name": "Rich text editor",
+      "job": "Author controlled structured rich content",
+      "category": "Specialist",
+      "provider": "specialist",
+      "source": "@/components/desyium/rich-text-editor/SystemRichTextEditor.vue",
+      "install": {
+        "type": "npm",
+        "packages": [
+          "@tiptap/vue-3",
+          "@tiptap/starter-kit"
+        ]
+      },
+      "states": [
+        "empty",
+        "editing",
+        "readonly",
+        "invalid",
+        "saving",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemRichTextEditor",
+          "class": "system-rich-text-editor"
+        }
+      ],
+      "bundledSource": "assets/components/rich-text-editor",
+      "projectSource": "src/components/desyium/rich-text-editor"
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "job": "Structured operational rows and ledger data",
+      "category": "Operational data",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/table",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "table"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "populated",
+        "selected",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "Table",
+          "public": "SystemTable",
+          "class": "system-table"
+        },
+        {
+          "source": "TableHeader",
+          "public": "SystemTableHeader",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "TableBody",
+          "public": "SystemTableBody",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "TableFooter",
+          "public": "SystemTableFooter",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "TableHead",
+          "public": "SystemTableHead",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "TableRow",
+          "public": "SystemTableRow",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "TableCell",
+          "public": "SystemTableCell",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "TableCaption",
+          "public": "SystemTableCaption",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "TableEmpty",
+          "public": "SystemTableEmpty",
+          "adapter": "passthrough"
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "name": "Command",
+      "job": "Searchable command and combobox option list",
+      "category": "Forms",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/command",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "command"
+        ]
+      },
+      "states": [
+        "empty",
+        "searching",
+        "results",
+        "selected",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "Command",
+          "public": "SystemCommand",
+          "class": "system-command"
+        },
+        {
+          "source": "CommandDialog",
+          "public": "SystemCommandDialog",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "CommandInput",
+          "public": "SystemCommandInput",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "CommandList",
+          "public": "SystemCommandList",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "CommandEmpty",
+          "public": "SystemCommandEmpty",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "CommandGroup",
+          "public": "SystemCommandGroup",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "CommandItem",
+          "public": "SystemCommandItem",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "CommandSeparator",
+          "public": "SystemCommandSeparator",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "CommandShortcut",
+          "public": "SystemCommandShortcut",
+          "adapter": "passthrough"
+        }
+      ]
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "job": "Anchored contextual panel",
+      "category": "Overlay",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/popover",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "popover"
+        ]
+      },
+      "states": [
+        "closed",
+        "open",
+        "positioned",
+        "dismissed"
+      ],
+      "exports": [
+        {
+          "source": "Popover",
+          "public": "SystemPopover",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "PopoverTrigger",
+          "public": "SystemPopoverTrigger",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "PopoverContent",
+          "public": "SystemPopoverContent",
+          "class": "system-popup",
+          "name": "popover-content"
+        }
+      ]
+    },
+    {
+      "id": "dropdown-menu",
+      "name": "Dropdown menu",
+      "job": "Compact grouped actions or options",
+      "category": "Overlay",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/dropdown-menu",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "dropdown-menu"
+        ]
+      },
+      "states": [
+        "closed",
+        "open",
+        "checked",
+        "selected",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "DropdownMenu",
+          "public": "SystemDropdownMenu",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuTrigger",
+          "public": "SystemDropdownMenuTrigger",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuContent",
+          "public": "SystemDropdownMenuContent",
+          "class": "system-popup",
+          "name": "dropdown-menu-content",
+          "dataAttributes": false
+        },
+        {
+          "source": "DropdownMenuItem",
+          "public": "SystemDropdownMenuItem",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuLabel",
+          "public": "SystemDropdownMenuLabel",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuSeparator",
+          "public": "SystemDropdownMenuSeparator",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuCheckboxItem",
+          "public": "SystemDropdownMenuCheckboxItem",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuRadioGroup",
+          "public": "SystemDropdownMenuRadioGroup",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuRadioItem",
+          "public": "SystemDropdownMenuRadioItem",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuShortcut",
+          "public": "SystemDropdownMenuShortcut",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuGroup",
+          "public": "SystemDropdownMenuGroup",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuSub",
+          "public": "SystemDropdownMenuSub",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuSubTrigger",
+          "public": "SystemDropdownMenuSubTrigger",
+          "adapter": "passthrough"
+        },
+        {
+          "source": "DropdownMenuSubContent",
+          "public": "SystemDropdownMenuSubContent",
+          "adapter": "passthrough"
+        }
+      ]
+    },
+    {
+      "id": "scroll-area",
+      "name": "Scroll area",
+      "job": "Contained overflow for menus, ledgers, and dense panels",
+      "category": "Data display",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/scroll-area",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "scroll-area"
+        ]
+      },
+      "states": [
+        "idle",
+        "scrolling",
+        "overflowing"
+      ],
+      "exports": [
+        {
+          "source": "ScrollArea",
+          "public": "SystemScrollArea",
+          "class": "system-scroll-area"
+        },
+        {
+          "source": "ScrollBar",
+          "public": "SystemScrollBar",
+          "adapter": "passthrough"
+        }
+      ]
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "job": "Separate grouped controls or content regions",
+      "category": "Data display",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/separator",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "separator"
+        ]
+      },
+      "states": [
+        "horizontal",
+        "vertical",
+        "decorative"
+      ],
+      "exports": [
+        {
+          "source": "Separator",
+          "public": "SystemSeparator",
+          "class": "system-separator"
+        }
+      ]
+    },
+    {
+      "id": "number-field",
+      "name": "Number Field",
+      "job": "Enter an exact number, with increment and decrement controls whose step comes from the quantity being measured.",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/number-field/SystemNumberField.vue",
+      "bundledSource": "assets/components/number-field",
+      "projectSource": "src/components/desyium/number-field",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "default",
+        "focus",
+        "at-minimum",
+        "at-maximum",
+        "disabled",
+        "readonly",
+        "invalid",
+        "empty"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemNumberField",
+          "class": "system-number-field"
+        }
+      ]
+    },
+    {
+      "id": "quantity-field",
+      "name": "Quantity Field",
+      "job": "Enter a measured amount together with the unit it is measured in, so the number cannot be read against the wrong scale.",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/quantity-field/SystemQuantityField.vue",
+      "bundledSource": "assets/components/quantity-field",
+      "projectSource": "src/components/desyium/quantity-field",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "default",
+        "focus",
+        "unit-ambiguous",
+        "at-minimum",
+        "at-maximum",
+        "converted",
+        "disabled",
+        "invalid"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemQuantityField",
+          "class": "system-quantity-field"
+        }
+      ]
+    },
+    {
+      "id": "search-field",
+      "name": "Search Field",
+      "job": "Narrow a visible set by typing, with the current query always visible and reversible.",
+      "category": "Forms",
+      "provider": "project",
+      "source": "@/components/desyium/search-field/SystemSearchField.vue",
+      "bundledSource": "assets/components/search-field",
+      "projectSource": "src/components/desyium/search-field",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "empty",
+        "typing",
+        "debouncing",
+        "results",
+        "no-results",
+        "cleared",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemSearchField",
+          "class": "system-search-field"
+        }
+      ]
+    },
+    {
+      "id": "filter-bar",
+      "name": "Filter Bar",
+      "job": "Narrow a record set by named criteria, showing every active criterion and how to remove it.",
+      "category": "Operational data",
+      "provider": "project",
+      "source": "@/components/desyium/filter-bar/SystemFilterBar.vue",
+      "bundledSource": "assets/components/filter-bar",
+      "projectSource": "src/components/desyium/filter-bar",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "none-active",
+        "one-active",
+        "many-active",
+        "conflicting",
+        "no-results",
+        "loading",
+        "cleared"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemFilterBar",
+          "class": "system-filter-bar"
+        }
+      ]
+    },
+    {
+      "id": "sort-control",
+      "name": "Sort Control",
+      "job": "Order a record set by a named field, showing which field and which direction are active.",
+      "category": "Operational data",
+      "provider": "project",
+      "source": "@/components/desyium/sort-control/SystemSortControl.vue",
+      "bundledSource": "assets/components/sort-control",
+      "projectSource": "src/components/desyium/sort-control",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "unsorted",
+        "ascending",
+        "descending",
+        "multi-field",
+        "disabled"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemSortControl",
+          "class": "system-sort-control"
+        }
+      ]
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty State",
+      "job": "Say why there is nothing here and what would put something here.",
+      "category": "Feedback",
+      "provider": "project",
+      "source": "@/components/desyium/empty-state/SystemEmptyState.vue",
+      "bundledSource": "assets/components/empty-state",
+      "projectSource": "src/components/desyium/empty-state",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "never-populated",
+        "filtered-to-nothing",
+        "search-found-nothing",
+        "permission-denied",
+        "failed-to-load"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemEmptyState",
+          "class": "system-empty-state"
+        }
+      ]
+    },
+    {
+      "id": "error-state",
+      "name": "Error State",
+      "job": "Say what failed, whether it can be retried, and what is safe to do next.",
+      "category": "Feedback",
+      "provider": "project",
+      "source": "@/components/desyium/error-state/SystemErrorState.vue",
+      "bundledSource": "assets/components/error-state",
+      "projectSource": "src/components/desyium/error-state",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "transient",
+        "permanent",
+        "permission",
+        "offline",
+        "partial-success"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemErrorState",
+          "class": "system-error-state"
+        }
+      ]
+    },
+    {
+      "id": "confirm-destructive",
+      "name": "Confirm Destructive",
+      "job": "Make an irreversible action require a deliberate second act that names what will be lost.",
+      "category": "Overlay",
+      "provider": "project",
+      "source": "@/components/desyium/confirm-destructive/SystemConfirmDestructive.vue",
+      "bundledSource": "assets/components/confirm-destructive",
+      "projectSource": "src/components/desyium/confirm-destructive",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "dialog"
+        ]
+      },
+      "states": [
+        "idle",
+        "naming-consequence",
+        "awaiting-confirmation",
+        "in-flight",
+        "failed",
+        "succeeded"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemConfirmDestructive",
+          "class": "system-confirm-destructive"
+        }
+      ]
+    },
+    {
+      "id": "scheduler",
+      "name": "Scheduler",
+      "job": "Place repeating and one-off work on a timeline, showing collisions and gaps.",
+      "category": "Operational data",
+      "provider": "project",
+      "source": "@/components/desyium/scheduler/SystemScheduler.vue",
+      "bundledSource": "assets/components/scheduler",
+      "projectSource": "src/components/desyium/scheduler",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "empty",
+        "loading",
+        "populated",
+        "collision",
+        "dragging",
+        "out-of-range",
+        "readonly"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemScheduler",
+          "class": "system-scheduler"
+        }
+      ]
+    },
+    {
+      "id": "assignment-list",
+      "name": "Assignment List",
+      "job": "Show one person what they are responsible for, in the order it must happen, with somewhere to report a problem.",
+      "category": "Operational data",
+      "provider": "project",
+      "source": "@/components/desyium/assignment-list/SystemAssignmentList.vue",
+      "bundledSource": "assets/components/assignment-list",
+      "projectSource": "src/components/desyium/assignment-list",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "empty",
+        "ordered",
+        "in-progress",
+        "blocked",
+        "complete",
+        "printable"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemAssignmentList",
+          "class": "system-assignment-list"
+        }
+      ]
+    },
+    {
+      "id": "metric",
+      "name": "Metric",
+      "job": "Display a business-rule output whose movement means something, stating which direction is good so the reading cannot be interpreted backwards.",
+      "category": "Data display",
+      "provider": "project",
+      "source": "@/components/desyium/metric/SystemMetric.vue",
+      "bundledSource": "assets/components/metric",
+      "projectSource": "src/components/desyium/metric",
+      "install": {
+        "type": "none"
+      },
+      "states": [
+        "no-basis",
+        "flat",
+        "improving",
+        "worsening",
+        "neutral-movement"
+      ],
+      "exports": [
+        {
+          "source": "default",
+          "public": "SystemMetric",
+          "class": "system-metric"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "job": "Communicate important contextual status or guidance",
+      "category": "Feedback",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/alert",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "alert"
+        ]
+      },
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "exports": [
+        {
+          "source": "Alert",
+          "public": "SystemAlert",
+          "class": "system-alert"
+        },
+        {
+          "source": "AlertTitle",
+          "public": "SystemAlertTitle"
+        },
+        {
+          "source": "AlertDescription",
+          "public": "SystemAlertDescription"
+        }
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "job": "Reserve content shape during predictable loading",
+      "category": "Feedback",
+      "provider": "shadcn-vue",
+      "source": "@/components/ui/skeleton",
+      "install": {
+        "type": "shadcn",
+        "items": [
+          "skeleton"
+        ]
+      },
+      "states": [
+        "loading",
+        "resolved"
+      ],
+      "exports": [
+        {
+          "source": "Skeleton",
+          "public": "SystemSkeleton",
+          "class": "system-skeleton"
+        }
+      ]
+    }
+  ],
+  "providerHistory": [
+    {
+      "id": "frappe-ui",
+      "removed": "2026-10-07",
+      "because": "frappe-ui 1.0.0 peer-requires tailwindcss >=3.4.2 <4 and the projects are on 4, with no Tailwind 4 release published. Its operational components were the best available and its principles are kept in the shadcn and reka rebuilds: a slider states its value as a number and offers exact entry beside it, a records list never appears without saying which of its empty or failed situations it is in, a rating states its value in words, a file uploader states its limits before a file is chosen and shows progress per file, a tree states a branch's child count before it is opened. Re-adding it needs a Tailwind 4 release, not a --legacy-peer-deps install, which would put Tailwind 3 utilities in a Tailwind 4 project where they may compile to nothing."
+    }
+  ],
+  "componentHistory": [
+    {
+      "id": "operational-button",
+      "removed": "2026-10-07",
+      "successor": "button",
+      "because": "Declared provider project with source frappe-ui, a provider this catalogue records as removed, and no file of its own; the app preset generated an import nothing installed. button already owns the job."
+    },
+    {
+      "id": "operational-progress",
+      "removed": "2026-10-07",
+      "successor": "progress",
+      "because": "Same defect as operational-button; progress already owns the job."
+    }
+  ]
+}

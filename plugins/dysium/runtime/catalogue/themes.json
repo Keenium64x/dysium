@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "quiet-authority",
+      "name": "Quiet Authority",
+      "status": "reference",
+      "category": "Luxury corporate",
+      "purpose": "Convey disciplined confidence, permanence, discretion, and premium restraint.",
+      "keywords": ["luxury", "corporate", "editorial", "restrained", "architectural"],
+      "identity": {
+        "desiredPerception": ["established", "precise", "calm", "high-value"],
+        "personality": ["authoritative", "measured", "cultivated"],
+        "tensions": ["heritage and modernity", "warmth and discipline"],
+        "antiValues": ["loud status signalling", "generic black-and-gold styling", "visual clutter"]
+      },
+      "brandProfile": {
+        "provenance": "Built-in reference profile that demonstrates the brand-to-theme contract; it is not project truth.",
+        "meaning": "Help high-consequence professional teams make careful decisions with confidence.",
+        "audience": "Leaders and specialists who value discretion, evidence, and long-term trust.",
+        "positioning": "A measured professional authority that makes complexity feel controlled without becoming cold.",
+        "promise": "Important decisions are met with clarity, restraint, and credible proof.",
+        "values": ["discernment", "durability", "clarity"],
+        "recognitionCues": ["long architectural axes", "quiet editorial hierarchy", "restrained warm material accents"],
+        "messagingHierarchy": ["State the important decision", "Explain the disciplined approach", "Provide evidence", "Offer one clear next step"],
+        "interpretations": [
+          { "source": "The audience values discretion and evidence", "meaning": "Confidence should be earned rather than announced", "implication": "Quiet hierarchy with concentrated proof", "owner": "composition", "expression": "Large negative space, compact proof bands, one restrained focal accent", "proof": "Hero-to-proof handoff", "confidence": "confirmed" }
+        ]
+      },
+      "tokens": {
+        "--font-family-a": "\"Cormorant Garamond\", Georgia, serif",
+        "--font-family-b": "Inter, system-ui, sans-serif",
+        "--font-family-c": "\"Cormorant Garamond\", Georgia, serif",
+        "--theme-canvas": "#f2efe8",
+        "--theme-surface": "#e7e1d5",
+        "--theme-surface-raised": "#fbf8f1",
+        "--theme-field": "#fbf8f1",
+        "--theme-popup": "#fffdf8",
+        "--theme-text": "#19211f",
+        "--theme-text-muted": "#68706b",
+        "--theme-primary": "#183f37",
+        "--theme-primary-foreground": "#fffdf8",
+        "--theme-secondary": "#a47a3b",
+        "--theme-secondary-foreground": "#171b1a",
+        "--theme-accent": "#b38b4d",
+        "--theme-accent-soft": "#e7d9bf",
+        "--theme-border": "#c9c0af",
+        "--component-radius-button": "var(--radius-1)",
+        "--component-radius-field": "var(--radius-1)",
+        "--component-radius-card": "var(--radius-2)",
+        "--component-radius-block": "var(--radius-2)"
+      },
+      "composition": {
+        "hierarchy": "Typography and negative space lead; geometry supports; material detail remains tertiary.",
+        "negativeSpace": "Use large quiet territories around claims and proof. Do not fill every grid cell.",
+        "geometry": "Architectural frames, fine rules, long axes, and deliberate asymmetry.",
+        "density": "Spacious marketing surfaces and compact, ordered operational surfaces.",
+        "lighting": "One warm directional origin with restrained falloff; never multiple competing glows."
+      },
+      "componentTreatment": {
+        "buttons": "Compact silhouettes, clear hierarchy, minimal elevation, decisive labels.",
+        "forms": "Quiet fields, persistent labels, high-clarity focus and validation states.",
+        "cards": "Use borders, spacing, and material contrast before shadow.",
+        "presets": {
+          "primary-action": { "component": "button", "treatment": "primary", "effect": "glow-focus" },
+          "secondary-action": { "component": "button", "treatment": "secondary", "effect": "icon-shift" },
+          "quiet-action": { "component": "button", "treatment": "quiet", "effect": "none" },
+          "destructive-action": { "component": "button", "treatment": "destructive", "effect": "press" },
+          "operational-action": { "component": "button", "treatment": "default", "effect": "none" },
+          "field": { "component": "form-control", "treatment": "default", "effect": "none" }
+        }
+      },
+      "primitiveTreatment": {
+        "preferred": ["tonal-radial", "concentric-rings", "grain", "vignette-field"],
+        "layerBudget": 3,
+        "rule": "Use one structural family and one restrained material or lighting layer around a shared origin."
+      },
+      "blockTreatment": {
+        "signature": ["hero-split", "proof-band", "editorial-feature"],
+        "rhythm": "Alternate expansive claim blocks with concise evidence and action blocks."
+      },
+      "recipeTreatment": {
+        "preferred": ["quiet-cinematic-focus", "precision-frame", "editorial-horizon"],
+        "byBlockRole": {
+          "opening": "quiet-cinematic-focus",
+          "evidence": "precision-frame",
+          "editorial": "editorial-horizon",
+          "conversion": "precision-frame"
+        },
+        "avoid": ["radiant-orbit"],
+        "rule": "Prefer quiet focal light, framing, and material depth; technical orbit language requires a real technology subject."
+      },
+      "motion": {
+        "character": "Measured reveal and optical settling; no playful bounce.",
+        "reduced": "Preserve hierarchy and final material state without transitional movement."
+      },
+      "voice": {
+        "tone": ["precise", "assured", "unhurried"],
+        "avoid": ["empty superlatives", "excessive urgency", "fashionable jargon"]
+      },
+      "responsive": "Preserve hierarchy and quiet space; simplify frames and reduce primitive layers before compressing typography.",
+      "prohibitions": [
+        "Do not equate luxury with black backgrounds and gold gradients alone.",
+        "Do not use multiple unrelated decorative motifs.",
+        "Do not soften operational clarity for atmosphere."
+      ]
+    },
+    {
+      "id": "moonlit-arena",
+      "name": "Moonlit Arena",
+      "status": "reference",
+      "category": "Equestrian operations",
+      "purpose": "Join equestrian heritage, calm nighttime atmosphere, and trustworthy operational clarity.",
+      "keywords": ["equestrian", "heritage", "operational", "warm", "moonlit"],
+      "identity": {
+        "desiredPerception": ["capable", "grounded", "careful", "premium"],
+        "personality": ["warm", "disciplined", "tactile"],
+        "tensions": ["arena atmosphere and workbench clarity", "heritage and live data"],
+        "antiValues": ["rustic cliché", "sports-tech neon", "decorative horse imagery without purpose"]
+      },
+      "brandProfile": {
+        "provenance": "Built-in reference profile demonstrating an operational equestrian brand; it is not project truth.",
+        "meaning": "Make care, training, events, and yard operations dependable without losing the culture of the stable.",
+        "audience": "Yard owners, riders, grooms, coaches, and administrators coordinating real animals and real work.",
+        "positioning": "A grounded equestrian operations partner joining heritage knowledge with live operational clarity.",
+        "promise": "The right person can see the right responsibility, status, and next action at the right time.",
+        "values": ["care", "responsibility", "craft"],
+        "recognitionCues": ["cool nocturnal fields", "warm parchment focal surfaces", "brass action accents", "rounded rail geometry"],
+        "messagingHierarchy": ["Name the animal or operational state", "Show responsibility and timing", "Surface evidence", "Make the next action explicit"],
+        "interpretations": [
+          { "source": "Work continues from arena to office and often into evening", "meaning": "Atmosphere may be nocturnal but controls must remain unambiguous", "implication": "Dark ambient canvas with high-clarity focal surfaces", "owner": "tokens", "expression": "Deep blue-green canvas, parchment popup surfaces, brass emphasis", "proof": "Operational component specimens", "confidence": "confirmed" }
+        ]
+      },
+      "tokens": {
+        "--font-family-a": "Fraunces, Georgia, serif",
+        "--font-family-b": "Inter, system-ui, sans-serif",
+        "--font-family-c": "Fraunces, Georgia, serif",
+        "--theme-canvas": "#071315",
+        "--theme-surface": "#102326",
+        "--theme-surface-raised": "#183034",
+        "--theme-field": "#11282a",
+        "--theme-popup": "#f0e3ca",
+        "--theme-text": "#f3ead9",
+        "--theme-text-muted": "#9eb3aa",
+        "--theme-primary": "#d5ad67",
+        "--theme-primary-foreground": "#13201e",
+        "--theme-secondary": "#4e7568",
+        "--theme-secondary-foreground": "#f8f0df",
+        "--theme-accent": "#e1bc78",
+        "--theme-accent-soft": "#3b3426",
+        "--theme-border": "#345054",
+        "--component-radius-button": "var(--radius-2)",
+        "--component-radius-field": "var(--radius-2)",
+        "--component-radius-card": "var(--radius-3)",
+        "--component-radius-block": "var(--radius-4)"
+      },
+      "composition": {
+        "hierarchy": "Operational information leads in applications; editorial typography leads in storytelling surfaces.",
+        "negativeSpace": "Give important animal, event, and financial states visible territory without losing working density.",
+        "geometry": "Rounded tack-inspired frames, fine rails, and broad arena-like fields.",
+        "density": "Comfortable reading with dense tables and forms only where work requires them.",
+        "lighting": "Cool ambient fields with one warm brass focal accent."
+      },
+      "componentTreatment": {
+        "buttons": "Clear pine primary actions, parchment secondary actions, brass reserved for emphasis.",
+        "forms": "Frappe UI behavior remains intact; semantic states always outrank atmosphere.",
+        "cards": "Warm raised surfaces, restrained borders, and status-forward content.",
+        "presets": {
+          "primary-action": { "component": "button", "treatment": "primary", "effect": "press" },
+          "secondary-action": { "component": "button", "treatment": "secondary", "effect": "icon-shift" },
+          "quiet-action": { "component": "button", "treatment": "quiet", "effect": "none" },
+          "destructive-action": { "component": "button", "treatment": "destructive", "effect": "press" },
+          "operational-action": { "component": "button", "treatment": "default", "effect": "none" },
+          "field": { "component": "form-control", "treatment": "default", "effect": "none" }
+        }
+      },
+      "primitiveTreatment": {
+        "preferred": ["horizon-field", "perspective-grid", "edge-light", "grain"],
+        "layerBudget": 3,
+        "rule": "Compose atmosphere around one arena-like field and one practical focal relationship."
+      },
+      "blockTreatment": {
+        "signature": ["hero-split", "proof-band", "dashboard-overview"],
+        "rhythm": "Move from spacious story to grounded evidence to direct operational action."
+      },
+      "recipeTreatment": {
+        "preferred": ["editorial-horizon", "quiet-cinematic-focus", "precision-frame"],
+        "byBlockRole": {
+          "opening": "editorial-horizon",
+          "evidence": "precision-frame",
+          "editorial": "editorial-horizon",
+          "application": "precision-frame"
+        },
+        "avoid": ["radiant-orbit", "architectural-signal"],
+        "rule": "Use calm arena-like atmosphere around story moments and restrained framing around operational truth."
+      },
+      "motion": {
+        "character": "Slow atmospheric settling with crisp state feedback.",
+        "reduced": "Keep state changes immediate and atmosphere static."
+      },
+      "voice": {
+        "tone": ["knowledgeable", "direct", "caring"],
+        "avoid": ["sentimental horse clichés", "vague premium language", "technical coldness"]
+      },
+      "responsive": "Reduce atmosphere before reducing working clarity; keep status and action order stable.",
+      "prohibitions": [
+        "Do not use brass as a universal status color.",
+        "Do not let atmosphere obscure tables, forms, or alerts.",
+        "Do not introduce unrelated rustic textures."
+      ]
+    },
+    {
+      "id": "civic-ledger", "name": "Civic Ledger", "status": "reference", "category": "Public service editorial", "purpose": "Make complex public information feel legible, accountable, calm, and open to scrutiny.", "keywords": ["civic", "editorial", "public-service", "accessible", "accountable"],
+      "brandProfile": { "provenance": "Built-in reference profile; not project truth.", "meaning": "Make consequential public information understandable and open to scrutiny.", "audience": "Residents, advocates, researchers, and officials comparing decisions and evidence.", "positioning": "An accountable civic publisher that turns institutional records into clear public understanding.", "promise": "You can trace each claim to evidence and understand what happens next.", "values": ["accountability", "fairness", "clarity"], "recognitionCues": ["ledger rules", "editorial source columns", "numbered evidence"], "messagingHierarchy": ["State the decision", "Show the evidence", "Explain the implication", "Offer the public route"], "interpretations": [{ "source": "Public information must withstand scrutiny", "meaning": "Authority comes from visible evidence", "implication": "Claims and sources remain adjacent", "owner": "block", "expression": "Ruled proof records and explicit reference labels", "proof": "Civic evidence composition", "confidence": "confirmed" }] },
+      "identity": { "desiredPerception": ["clear", "fair", "dependable", "open"], "personality": ["plain-spoken", "patient", "rigorous"], "tensions": ["institutional stability and human access", "dense evidence and easy orientation"], "antiValues": ["bureaucratic fog", "campaign theatrics", "decorative authority"] },
+      "tokens": { "--font-family-a": "Source Serif 4, Georgia, serif", "--font-family-b": "Inter, system-ui, sans-serif", "--font-family-c": "ui-monospace, monospace", "--theme-canvas": "#f3f0e7", "--theme-surface": "#e6e0d3", "--theme-surface-raised": "#fffdf7", "--theme-field": "#fffdf7", "--theme-popup": "#ffffff", "--theme-text": "#17242b", "--theme-text-muted": "#5f6d72", "--theme-primary": "#064f61", "--theme-primary-foreground": "#ffffff", "--theme-secondary": "#cf4f32", "--theme-secondary-foreground": "#ffffff", "--theme-accent": "#d88c2f", "--theme-accent-soft": "#f2d9b5", "--theme-border": "#aab6b7", "--component-radius-button": "var(--radius-1)", "--component-radius-field": "var(--radius-1)", "--component-radius-card": "var(--radius-1)", "--component-radius-block": "var(--radius-1)" },
+      "composition": { "hierarchy": "Plain-language orientation leads, followed by evidence, implications, and accessible action.", "negativeSpace": "Reserve quiet margins around decisions while keeping source evidence compact and comparable.", "geometry": "Ledger rules, editorial columns, numbered references, and strong baseline alignment.", "density": "Readable narrative alternates with compact public records and comparison tables.", "lighting": "Flat daylight surfaces; color marks meaning rather than atmosphere." },
+      "componentTreatment": { "buttons": "Direct high-contrast actions with literal labels.", "forms": "Persistent guidance, generous targets, and explicit validation.", "cards": "Use ruled records and headings instead of floating tiles.", "presets": { "primary-action": { "component": "button", "treatment": "primary", "effect": "press" }, "secondary-action": { "component": "button", "treatment": "secondary", "effect": "none" }, "quiet-action": { "component": "button", "treatment": "quiet", "effect": "none" }, "destructive-action": { "component": "button", "treatment": "destructive", "effect": "press" }, "operational-action": { "component": "button", "treatment": "default", "effect": "none" }, "field": { "component": "form-control", "treatment": "default", "effect": "none" } } },
+      "primitiveTreatment": { "preferred": ["solid-field", "parallel-lines", "surface-frame"], "layerBudget": 2, "rule": "Use measured rules and frames only when they clarify evidence, grouping, or continuity." },
+      "blockTreatment": { "signature": ["global-navigation", "proof-band", "how-it-works"], "rhythm": "Orient, explain, substantiate, then offer one plain next step." },
+      "recipeTreatment": { "preferred": ["precision-frame", "editorial-horizon"], "byBlockRole": { "opening": "editorial-horizon", "evidence": "precision-frame", "conversion": "precision-frame" }, "avoid": ["radiant-orbit"], "rule": "Prefer accountable framing and readable horizons over atmospheric spectacle." },
+      "motion": { "character": "Immediate state changes and short directional reveals.", "reduced": "Remove travel while retaining sequence and status." }, "voice": { "tone": ["plain", "specific", "respectful"], "avoid": ["institutional jargon", "false urgency", "patronizing simplification"] }, "responsive": "Preserve source-to-claim proximity, reading order, and touch clarity; collapse columns before condensing evidence.", "prohibitions": ["Do not use authority styling as a substitute for evidence.", "Do not hide required information in optional disclosure.", "Do not encode status through color alone."]
+    },
+    {
+      "id": "kinetic-signal", "name": "Kinetic Signal", "status": "reference", "category": "Optimistic technical product", "purpose": "Express an energetic product that makes complex work feel fast, understandable, and confidently controlled.", "keywords": ["product", "technical", "kinetic", "optimistic", "precise"],
+      "brandProfile": { "provenance": "Built-in reference profile; not project truth.", "meaning": "Help product teams turn complex technical work into visible forward motion.", "audience": "Operators and builders who need speed without losing control or comprehension.", "positioning": "An optimistic technical product that makes live mechanisms understandable and actionable.", "promise": "You can see what is moving, why it matters, and what to do next.", "values": ["momentum", "precision", "agency"], "recognitionCues": ["mint signal origin", "directional tracks", "rounded active controls"], "messagingHierarchy": ["Name the outcome", "Show the mechanism", "Prove live state", "Enable action"], "interpretations": [{ "source": "The audience needs speed and control", "meaning": "Energy must remain tied to feedback", "implication": "Direction and light follow real product state", "owner": "primitive", "expression": "One signal origin, directional geometry, and crisp settling", "proof": "Live product mechanism block", "confidence": "confirmed" }] },
+      "identity": { "desiredPerception": ["fast", "capable", "inventive", "controlled"], "personality": ["bright", "decisive", "curious"], "tensions": ["energy and precision", "technical depth and immediate use"], "antiValues": ["generic neon cyber styling", "motion without feedback", "feature-list noise"] },
+      "tokens": { "--font-family-a": "Space Grotesk, Inter, sans-serif", "--font-family-b": "Inter, system-ui, sans-serif", "--font-family-c": "ui-monospace, monospace", "--theme-canvas": "#07101f", "--theme-surface": "#0d1b31", "--theme-surface-raised": "#142744", "--theme-field": "#0b1930", "--theme-popup": "#142744", "--theme-text": "#eff7ff", "--theme-text-muted": "#91a7c2", "--theme-primary": "#55e6c1", "--theme-primary-foreground": "#04130f", "--theme-secondary": "#7587ff", "--theme-secondary-foreground": "#ffffff", "--theme-accent": "#ffcc66", "--theme-accent-soft": "#413619", "--theme-border": "#28405f", "--component-radius-button": "var(--radius-3)", "--component-radius-field": "var(--radius-2)", "--component-radius-card": "var(--radius-4)", "--component-radius-block": "var(--radius-4)" },
+      "composition": { "hierarchy": "Outcome and live product proof lead; technical depth appears as an inspectable second layer.", "negativeSpace": "Keep one high-energy focal zone and quiet dark territory around operational evidence.", "geometry": "Directional tracks, orbital anchors, cropped modular planes, and rounded control geometry.", "density": "Compact product evidence sits inside spacious outcome-led narratives.", "lighting": "One mint signal origin with rare amber state emphasis." },
+      "componentTreatment": { "buttons": "Rounded decisive controls with restrained tactile feedback.", "forms": "Dark high-clarity fields with explicit live state.", "cards": "Bound related signals with tonal shifts and minimal elevation.", "presets": { "primary-action": { "component": "button", "treatment": "primary", "effect": "glow-focus" }, "secondary-action": { "component": "button", "treatment": "secondary", "effect": "icon-shift" }, "quiet-action": { "component": "button", "treatment": "quiet", "effect": "none" }, "destructive-action": { "component": "button", "treatment": "destructive", "effect": "press" }, "operational-action": { "component": "button", "treatment": "default", "effect": "none" }, "field": { "component": "form-control", "treatment": "default", "effect": "none" } } },
+      "primitiveTreatment": { "preferred": ["conic-field", "polar-grid", "directional-beam", "dither"], "layerBudget": 3, "rule": "Tie one energetic geometry family and one signal light to the product action being explained." },
+      "blockTreatment": { "signature": ["hero-split", "how-it-works", "case-study"], "rhythm": "Move from outcome to mechanism to live evidence, then release into action." },
+      "recipeTreatment": { "preferred": ["radiant-orbit", "architectural-signal"], "byBlockRole": { "opening": "radiant-orbit", "evidence": "architectural-signal", "conversion": "architectural-signal" }, "avoid": ["quiet-cinematic-focus"], "rule": "Use directional energy only around a real product mechanism or active state." },
+      "motion": { "character": "Short directional acceleration followed by crisp settling.", "reduced": "Replace travel with immediate state and contrast changes." }, "voice": { "tone": ["confident", "concise", "technically literate"], "avoid": ["futurist hype", "speed claims without proof", "opaque acronyms"] }, "responsive": "Re-anchor signal origins to the current action and replace wide technical planes with a single ordered flow.", "prohibitions": ["Do not make every surface glow.", "Do not animate decorative layers independently.", "Do not let energy obscure product evidence."]
+    },
+    {
+      "id": "field-manual", "name": "Field Manual", "status": "reference", "category": "Industrial operations", "purpose": "Support rugged, high-consequence work with unmistakable hierarchy, durable controls, and grounded material character.", "keywords": ["industrial", "field", "operational", "rugged", "safety"],
+      "brandProfile": { "provenance": "Built-in reference profile; not project truth.", "meaning": "Help field teams act safely and decisively when conditions are imperfect.", "audience": "Technicians, supervisors, and operators working with equipment, time pressure, and real consequences.", "positioning": "A durable operational guide that keeps status, consequence, and recovery unmistakable.", "promise": "The next safe action stays clear in the field.", "values": ["safety", "competence", "resilience"], "recognitionCues": ["indexed bays", "hard rails", "amber action signal", "square controls"], "messagingHierarchy": ["Show current state", "Name consequence", "Give the safe action", "Preserve recovery"], "interpretations": [{ "source": "Field work has high consequence and limited attention", "meaning": "Hierarchy must survive stress and poor conditions", "implication": "State and action receive isolated high-contrast territory", "owner": "component", "expression": "Broad verb-object controls and explicit recovery guidance", "proof": "Operational action specimen", "confidence": "confirmed" }] },
+      "identity": { "desiredPerception": ["durable", "competent", "safe", "practical"], "personality": ["direct", "steady", "resourceful"], "tensions": ["rugged material and precise data", "dense work and rapid scanning"], "antiValues": ["military cosplay", "decorative distress", "ambiguous status"] },
+      "tokens": { "--font-family-a": "IBM Plex Sans Condensed, Arial Narrow, sans-serif", "--font-family-b": "IBM Plex Sans, Inter, sans-serif", "--font-family-c": "IBM Plex Mono, monospace", "--theme-canvas": "#171a18", "--theme-surface": "#232824", "--theme-surface-raised": "#30362f", "--theme-field": "#202520", "--theme-popup": "#30362f", "--theme-text": "#f0eee2", "--theme-text-muted": "#a8afa3", "--theme-primary": "#e7b33f", "--theme-primary-foreground": "#1b170b", "--theme-secondary": "#789681", "--theme-secondary-foreground": "#0e1711", "--theme-accent": "#ef7049", "--theme-accent-soft": "#4a2a20", "--theme-border": "#4b554c", "--component-radius-button": "0px", "--component-radius-field": "0px", "--component-radius-card": "var(--radius-1)", "--component-radius-block": "var(--radius-1)" },
+      "composition": { "hierarchy": "Current state, consequence, and next safe action lead; context and history remain immediately available.", "negativeSpace": "Use clear separation around high-consequence controls while keeping routine working information compact.", "geometry": "Hard rails, indexed bays, stencilled labels, and modular work zones.", "density": "Dense operational records with deliberately isolated warnings and actions.", "lighting": "Flat work-light contrast with amber reserved for actionable attention." },
+      "componentTreatment": { "buttons": "Broad square controls with explicit verb-object labels and strong pressed state.", "forms": "Persistent labels, units, constraints, and recovery guidance.", "cards": "Use bounded work zones only where containment protects scanning.", "presets": { "primary-action": { "component": "button", "treatment": "primary", "effect": "press" }, "secondary-action": { "component": "button", "treatment": "secondary", "effect": "press" }, "quiet-action": { "component": "button", "treatment": "quiet", "effect": "none" }, "destructive-action": { "component": "button", "treatment": "destructive", "effect": "press" }, "operational-action": { "component": "button", "treatment": "default", "effect": "none" }, "field": { "component": "form-control", "treatment": "default", "effect": "none" } } },
+      "primitiveTreatment": { "preferred": ["solid-field", "diagonal-lines", "corner-marks", "speckle"], "layerBudget": 2, "rule": "Use geometry as orientation or bounded hazard coding; texture remains subtle and never carries state." },
+      "blockTreatment": { "signature": ["problem-mechanism", "how-it-works", "action-band"], "rhythm": "Alternate compact working zones with unmistakable consequence and action bands." },
+      "recipeTreatment": { "preferred": ["precision-frame", "architectural-signal"], "byBlockRole": { "opening": "architectural-signal", "evidence": "precision-frame", "application": "precision-frame", "conversion": "architectural-signal" }, "avoid": ["radiant-orbit", "quiet-cinematic-focus"], "rule": "Use frames and signals to support orientation and safe action, never atmosphere." },
+      "motion": { "character": "Mechanical, short, and state-driven.", "reduced": "Preserve every status and relationship without movement." }, "voice": { "tone": ["direct", "specific", "calm under pressure"], "avoid": ["metaphor in safety instructions", "vague status labels", "performative toughness"] }, "responsive": "Protect state, consequence, units, and action order; turn wide work zones into explicit indexed sequences.", "prohibitions": ["Do not use texture to reduce legibility.", "Do not use amber for routine decoration.", "Do not hide recovery actions behind menus."]
+    },
+    {
+      "id": "civic-clarity", "name": "Civic Clarity", "status": "reference", "category": "Public service", "purpose": "Make civic information, services, and decisions approachable, accessible, and accountable.",
+      "keywords": ["civic", "accessible", "public", "clear", "institutional"],
+      "identity": { "desiredPerception": ["open", "dependable", "plain-spoken"], "personality": ["direct", "inclusive", "responsible"], "tensions": ["institutional authority and human access"], "antiValues": ["bureaucratic opacity", "partisan theatre", "decorative complexity"] },
+      "brandProfile": { "provenance": "Built-in reference profile; not project truth.", "meaning": "Make public services understandable and usable by the people they serve.", "audience": "Residents with varied language, ability, confidence, and device access.", "positioning": "A transparent public-service guide that turns institutional complexity into clear action.", "promise": "You can understand what applies to you and what to do next.", "values": ["access", "accountability", "plain language"], "recognitionCues": ["bright civic blue", "high-contrast utility red", "open geometric type", "explicit service steps"], "messagingHierarchy": ["Name the service", "Explain eligibility or consequence", "Give ordered steps", "Provide help"], "interpretations": [{ "source": "Residents arrive with uneven context", "meaning": "Orientation must precede persuasion", "implication": "Direct headings and explicit step sequences", "owner": "block", "expression": "Service hero, eligibility proof, ordered how-it-works", "proof": "Public-service page", "confidence": "confirmed" }] },
+      "tokens": { "--font-family-a": "Arial, system-ui, sans-serif", "--font-family-b": "Arial, system-ui, sans-serif", "--font-family-c": "ui-monospace, monospace", "--theme-canvas": "#f7f9fc", "--theme-surface": "#e9f0f8", "--theme-surface-raised": "#ffffff", "--theme-field": "#ffffff", "--theme-popup": "#ffffff", "--theme-text": "#132238", "--theme-text-muted": "#506078", "--theme-primary": "#0757a8", "--theme-primary-foreground": "#ffffff", "--theme-secondary": "#c53b32", "--theme-secondary-foreground": "#ffffff", "--theme-accent": "#e9b949", "--theme-accent-soft": "#fff1c7", "--theme-border": "#b8c7d9", "--component-radius-button": "var(--radius-1)", "--component-radius-field": "var(--radius-1)", "--component-radius-card": "var(--radius-1)", "--component-radius-block": "var(--radius-1)" },
+      "composition": { "hierarchy": "Service and action lead; supporting policy context follows.", "negativeSpace": "Use open scan paths and generous separation between decisions.", "geometry": "Straight rules, clear containment, and numbered sequences.", "density": "Readable by default; compact only for records and results.", "lighting": "Flat and legible with no atmospheric lighting dependency." },
+      "componentTreatment": { "buttons": "High-contrast verbs and large targets.", "forms": "Persistent labels, plain help, and explicit errors.", "cards": "Contain only when service boundaries matter.", "presets": { "primary-action": { "component": "button", "treatment": "primary", "effect": "press" }, "secondary-action": { "component": "button", "treatment": "secondary", "effect": "none" }, "operational-action": { "component": "button", "treatment": "default", "effect": "none" }, "field": { "component": "form-control", "treatment": "default", "effect": "none" } } },
+      "primitiveTreatment": { "preferred": ["solid-field", "cartesian-grid", "surface-frame"], "layerBudget": 2, "rule": "Use geometry to clarify grouping and sequence, never as decoration." }, "blockTreatment": { "signature": ["global-navigation", "how-it-works", "action-band"], "rhythm": "Orient, explain eligibility, show steps, provide action and help." }, "recipeTreatment": { "preferred": ["precision-frame", "architectural-signal"], "byBlockRole": { "opening": "architectural-signal", "evidence": "precision-frame" }, "avoid": ["radiant-orbit"], "rule": "Prefer legible structural framing." }, "motion": { "character": "Immediate state confirmation.", "reduced": "No meaning depends on motion." }, "voice": { "tone": ["plain", "respectful", "specific"], "avoid": ["bureaucratic jargon", "clever labels"] }, "responsive": "Preserve reading and action order; collapse columns before reducing target size.", "prohibitions": ["Do not hide eligibility or cost.", "Do not rely on color alone.", "Do not use atmosphere as information."]
+    },
+    {
+      "id": "kinetic-product", "name": "Kinetic Product", "status": "reference", "category": "Software product", "purpose": "Express a fast, collaborative product without sacrificing operational legibility.",
+      "keywords": ["saas", "energetic", "collaborative", "product"], "identity": { "desiredPerception": ["fast", "capable", "optimistic"], "personality": ["energetic", "practical", "confident"], "tensions": ["momentum and control"], "antiValues": ["empty futurism", "neon overload", "feature dumping"] },
+      "brandProfile": { "provenance": "Built-in reference profile; not project truth.", "meaning": "Help product teams turn scattered effort into visible momentum.", "audience": "Cross-functional teams coordinating decisions, work, and proof.", "positioning": "A high-energy workspace that makes complex collaboration feel immediate and controllable.", "promise": "Your team can see movement, ownership, and the next decision without losing context.", "values": ["momentum", "visibility", "agency"], "recognitionCues": ["saturated violet", "coral signals", "rounded modular geometry", "directional motion"], "messagingHierarchy": ["Show the outcome", "Demonstrate the workflow", "Surface live proof", "Invite a trial"], "interpretations": [{ "source": "Teams need visible momentum", "meaning": "The interface should show direction and progress", "implication": "Directional seams and explicit progress states", "owner": "primitive", "expression": "Gradient seams, radial rays, and progress components", "proof": "Product workspace", "confidence": "confirmed" }] },
+      "tokens": { "--font-family-a": "Inter, system-ui, sans-serif", "--font-family-b": "Inter, system-ui, sans-serif", "--font-family-c": "ui-monospace, monospace", "--theme-canvas": "#120c2d", "--theme-surface": "#21164a", "--theme-surface-raised": "#302064", "--theme-field": "#1a123d", "--theme-popup": "#f9f6ff", "--theme-text": "#fbf8ff", "--theme-text-muted": "#bcb2dc", "--theme-primary": "#a88bff", "--theme-primary-foreground": "#120c2d", "--theme-secondary": "#ff786b", "--theme-secondary-foreground": "#260b0b", "--theme-accent": "#65e6c4", "--theme-accent-soft": "#163f3b", "--theme-border": "#594c82", "--component-radius-button": "var(--radius-4)", "--component-radius-field": "var(--radius-3)", "--component-radius-card": "var(--radius-4)", "--component-radius-block": "var(--radius-4)" },
+      "composition": { "hierarchy": "Outcome and current state lead; supporting capability follows.", "negativeSpace": "Keep strong focal territories around active work.", "geometry": "Rounded modules, directional seams, and offset layers.", "density": "Compact product evidence within spacious narrative frames.", "lighting": "Cool violet field with a concentrated mint or coral signal." },
+      "componentTreatment": { "buttons": "Rounded, bold, and stateful.", "forms": "Fast feedback with clear errors.", "cards": "Modular and interactive with strong selected states.", "presets": { "primary-action": { "component": "button", "treatment": "primary", "effect": "lift" }, "secondary-action": { "component": "button", "treatment": "secondary", "effect": "icon-shift" }, "operational-action": { "component": "button", "treatment": "default", "effect": "none" }, "field": { "component": "form-control", "treatment": "default", "effect": "none" } } },
+      "primitiveTreatment": { "preferred": ["conic-field", "radial-rays", "gradient-seam"], "layerBudget": 3, "rule": "Use one directional system and one focal signal." }, "blockTreatment": { "signature": ["hero-split", "proof-band", "dashboard-overview"], "rhythm": "Promise, product proof, workflow, evidence, action." }, "recipeTreatment": { "preferred": ["radiant-orbit", "architectural-signal"], "byBlockRole": { "opening": "radiant-orbit", "evidence": "architectural-signal" }, "avoid": ["quiet-cinematic-focus"], "rule": "Energy must communicate direction or state." }, "motion": { "character": "Quick directional transitions with firm settling.", "reduced": "Show final direction and state statically." }, "voice": { "tone": ["direct", "optimistic", "specific"], "avoid": ["AI magic", "hypergrowth clichés"] }, "responsive": "Reduce layer count and lateral motion before compressing content.", "prohibitions": ["Do not animate without state meaning.", "Do not stack unrelated gradients.", "Do not hide product proof behind marketing copy."]
+    },
+    {
+      "id": "field-notebook", "name": "Field Notebook", "status": "reference", "category": "Research editorial", "purpose": "Make observation, provenance, and evolving knowledge feel human, rigorous, and connected to place.",
+      "keywords": ["research", "editorial", "field", "natural", "annotated"], "identity": { "desiredPerception": ["curious", "credible", "grounded"], "personality": ["observant", "patient", "human"], "tensions": ["scientific rigor and lived texture"], "antiValues": ["museum sterility", "faux-vintage decoration", "unsupported certainty"] },
+      "brandProfile": { "provenance": "Built-in reference profile; not project truth.", "meaning": "Help researchers and readers connect evidence, context, and interpretation.", "audience": "Researchers, practitioners, students, and curious readers following how knowledge was formed.", "positioning": "A living field record where observations remain traceable and ideas remain open to revision.", "promise": "You can see what was observed, how it was interpreted, and what remains uncertain.", "values": ["curiosity", "provenance", "care"], "recognitionCues": ["warm paper", "oxide annotation", "monospace evidence labels", "contour line fields"], "messagingHierarchy": ["State the observation", "Locate its source", "Offer interpretation", "Keep uncertainty visible"], "interpretations": [{ "source": "Knowledge evolves through observation", "meaning": "Evidence and interpretation must remain visually distinct", "implication": "Annotated source labels and separate interpretation panels", "owner": "component", "expression": "Monospace provenance labels and editorial content hierarchy", "proof": "Editorial feature", "confidence": "confirmed" }] },
+      "tokens": { "--font-family-a": "Georgia, serif", "--font-family-b": "Arial, system-ui, sans-serif", "--font-family-c": "ui-monospace, monospace", "--theme-canvas": "#eee7d5", "--theme-surface": "#e0d5bb", "--theme-surface-raised": "#faf5e8", "--theme-field": "#f6f0df", "--theme-popup": "#fffaf0", "--theme-text": "#262a22", "--theme-text-muted": "#686b5d", "--theme-primary": "#425b3a", "--theme-primary-foreground": "#fffaf0", "--theme-secondary": "#a14932", "--theme-secondary-foreground": "#fffaf0", "--theme-accent": "#b7792c", "--theme-accent-soft": "#ead4aa", "--theme-border": "#b8ad91", "--component-radius-button": "0", "--component-radius-field": "0", "--component-radius-card": "var(--radius-1)", "--component-radius-block": "var(--radius-1)" },
+      "composition": { "hierarchy": "Observation leads; source and interpretation stay visibly distinct.", "negativeSpace": "Use broad margins for annotations and pauses.", "geometry": "Ruled lines, offset notes, contour fields, and paper edges.", "density": "Alternates dense evidence with quiet reading territory.", "lighting": "Soft material contrast without theatrical glow." },
+      "componentTreatment": { "buttons": "Plain labelled controls.", "forms": "Record-like fields with persistent provenance.", "cards": "Paper sheets and annotated evidence units.", "presets": { "primary-action": { "component": "button", "treatment": "primary", "effect": "press" }, "secondary-action": { "component": "button", "treatment": "quiet", "effect": "icon-shift" }, "operational-action": { "component": "button", "treatment": "default", "effect": "none" }, "field": { "component": "form-control", "treatment": "default", "effect": "none" } } },
+      "primitiveTreatment": { "preferred": ["horizon-field", "wave-lines", "grain"], "layerBudget": 3, "rule": "Use line and material families as evidence context, not nostalgia." }, "blockTreatment": { "signature": ["editorial-feature", "case-study", "site-footer"], "rhythm": "Observation, context, interpretation, evidence, open question." }, "recipeTreatment": { "preferred": ["editorial-horizon", "precision-frame"], "byBlockRole": { "opening": "editorial-horizon", "evidence": "precision-frame" }, "avoid": ["radiant-orbit"], "rule": "Keep evidence boundaries and reading rhythm visible." }, "motion": { "character": "Slow reveal like following a notation sequence.", "reduced": "All annotation relationships remain explicit." }, "voice": { "tone": ["observant", "specific", "open"], "avoid": ["unsupported certainty", "romanticized fieldwork"] }, "responsive": "Move margin notes inline after their evidence source.", "prohibitions": ["Do not blur evidence and interpretation.", "Do not use faux-aged effects.", "Do not hide open questions."]
+    },
+    {
+      "id": "clinical-precision", "name": "Clinical Precision", "status": "reference", "category": "Healthcare and science", "purpose": "Support consequential scientific and care decisions with calm, exact, accessible clarity.",
+      "keywords": ["clinical", "healthcare", "science", "precise", "accessible"], "identity": { "desiredPerception": ["safe", "exact", "calm"], "personality": ["attentive", "rigorous", "reassuring"], "tensions": ["clinical precision and human care"], "antiValues": ["cold detachment", "wellness cliché", "ambiguous status"] },
+      "brandProfile": { "provenance": "Built-in reference profile; not project truth.", "meaning": "Help care and research teams act on complex information without avoidable ambiguity.", "audience": "Patients, clinicians, researchers, and administrators with different expertise and urgency.", "positioning": "A precise clinical information environment that keeps human consequence visible.", "promise": "Critical state, evidence, and next action remain clear under pressure.", "values": ["safety", "evidence", "care"], "recognitionCues": ["white diagnostic fields", "cool blue structure", "teal confirmation", "strict state hierarchy"], "messagingHierarchy": ["Surface critical state", "Explain evidence", "Name responsibility", "Confirm next action"], "interpretations": [{ "source": "Clinical decisions carry consequence", "meaning": "Status ambiguity is unacceptable", "implication": "Semantic state and hierarchy must dominate", "owner": "component", "expression": "High-contrast status, persistent labels, explicit confirmation", "proof": "Clinical dashboard", "confidence": "confirmed" }] },
+      "tokens": { "--font-family-a": "Arial, system-ui, sans-serif", "--font-family-b": "Arial, system-ui, sans-serif", "--font-family-c": "ui-monospace, monospace", "--theme-canvas": "#f3f8fb", "--theme-surface": "#e5f0f5", "--theme-surface-raised": "#ffffff", "--theme-field": "#ffffff", "--theme-popup": "#ffffff", "--theme-text": "#102936", "--theme-text-muted": "#526b78", "--theme-primary": "#006f86", "--theme-primary-foreground": "#ffffff", "--theme-secondary": "#2a8f78", "--theme-secondary-foreground": "#ffffff", "--theme-accent": "#4778c7", "--theme-accent-soft": "#dce9f8", "--theme-border": "#b9ccd5", "--component-radius-button": "var(--radius-2)", "--component-radius-field": "var(--radius-1)", "--component-radius-card": "var(--radius-2)", "--component-radius-block": "var(--radius-2)" },
+      "composition": { "hierarchy": "Critical state, evidence, responsibility, then secondary context.", "negativeSpace": "Separate decisions so scanning never merges states.", "geometry": "Strict grids, clear boundaries, and repeated diagnostic alignment.", "density": "Dense where comparison is necessary, open around decisions.", "lighting": "Clean even surfaces; no decorative atmosphere." },
+      "componentTreatment": { "buttons": "Explicit verbs with strong focus and confirmation.", "forms": "Persistent units, labels, help, and validation.", "cards": "Diagnostic regions with state-first content.", "presets": { "primary-action": { "component": "button", "treatment": "primary", "effect": "press" }, "secondary-action": { "component": "button", "treatment": "secondary", "effect": "none" }, "destructive-action": { "component": "button", "treatment": "destructive", "effect": "press" }, "operational-action": { "component": "button", "treatment": "default", "effect": "none" }, "field": { "component": "form-control", "treatment": "default", "effect": "none" } } },
+      "primitiveTreatment": { "preferred": ["solid-field", "cartesian-grid", "surface-frame"], "layerBudget": 2, "rule": "Only use primitives that strengthen region and relationship clarity." }, "blockTreatment": { "signature": ["dashboard-overview", "proof-band", "action-band"], "rhythm": "Critical state, evidence, intervention, confirmation." }, "recipeTreatment": { "preferred": ["precision-frame", "architectural-signal"], "byBlockRole": { "opening": "precision-frame", "evidence": "architectural-signal" }, "avoid": ["radiant-orbit", "quiet-cinematic-focus"], "rule": "Composition must retain diagnostic clarity." }, "motion": { "character": "Immediate feedback with measured state transition.", "reduced": "State change remains explicit without movement." }, "voice": { "tone": ["calm", "exact", "human"], "avoid": ["alarmist copy", "vague reassurance"] }, "responsive": "Preserve state, units, responsibility, and action order; allow tables to recompose with explicit labels.", "prohibitions": ["Do not use color as the only status signal.", "Do not obscure units or provenance.", "Do not animate critical state for decoration."]
+    },
+    {
+      "id": "investment-grade-authority",
+      "name": "Investment Grade Authority",
+      "status": "reference",
+      "category": "Luxury corporate architecture",
+      "purpose": "Express quiet wealth, boardroom authority, and architectural precision through disciplined composition, material restraint, and evidence-led storytelling.",
+      "keywords": ["luxury", "corporate", "architectural", "material", "precise", "showcase"],
+      "identity": {
+        "desiredPerception": ["established", "exact", "discreet", "high-value"],
+        "personality": ["authoritative", "cultivated", "controlled"],
+        "tensions": ["heritage and modern engineering", "quiet restraint and bold composition", "material richness and operational clarity"],
+        "antiValues": ["generic black-and-gold luxury", "consumer-tech neon", "random ornament", "decorative complexity"]
+      },
+      "brandProfile": {
+        "provenance": "Built-in reference profile derived from a supplied luxury-corporate construction authority; it demonstrates the contract and is not project truth.",
+        "meaning": "Make consequential expertise visible through disciplined systems, inspectable evidence, and composed material presence.",
+        "audience": "Decision-makers, collaborators, and clients evaluating work where credibility, judgment, and execution quality matter.",
+        "positioning": "A precise professional authority whose confidence is demonstrated through structure, proof, and restraint.",
+        "promise": "Every claim is given a clear spatial hierarchy and a concrete mechanism that can withstand scrutiny.",
+        "values": ["discernment", "craft", "accountability"],
+        "recognitionCues": ["large architectural planes", "diagonal and offset construction", "single-source studio light", "restrained champagne metal", "blueprint linework", "matte material grain"],
+        "messagingHierarchy": ["State one consequential claim", "Show its mechanism or evidence", "Clarify the decision it enables", "Offer one direct action"],
+        "interpretations": [
+          {
+            "source": "Quiet wealth and boardroom authority must be composed rather than decorated",
+            "meaning": "Confidence comes from proportion, material control, and evidence",
+            "implication": "Use a 70 percent dark, 20 percent light, and 10 percent metallic hierarchy with large structural planes and one controlled light source",
+            "owner": "composition",
+            "expression": "Dark architectural fields, ivory evidence planes, champagne edge accents, technical linework, and decisive negative space",
+            "proof": "Complete showcase views pairing claims with inspectable artifacts or mechanisms",
+            "confidence": "confirmed"
+          }
+        ]
+      },
+      "tokens": {
+        "--font-family-a": "\"Bodoni Moda\", \"Playfair Display\", Georgia, serif",
+        "--font-family-b": "\"DM Sans\", Montserrat, Arial, sans-serif",
+        "--font-family-c": "\"DM Sans\", Montserrat, Arial, sans-serif",
+        "--theme-canvas": "#121417",
+        "--theme-surface": "#1E232B",
+        "--theme-surface-raised": "#2D323A",
+        "--theme-field": "#0F1724",
+        "--theme-popup": "#F7F5F1",
+        "--theme-text": "#FAFAF8",
+        "--theme-text-muted": "#B8A99A",
+        "--theme-primary": "#D4B483",
+        "--theme-primary-foreground": "#121417",
+        "--theme-secondary": "#F2EFE9",
+        "--theme-secondary-foreground": "#121417",
+        "--theme-accent": "#C6A06B",
+        "--theme-accent-soft": "#3B342A",
+        "--theme-border": "#5A6472",
+        "--component-radius-button": "var(--radius-1)",
+        "--component-radius-field": "var(--radius-1)",
+        "--component-radius-card": "var(--radius-1)",
+        "--component-radius-block": "var(--radius-1)"
+      },
+      "composition": {
+        "hierarchy": "Composition leads, followed by structural geometry, studio lighting, material contrast, typography, then only necessary decorative detail.",
+        "negativeSpace": "Use open territory to isolate a complete message and its evidence, never to create an arbitrary fold or imply importance without content.",
+        "geometry": "Build large architectural planes, framed panels, diagonal splits, offset blocks, beveled surfaces, and technical elevation linework around the content relationship.",
+        "density": "Maintain a roughly 70 percent dark, 20 percent light, and 10 percent restrained metallic balance across the experience, with compact evidence inside expansive chapters.",
+        "lighting": "Use one controlled studio-light origin with measured falloff, edge reflection, and no competing glow sources."
+      },
+      "componentTreatment": {
+        "buttons": "Use compact rectangular actions with decisive labels, champagne reserved for the dominant action or precise edge response.",
+        "forms": "Use light or graphite material planes with persistent labels, exact focus boundaries, and no ornamental chrome.",
+        "cards": "Prefer offset material planes, bevel cues, fine frames, and spatial overlap over a generic repeated card grid.",
+        "presets": {
+          "primary-action": { "component": "button", "treatment": "primary", "effect": "glow-focus" },
+          "secondary-action": { "component": "button", "treatment": "secondary", "effect": "icon-shift" },
+          "quiet-action": { "component": "button", "treatment": "quiet", "effect": "none" },
+          "operational-action": { "component": "button", "treatment": "default", "effect": "none" },
+          "field": { "component": "form-control", "treatment": "default", "effect": "none" }
+        }
+      },
+      "primitiveTreatment": {
+        "preferred": ["tonal-linear", "perspective-grid", "parallel-lines", "directional-beam", "grain"],
+        "layerBudget": 5,
+        "rule": "Use one foundation plane, one related construction-line family, one studio light, and at most one restrained material layer. Every primitive must clarify scale, direction, depth, or evidence."
+      },
+      "blockTreatment": {
+        "signature": ["thesis-hero", "case-study", "problem-mechanism", "editorial-feature", "final-cta"],
+        "rhythm": "Compose complete dark chapters, release into a light evidence plane, then return through a connected material boundary. Each chapter owns one message and one proof mechanism."
+      },
+      "recipeTreatment": {
+        "preferred": ["architectural-blueprint-stage", "precision-frame", "quiet-cinematic-focus"],
+        "byBlockRole": {
+          "opening": "architectural-blueprint-stage",
+          "evidence": "precision-frame",
+          "editorial": "quiet-cinematic-focus",
+          "conversion": "architectural-blueprint-stage"
+        },
+        "avoid": ["radiant-orbit", "editorial-horizon"],
+        "rule": "Use blueprint structure and single-source light around real mechanisms, bounded frames around proof objects, and material atmosphere only where the content owns it."
+      },
+      "motion": {
+        "character": "Measured architectural assembly, material reveals, pinned spatial chapters, and precise line drawing tied to narrative state. Avoid generic entrance motion as the signature.",
+        "reduced": "Show the complete final composition, explicit sequence, and all evidence in normal flow without pinning, travel, pointer dependency, or decoding."
+      },
+      "voice": {
+        "tone": ["first-person", "precise", "assured", "specific"],
+        "avoid": ["empty prestige language", "filler metadata", "generic capability claims", "explanatory copy that repeats visible evidence"]
+      },
+      "responsive": "Preserve the claim-to-proof relationship and material hierarchy. Collapse overlaps into ordered planes, simplify linework and lighting, and let semantic completeness exceed one viewport rather than forcing 100vh.",
+      "prohibitions": [
+        "Do not reduce luxury to black surfaces and gold gradients.",
+        "Do not use neon, playful consumer-tech forms, or unrelated sci-fi vocabulary.",
+        "Do not add labels, dates, locations, counters, rails, badges, or captions unless they clarify identity, evidence, navigation, state, or action.",
+        "Do not repeat adjacent copy with decorative media or generic device frames.",
+        "Do not use multiple unrelated ornaments, excessive gradients, or decorative clutter.",
+        "Do not let atmosphere, overlap, or motion obscure the complete message, proof, or next action."
+      ]
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "status": "candidate",
+      "category": "Desktop tool",
+      "purpose": "A calm, dense working surface for desktop tools: neutral graphite layers, one blue accent for action, and status colour kept for status. Proposed by Claude on 23 November 2026 for Desktop Automation after the owner called the borrowed civic-ledger look horrendous; provisional until the owner reviews it.",
+      "keywords": [
+        "desktop",
+        "tool",
+        "neutral",
+        "dense",
+        "windows"
+      ],
+      "tokens": {
+        "--font-family-a": "Segoe UI, system-ui, sans-serif",
+        "--font-family-b": "Segoe UI, system-ui, sans-serif",
+        "--font-family-c": "Segoe UI, system-ui, sans-serif",
+      "--font-family-mono": "Cascadia Mono, Consolas, ui-monospace, monospace",
+        "--theme-canvas": "#eceef1",
+        "--theme-surface": "#f5f6f8",
+        "--theme-surface-raised": "#ffffff",
+        "--theme-field": "#ffffff",
+        "--theme-popup": "#ffffff",
+        "--theme-text": "#16191d",
+        "--theme-text-muted": "#5c6470",
+        "--theme-border": "#d3d8de",
+        "--theme-primary": "#2563eb",
+        "--theme-primary-foreground": "#ffffff",
+        "--theme-secondary": "#e6e9ed",
+        "--theme-secondary-foreground": "#16191d",
+        "--theme-accent": "#2563eb",
+        "--theme-accent-soft": "#e1eafc",
+        "--theme-success": "#16803c",
+        "--theme-warning": "#a95808",
+        "--theme-error": "#c42b1c",
+        "--theme-error-foreground": "#ffffff",
+        "--theme-info": "#2563eb",
+        "--component-radius-button": "var(--radius-2)",
+        "--component-radius-field": "var(--radius-2)",
+        "--component-radius-card": "var(--radius-3)",
+        "--component-radius-block": "var(--radius-3)"
+      },
+      "darkTokens": {
+        "--theme-canvas": "#17191c",
+        "--theme-surface": "#1d2024",
+        "--theme-surface-raised": "#262a30",
+        "--theme-field": "#1f2227",
+        "--theme-popup": "#2c3138",
+        "--theme-text": "#e6e8eb",
+        "--theme-text-muted": "#9ba3ad",
+        "--theme-border": "#363b43",
+        "--theme-primary": "#5b9cf6",
+        "--theme-primary-foreground": "#0b1220",
+        "--theme-secondary": "#2c3138",
+        "--theme-secondary-foreground": "#e6e8eb",
+        "--theme-accent": "#5b9cf6",
+        "--theme-accent-soft": "#1f2f4a",
+        "--theme-success": "#3fb871",
+        "--theme-warning": "#e8a33d",
+        "--theme-error": "#f0616a",
+        "--theme-error-foreground": "#1a0b0c",
+        "--theme-info": "#5b9cf6"
+      }
+    }
+  ]
+}

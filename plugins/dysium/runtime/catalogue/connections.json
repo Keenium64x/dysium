@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "evidence": {
+    "desyium-block-connection-runtime": {
+      "title": "Desyium block connection runtime",
+      "supports": "Named connection profiles map reusable transition intent to the existing block connection treatments and renderers."
+    }
+  },
+  "profiles": [
+    {
+      "id": "quiet-boundary",
+      "name": "Quiet boundary",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "separation",
+      "purpose": "Separate adjacent blocks without calling attention to the join.",
+      "useWhen": "The audience already has the next state and needs calm continuation.",
+      "avoidWhen": "Two blocks need a visible shared field or spatial handoff.",
+      "treatment": "quiet-boundary",
+      "boundary": "flush",
+      "layers": [
+        "material"
+      ],
+      "renderers": [
+        "css"
+      ],
+      "responsive": "Preserve reading order and reduce to a simple static boundary on mobile.",
+      "validation": [
+        "The boundary does not create a fake section card.",
+        "The join remains legible without animation."
+      ]
+    },
+    {
+      "id": "connected-illumination",
+      "name": "Connected illumination",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "continuity",
+      "purpose": "Carry attention from one block to the next through a shared light field.",
+      "useWhen": "The outgoing block creates belief and the incoming block receives that belief as proof or action.",
+      "avoidWhen": "The blocks have unrelated meaning or the connection would hide content.",
+      "treatment": "connected-illumination",
+      "boundary": "flush",
+      "layers": [
+        "illumination",
+        "gradient"
+      ],
+      "renderers": [
+        "css",
+        "svg",
+        "canvas",
+        "webgl",
+        "three"
+      ],
+      "responsive": "Shorten the field on mobile and keep text/content outside the shared edge band.",
+      "validation": [
+        "The same illumination source is continuous across the boundary.",
+        "Reduced motion preserves the final visual relationship."
+      ]
+    },
+    {
+      "id": "pattern-phase-continuity",
+      "name": "Pattern phase continuity",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "continuity",
+      "purpose": "Keep a pattern, rail, or material phase aligned across adjacent block edges.",
+      "useWhen": "A repeated motif or technical grid is part of the page's meaning.",
+      "avoidWhen": "Pattern continuity would imply false relationship between unrelated content.",
+      "treatment": "pattern-phase-continuity",
+      "boundary": "flush",
+      "layers": [
+        "pattern",
+        "line",
+        "material"
+      ],
+      "renderers": [
+        "css",
+        "svg",
+        "canvas",
+        "webgl",
+        "three"
+      ],
+      "responsive": "Preserve phase alignment, but reduce density and overlap depth on narrow screens.",
+      "validation": [
+        "Pattern origin and scale stay aligned across both block edges.",
+        "Fallback CSS preserves geometry, edge color, and pattern phase."
+      ]
+    },
+    {
+      "id": "same-material-continuity",
+      "name": "Same material continuity",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "continuity",
+      "purpose": "Carry one continuous material across the join so two blocks read as one field rather than two sections.",
+      "useWhen": "Consecutive blocks argue one point and a visible division would invent a break the argument does not have.",
+      "avoidWhen": "The second block begins a different subject and the reader needs to know the first one ended.",
+      "treatment": "same-material-continuity",
+      "boundary": "flush",
+      "layers": [
+        "material"
+      ],
+      "renderers": [
+        "css"
+      ],
+      "responsive": "The material stays continuous at every width; no breakpoint introduces a seam the desktop view does not have.",
+      "validation": [
+        "No block-level background overrides the shared material at the join.",
+        "The join carries no border, shadow or inset that reads as a card edge."
+      ]
+    },
+    {
+      "id": "connected-gradient",
+      "name": "Connected gradient",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "continuity",
+      "purpose": "Share one gradient across two blocks so the colour arriving at the join is the colour leaving it.",
+      "useWhen": "Two blocks sit on one field and the transition should be felt as a change of light rather than seen as an edge.",
+      "avoidWhen": "Either block owns its own background, which would make the gradient stop mid-join.",
+      "treatment": "connected-gradient",
+      "boundary": "flush",
+      "layers": [
+        "gradient",
+        "material"
+      ],
+      "renderers": [
+        "css"
+      ],
+      "responsive": "The gradient is computed in page space, so it stays continuous when blocks reflow and when the stack order changes at mobile.",
+      "validation": [
+        "The outgoing bottom colour equals the incoming top colour at the exact boundary.",
+        "No gradient is repeated per block, which would restart the ramp at the join."
+      ]
+    },
+    {
+      "id": "overlapping-fields",
+      "name": "Overlapping fields",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "spatial",
+      "purpose": "Let the incoming block rise over the outgoing one so the join carries depth rather than adjacency.",
+      "useWhen": "A block should take visual authority from the one above it, such as a proof surface lifting over a hero.",
+      "avoidWhen": "The reader must compare the two blocks side by side, which the overlap crops.",
+      "treatment": "overlapping-fields",
+      "boundary": "overlap",
+      "layers": [
+        "material",
+        "primitive"
+      ],
+      "renderers": [
+        "css"
+      ],
+      "responsive": "The overlap reduces with the viewport and becomes a flush join at mobile, so no content is ever clipped behind the block above it.",
+      "validation": [
+        "Neither block clips text or an interactive target at any width.",
+        "The overlapping block carries its own stacking context and does not rely on a page-level z-index."
+      ]
+    },
+    {
+      "id": "line-or-rail-continuity",
+      "name": "Line or rail continuity",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "continuity",
+      "purpose": "Continue a line, rail or guide through the join so the eye is carried from one block into the next.",
+      "useWhen": "A sequence, timeline or process runs across more than one block and the thread should not break at the boundary.",
+      "avoidWhen": "The blocks are alternatives rather than a sequence, where a connecting line would assert an order that does not exist.",
+      "treatment": "line-or-rail-continuity",
+      "boundary": "path",
+      "layers": [
+        "line",
+        "material"
+      ],
+      "renderers": [
+        "css",
+        "svg"
+      ],
+      "responsive": "The rail follows reading order, so when blocks stack at mobile it runs vertically rather than disappearing.",
+      "validation": [
+        "The line meets the boundary at the same inline position on both sides.",
+        "The rail is decorative to assistive technology and is not announced as content."
+      ]
+    },
+    {
+      "id": "masked-reveal-handoff",
+      "name": "Masked reveal handoff",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "reveal",
+      "purpose": "Reveal the incoming block through a mask shaped by the outgoing one, so the handoff is an event rather than an edge.",
+      "useWhen": "A deliberate moment of attention is owed at the join, such as moving from argument into evidence.",
+      "avoidWhen": "The join happens more than once or twice on a page, where a reveal becomes a tic rather than a moment.",
+      "treatment": "masked-reveal-handoff",
+      "boundary": "reveal",
+      "layers": [
+        "mask",
+        "material"
+      ],
+      "renderers": [
+        "css",
+        "svg"
+      ],
+      "responsive": "Reduced motion and mobile both resolve to the final revealed state, with no partial mask left on screen.",
+      "validation": [
+        "The revealed state is the final state under prefers-reduced-motion.",
+        "The mask never leaves text partially occluded at any width."
+      ]
+    },
+    {
+      "id": "explicit-hairline",
+      "name": "Explicit hairline",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "separation",
+      "purpose": "State the division between two blocks with one deliberate rule, when the reader needs to know a subject ended.",
+      "useWhen": "Consecutive blocks are genuinely separate subjects and silence at the join would read as one continuous argument.",
+      "avoidWhen": "The blocks share a field and the hairline would invent a section card around each.",
+      "treatment": "explicit-hairline",
+      "boundary": "hairline",
+      "layers": [
+        "line"
+      ],
+      "renderers": [
+        "css"
+      ],
+      "responsive": "The hairline holds at every width and uses the border width token rather than a literal, so it stays one device pixel in intent.",
+      "validation": [
+        "The rule uses a border width token, not a literal value.",
+        "Exactly one rule renders at the join, not one from each block."
+      ]
+    },
+    {
+      "id": "pine-to-parchment",
+      "name": "Dark to light field",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "material",
+      "purpose": "Change the field from dark to light at a declared cut, so the page's second half reads as a different register.",
+      "useWhen": "The page moves from an atmospheric opening into a reading or operational register that needs a light field.",
+      "avoidWhen": "The change would happen more than twice on a page, which turns a register change into stripes.",
+      "treatment": "pine-to-parchment",
+      "boundary": "cut",
+      "layers": [
+        "material"
+      ],
+      "renderers": [
+        "css"
+      ],
+      "responsive": "The cut is a boundary, not a gradient, so it lands at the same place at every width and never produces a half-lit block.",
+      "validation": [
+        "Text contrast is proven on both sides of the cut against the theme tokens.",
+        "No block straddles the cut with content in both fields."
+      ]
+    },
+    {
+      "id": "parchment-to-pine",
+      "name": "Light to dark field",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "material",
+      "purpose": "Change the field from light to dark at a declared cut, usually to close a page with weight.",
+      "useWhen": "A footer, final action or closing statement should carry more weight than the reading field above it.",
+      "avoidWhen": "The dark field returns to light immediately after, which makes the change a band rather than a register.",
+      "treatment": "parchment-to-pine",
+      "boundary": "cut",
+      "layers": [
+        "material"
+      ],
+      "renderers": [
+        "css"
+      ],
+      "responsive": "The cut lands identically at every width, and the dark field keeps its contrast ratio when blocks reflow.",
+      "validation": [
+        "Text and interactive contrast are proven on the dark field, not assumed from the light one.",
+        "The cut is not repeated within one scroll length."
+      ]
+    },
+    {
+      "id": "cross-renderer-handoff",
+      "name": "Cross renderer handoff",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "spatial",
+      "purpose": "Hand a continuous field from one renderer to another, so a canvas or WebGL block meets a CSS block without a visible seam.",
+      "useWhen": "A spatial or shader block sits next to an ordinary block and the substrate must appear to continue through the join.",
+      "avoidWhen": "Either side cannot guarantee its clear colour or pixel ratio, which makes the seam appear under load rather than never.",
+      "treatment": "cross-renderer-handoff",
+      "boundary": "bridge",
+      "layers": [
+        "renderer-state",
+        "material"
+      ],
+      "renderers": [
+        "css",
+        "canvas",
+        "webgl"
+      ],
+      "responsive": "The bridge resolves to the CSS side when the renderer is unavailable or reduced motion is set, so the join never shows a blank frame.",
+      "validation": [
+        "A fallback field renders when the renderer fails, with no gap at the boundary.",
+        "Both sides agree on the clear colour and device pixel ratio at the join."
+      ]
+    },
+    {
+      "id": "dedicated-block",
+      "name": "Dedicated transition block",
+      "status": "ready",
+      "scope": "builtin",
+      "category": "separation",
+      "purpose": "Give the transition its own block when the handoff carries meaning the two neighbours cannot state themselves.",
+      "useWhen": "The move between two blocks needs its own line, mark or pause that belongs to neither of them.",
+      "avoidWhen": "The transition only restates a handoff the two blocks already make, which is a disguised missing handoff.",
+      "treatment": "dedicated-block",
+      "boundary": "bridge",
+      "layers": [
+        "material",
+        "primitive"
+      ],
+      "renderers": [
+        "css"
+      ],
+      "responsive": "The block keeps a reduced minimum height at mobile and under reduced motion, so it never becomes dead scroll.",
+      "validation": [
+        "The block states something neither neighbour states.",
+        "It does not become empty vertical space at any width."
+      ]
+    }
+  ]
+}

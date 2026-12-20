@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "statuses": [
+    { "id": "ready-template", "meaning": "A lifecycle-safe executable Desyium template exists." },
+    { "id": "supported-composition", "meaning": "The system owns a complete build contract assembled from proven capabilities." },
+    { "id": "specialist-adapter", "meaning": "Use the named specialist through a System* adapter after project installation and proof." },
+    { "id": "research-candidate", "meaning": "Known possibility that still needs exact provider research and fresh-consumer proof." }
+  ],
+  "intensityTiers": [
+    { "id": "quiet", "budget": "Supporting micro-interaction or material detail; may repeat when it stays subordinate." },
+    { "id": "featured", "budget": "One block-level mechanism with a clear communication job." },
+    { "id": "signature", "budget": "One primary or at most two compatible signature mechanisms per page." }
+  ],
+  "specialists": [
+    { "id": "three-js", "jobs": ["3D scenes", "custom shaders", "particles", "product viewers", "post-processing"], "provider": "three", "adapter": "Project-owned SystemSpatialExperience boundary", "selectWhen": "The subject has a spatial fact, material behavior, or mechanism that is clearer in 3D.", "avoidWhen": "A flat illustration, SVG, or CSS composition explains it more directly." },
+    { "id": "tresjs", "jobs": ["Vue-declarative Three.js scenes"], "provider": "@tresjs/core", "adapter": "SystemSpatialExperience Vue adapter", "selectWhen": "A Vue project benefits from declarative scene composition and the team accepts the abstraction.", "avoidWhen": "A small imperative factory has clearer ownership or host compatibility is unproven." },
+    { "id": "rive", "jobs": ["interactive vector state machines", "character and product illustration"], "provider": "@rive-app/canvas", "adapter": "SystemRiveExperience", "selectWhen": "An authored vector state machine owns meaningful interaction states.", "avoidWhen": "A simple SVG timeline is sufficient or no authored Rive asset exists." },
+    { "id": "lottie", "jobs": ["authored vector motion", "short explanatory loops"], "provider": "lottie-web", "adapter": "SystemLottieMedia", "selectWhen": "After Effects-authored motion can be exported cleanly and remains readable as a static frame.", "avoidWhen": "The export is large, inaccessible, or used as generic decoration." },
+    { "id": "matter-js", "jobs": ["2D physics", "collision-based brand fields", "direct manipulation"], "provider": "matter-js", "adapter": "SystemPhysicsField", "selectWhen": "Physical behavior is the concept and interaction remains bounded.", "avoidWhen": "Physics is spectacle or interferes with reading and navigation." },
+    { "id": "pixi-js", "jobs": ["high-volume 2D sprites", "filters", "interactive canvas scenes"], "provider": "pixi.js", "adapter": "SystemCanvasExperience", "selectWhen": "A DOM/SVG implementation cannot meet the required sprite or filter throughput.", "avoidWhen": "Ordinary content, charts, or a handful of elements are sufficient." },
+    { "id": "ogl", "jobs": ["small custom WebGL scenes", "shader-led media treatment"], "provider": "ogl", "adapter": "SystemWebGLSurface", "selectWhen": "A compact WebGL renderer is preferable to a full scene graph.", "avoidWhen": "The experience needs the broader Three.js ecosystem or has no shader-specific purpose." },
+    { "id": "maplibre", "jobs": ["interactive maps", "spatial data stories"], "provider": "maplibre-gl", "adapter": "SystemMap", "selectWhen": "Location or geographic change is central to the story or task.", "avoidWhen": "A static diagram or location list communicates the information better." },
+    { "id": "echarts", "jobs": ["data visualization", "coordinated chart stories"], "provider": "echarts", "adapter": "SystemChart", "selectWhen": "Data relationships require a real chart with accessible supporting data.", "avoidWhen": "Decorative numbers or invented evidence are being dressed as analysis." },
+    { "id": "embla", "jobs": ["carousels", "snap galleries", "media rails"], "provider": "embla-carousel-vue", "adapter": "SystemCarousel", "selectWhen": "A finite peer set benefits from direct previous/next, drag, and keyboard navigation.", "avoidWhen": "A grid is easier to scan or essential content would be hidden." },
+    { "id": "photoswipe", "jobs": ["zoomable image galleries", "lightbox media inspection"], "provider": "photoswipe", "adapter": "SystemMediaGallery", "selectWhen": "High-resolution media inspection is a user task.", "avoidWhen": "Images are decorative or a modal would interrupt a short narrative." },
+    { "id": "howler", "jobs": ["spatial or sequenced audio", "sound control"], "provider": "howler", "adapter": "SystemAudioExperience", "selectWhen": "Sound is requested, user-initiated, and contributes meaning.", "avoidWhen": "Autoplay, inaccessible essential information, or brand novelty is the only reason." }
+  ],
+  "features": [
+    {
+      "id": "kinetic-editorial-hero", "name": "Kinetic editorial hero", "status": "ready-template", "family": "typography", "intensity": "featured",
+      "semanticJob": "Make a short proposition feel authored while preserving immediate reading.",
+      "brandSignals": ["editorial", "bold", "expressive type", "kinetic", "direct"], "blockTypes": ["thesis-hero", "brand-story", "manifesto"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["split-text", "timeline", "match-media-context"], "experiences": ["kinetic-headline"], "specialists": [] },
+      "affinities": ["entrance-hierarchy", "procedural-brand-field"], "conflicts": ["text-scramble-system", "continuous-marquee-field"],
+      "performance": "low", "mobile": "Re-split at the mobile measure and reduce travel.", "motionOff": "Normal unsplit heading.", "fallback": "Semantic heading in normal flow.",
+      "proof": ["font-load re-split", "resize re-split", "screen-reader reading", "cleanup"]
+    },
+    {
+      "id": "pinned-mechanism-story", "name": "Pinned mechanism story", "status": "ready-template", "family": "scroll-story", "intensity": "signature",
+      "semanticJob": "Keep one meaningful stage stable while ordered chapters change its state.",
+      "brandSignals": ["process", "mechanism", "system", "technical", "guided"], "blockTypes": ["how-it-works", "problem-mechanism", "product-demonstration", "sticky-scrollytelling"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["scroll-trigger", "timeline", "match-media-context"], "experiences": ["pinned-chapter-story"], "specialists": [] },
+      "affinities": ["svg-route-explainer", "spatial-product-reveal"], "conflicts": ["horizontal-evidence-story", "full-page-smooth-scroll"],
+      "performance": "medium", "mobile": "Unpinned stacked chapters with local state previews.", "motionOff": "All chapters and final states remain in flow.", "fallback": "Ordered semantic sections.",
+      "proof": ["pin only when useful", "keyboard order", "390px stack", "route teardown"]
+    },
+    {
+      "id": "spatial-product-reveal", "name": "Spatial product reveal", "status": "supported-composition", "family": "spatial", "intensity": "signature",
+      "semanticJob": "Reveal a product, material, or mechanism through a scene whose states match the page story.",
+      "brandSignals": ["spatial", "product", "material", "engineering", "cinematic", "dimensional"], "blockTypes": ["thesis-hero", "product-demonstration", "interactive-3d-stage", "product-detail"],
+      "requires": { "components": ["responsive-media"], "primitives": [], "capabilities": ["three-property-choreography", "timeline", "scroll-trigger", "observer", "match-media-context"], "experiences": ["spatial-hero-three"], "specialists": ["three-js"] },
+      "affinities": ["pinned-mechanism-story", "material-response-cards"], "conflicts": ["shader-media-gallery", "particle-brand-world", "webgl-fluid-field"],
+      "performance": "high", "mobile": "Reframe or replace the scene; cap DPR and reduce geometry/material cost.", "motionOff": "Do not initialize WebGL; show a meaningful static or DOM/SVG state.", "fallback": "Responsive media or generated diagram that explains the same fact.",
+      "proof": ["lazy import", "visibility pause", "context-loss fallback", "resource disposal", "low-power tier"]
+    },
+    {
+      "id": "svg-route-explainer", "name": "SVG route explainer", "status": "ready-template", "family": "diagram", "intensity": "featured",
+      "semanticJob": "Trace a real route, sequence, circuit, or process through an authored diagram.",
+      "brandSignals": ["precise", "technical", "route", "blueprint", "diagram", "line"], "blockTypes": ["how-it-works", "problem-mechanism", "timeline-history", "product-demonstration"],
+      "requires": { "components": [], "primitives": ["parallel-lines"], "capabilities": ["draw-svg", "motion-path", "scroll-trigger", "match-media-context"], "experiences": ["svg-motion-path"], "specialists": [] },
+      "affinities": ["pinned-mechanism-story", "kinetic-editorial-hero"], "conflicts": ["particle-brand-world"],
+      "performance": "low", "mobile": "Simplify path geometry and avoid pinning.", "motionOff": "Show the complete path and labeled destination.", "fallback": "Complete static SVG diagram.",
+      "proof": ["path length", "responsive viewBox", "complete static state", "marker alignment"]
+    },
+    {
+      "id": "morphing-state-diagram", "name": "Morphing state diagram", "status": "ready-template", "family": "diagram", "intensity": "featured",
+      "semanticJob": "Show one object changing between meaningful compatible shapes or operating states.",
+      "brandSignals": ["transformation", "adaptive", "fluid geometry", "before and after"], "blockTypes": ["problem-mechanism", "product-demonstration", "interactive-demo"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["morph-svg", "timeline", "match-media-context"], "experiences": ["morphing-state-diagram"], "specialists": [] },
+      "affinities": ["svg-route-explainer"], "conflicts": ["text-scramble-system", "webgl-fluid-field"],
+      "performance": "low", "mobile": "Use fewer shape states.", "motionOff": "Swap labeled states without interpolation.", "fallback": "Side-by-side state diagrams.",
+      "proof": ["compatible SVG paths", "labels survive", "revert", "static comparison"]
+    },
+    {
+      "id": "flip-filtered-collection", "name": "FLIP filtered collection", "status": "ready-template", "family": "layout", "intensity": "featured",
+      "semanticJob": "Preserve object identity while a collection filters, sorts, expands, or changes layout.",
+      "brandSignals": ["collection", "catalogue", "modular", "comparison", "organized"], "blockTypes": ["product-grid", "capability-overview", "resource-discovery", "interactive-demo"],
+      "requires": { "components": ["card", "tabs"], "primitives": [], "capabilities": ["flip", "match-media-context"], "experiences": ["flip-layout-transition"], "specialists": [] },
+      "affinities": ["material-response-cards"], "conflicts": ["horizontal-evidence-story"],
+      "performance": "medium", "mobile": "Animate only transforms for visible items or settle immediately.", "motionOff": "Apply the final collection state.", "fallback": "Accessible filtered grid.",
+      "proof": ["stable IDs", "focus continuity", "rapid filter input", "removed-item handling"]
+    },
+    {
+      "id": "horizontal-evidence-story", "name": "Horizontal evidence story", "status": "ready-template", "family": "scroll-story", "intensity": "signature",
+      "semanticJob": "Turn several comparable proofs into one desktop chapter without hiding mobile content.",
+      "brandSignals": ["portfolio", "cases", "sequence", "gallery", "evidence"], "blockTypes": ["case-study", "testimonial", "customer-logo-wall", "resource-discovery"],
+      "requires": { "components": ["card"], "primitives": [], "capabilities": ["scroll-trigger", "match-media-context"], "experiences": ["testimonial-horizontal-story"], "specialists": [] },
+      "affinities": ["entrance-hierarchy"], "conflicts": ["pinned-mechanism-story", "drag-snap-gallery"],
+      "performance": "medium", "mobile": "Return to vertical or native horizontal flow with direct controls.", "motionOff": "No pin or scrub.", "fallback": "Semantic list or grid.",
+      "proof": ["overflow threshold", "mobile reading", "focus access", "pin cleanup"]
+    },
+    {
+      "id": "drag-snap-gallery", "name": "Drag and snap gallery", "status": "specialist-adapter", "family": "direct-manipulation", "intensity": "featured",
+      "semanticJob": "Let people inspect a finite peer set through direct, keyboard, and button navigation.",
+      "brandSignals": ["tactile", "gallery", "playful", "hands-on", "browse"], "blockTypes": ["product-grid", "case-study", "resource-discovery", "interactive-demo"],
+      "requires": { "components": ["button"], "primitives": [], "capabilities": ["draggable", "inertia", "match-media-context"], "experiences": [], "specialists": ["embla"] },
+      "affinities": ["pointer-depth-stage"], "conflicts": ["horizontal-evidence-story"],
+      "performance": "medium", "mobile": "Native-feeling swipe with visible position and controls.", "motionOff": "Snap without momentum.", "fallback": "Grid or scroll-snap list.",
+      "proof": ["keyboard controls", "touch slop", "focus order", "edge resistance"]
+    },
+    {
+      "id": "pointer-depth-stage", "name": "Bounded pointer depth stage", "status": "ready-template", "family": "input", "intensity": "quiet",
+      "semanticJob": "Add local depth or material response to one focal stage without moving page content.",
+      "brandSignals": ["tactile", "responsive", "depth", "precision", "playful"], "blockTypes": ["thesis-hero", "product-demonstration", "interactive-demo"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["observer", "quick-setters", "match-media-context"], "experiences": ["pointer-parallax-field"], "specialists": [] },
+      "affinities": ["spatial-product-reveal", "material-response-cards"], "conflicts": ["cursor-lens-inspector"],
+      "performance": "low", "mobile": "Use a static composition or bounded touch response only when it has a task.", "motionOff": "Static resting composition.", "fallback": "Normal focal stage.",
+      "proof": ["bounded values", "no layout reads per frame", "pointer leave settle", "reduced motion"]
+    },
+    {
+      "id": "material-response-cards", "name": "Material response cards", "status": "ready-template", "family": "component-effect", "intensity": "quiet",
+      "semanticJob": "Give selected cards a brand-derived surface response tied to the card's content or material.",
+      "brandSignals": ["material", "tactile", "product", "craft", "surface"], "blockTypes": ["product-grid", "capability-overview", "pricing", "interactive-demo"],
+      "requires": { "components": ["card"], "primitives": ["surface-frame", "grain"], "capabilities": ["quick-setters", "match-media-context"], "experiences": ["material-response-cards"], "specialists": [] },
+      "affinities": ["flip-filtered-collection", "pointer-depth-stage"], "conflicts": ["cursor-lens-inspector", "particle-brand-world"],
+      "performance": "low", "mobile": "Use static material states and touch-safe controls.", "motionOff": "Static card treatment with all states intact.", "fallback": "Branded SystemCard treatment.",
+      "proof": ["focus and hover parity", "content contrast", "no universal card tilt", "disabled state"]
+    },
+    {
+      "id": "cursor-lens-inspector", "name": "Cursor lens inspector", "status": "ready-template", "family": "input", "intensity": "featured",
+      "semanticJob": "Reveal detail, alternate material, or technical information under a bounded inspection lens.",
+      "brandSignals": ["inspection", "detail", "scientific", "craft", "comparison"], "blockTypes": ["product-demonstration", "product-detail", "case-study"],
+      "requires": { "components": ["responsive-media"], "primitives": ["surface-frame"], "capabilities": ["observer", "quick-setters", "match-media-context"], "experiences": ["cursor-lens-inspector"], "specialists": [] },
+      "affinities": ["before-after-inspector"], "conflicts": ["pointer-depth-stage", "material-response-cards"],
+      "performance": "medium", "mobile": "Replace hover lens with tap targets, slider, or labeled detail panels.", "motionOff": "Direct static detail view.", "fallback": "Accessible detail gallery.",
+      "proof": ["keyboard alternative", "touch replacement", "bounded clip", "essential details outside lens"]
+    },
+    {
+      "id": "before-after-inspector", "name": "Before and after inspector", "status": "ready-template", "family": "comparison", "intensity": "featured",
+      "semanticJob": "Compare two aligned states through one explicit control.",
+      "brandSignals": ["transformation", "evidence", "comparison", "restoration", "change"], "blockTypes": ["case-study", "problem-mechanism", "product-demonstration"],
+      "requires": { "components": ["slider", "responsive-media"], "primitives": ["surface-frame"], "capabilities": ["quick-setters", "match-media-context"], "experiences": ["before-after-inspector"], "specialists": [] },
+      "affinities": ["cursor-lens-inspector"], "conflicts": ["image-sequence-story"],
+      "performance": "low", "mobile": "Large direct slider and labeled endpoints.", "motionOff": "Direct slider remains functional without interpolation.", "fallback": "Side-by-side labeled media.",
+      "proof": ["keyboard slider", "labels", "aligned crop", "touch target"]
+    },
+    {
+      "id": "image-sequence-story", "name": "Image sequence story", "status": "supported-composition", "family": "media", "intensity": "signature",
+      "semanticJob": "Scrub through authored product or process frames when continuous photographic detail matters.",
+      "brandSignals": ["cinematic", "product", "process", "photographic", "reveal"], "blockTypes": ["thesis-hero", "product-demonstration", "sticky-scrollytelling"],
+      "requires": { "components": ["responsive-media"], "primitives": [], "capabilities": ["scroll-trigger", "match-media-context"], "experiences": [], "specialists": [] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["spatial-product-reveal", "before-after-inspector", "video-scrub-story"],
+      "performance": "high", "mobile": "Use reduced frame count, responsive sources, or video/static poster.", "motionOff": "Show the final representative frame and narrative captions.", "fallback": "Poster image or short direct-control gallery.",
+      "proof": ["preload budget", "decode timing", "responsive frame set", "load failure"]
+    },
+    {
+      "id": "video-scrub-story", "name": "Video scrub story", "status": "supported-composition", "family": "media", "intensity": "signature",
+      "semanticJob": "Map page progress to a short authored video when frame continuity carries the explanation.",
+      "brandSignals": ["cinematic", "product film", "transformation", "atmospheric"], "blockTypes": ["thesis-hero", "product-demonstration", "brand-story"],
+      "requires": { "components": ["responsive-media"], "primitives": [], "capabilities": ["scroll-trigger", "match-media-context"], "experiences": [], "specialists": [] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["image-sequence-story", "spatial-product-reveal"],
+      "performance": "high", "mobile": "Use normal playback, poster, or short chapter clips based on device capability.", "motionOff": "Poster and captions; user-controlled playback remains available.", "fallback": "Poster with transcript or labeled stills.",
+      "proof": ["seek behavior", "codec sources", "poster", "caption/transcript", "data-saver"]
+    },
+    {
+      "id": "shader-media-gallery", "name": "Shader media gallery", "status": "specialist-adapter", "family": "webgl", "intensity": "signature",
+      "semanticJob": "Use one brand-derived shader transition or material response across a curated media set.",
+      "brandSignals": ["digital material", "experimental", "fashion", "art", "fluid media"], "blockTypes": ["case-study", "resource-discovery", "brand-story", "interactive-demo"],
+      "requires": { "components": ["responsive-media"], "primitives": [], "capabilities": ["observer", "quick-setters", "match-media-context"], "experiences": [], "specialists": ["ogl"] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["spatial-product-reveal", "particle-brand-world", "webgl-fluid-field"],
+      "performance": "high", "mobile": "Reduce shader complexity or use direct CSS/media transitions.", "motionOff": "Static media with ordinary gallery navigation.", "fallback": "System media gallery.",
+      "proof": ["texture disposal", "context loss", "DPR cap", "cross-origin assets", "fallback"]
+    },
+    {
+      "id": "particle-brand-world", "name": "Particle brand world", "status": "supported-composition", "family": "spatial", "intensity": "signature",
+      "semanticJob": "Express a brand-specific system of accumulation, flow, attraction, or distribution through particles.",
+      "brandSignals": ["network", "energy", "cosmos", "data", "flow", "particles"], "blockTypes": ["thesis-hero", "procedural-brand-field", "interactive-3d-stage"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["three-property-choreography", "observer", "quick-setters", "match-media-context"], "experiences": [], "specialists": ["three-js"] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["spatial-product-reveal", "shader-media-gallery", "webgl-fluid-field", "material-response-cards"],
+      "performance": "high", "mobile": "Reduce count and interaction or use a static generated field.", "motionOff": "Static representative distribution without WebGL where possible.", "fallback": "Canvas/SVG or image-free CSS field that preserves the topology.",
+      "proof": ["count tiers", "offscreen pause", "input bounds", "resource disposal"]
+    },
+    {
+      "id": "webgl-fluid-field", "name": "WebGL fluid or displacement field", "status": "research-candidate", "family": "webgl", "intensity": "signature",
+      "semanticJob": "Use simulation or displacement only when flow, viscosity, refraction, or transformation is the brand idea.",
+      "brandSignals": ["fluid", "refractive", "organic", "liquid", "experimental"], "blockTypes": ["thesis-hero", "procedural-brand-field"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["observer", "quick-setters", "match-media-context"], "experiences": [], "specialists": ["ogl"] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["spatial-product-reveal", "particle-brand-world", "shader-media-gallery", "morphing-state-diagram"],
+      "performance": "very-high", "mobile": "Static or low-resolution precomputed form.", "motionOff": "Static brand field.", "fallback": "Registered CSS/SVG surface recipe.",
+      "proof": ["GPU tiering", "simulation stability", "context loss", "fallback", "thermal behavior"]
+    },
+    {
+      "id": "procedural-brand-field", "name": "Procedural brand field", "status": "supported-composition", "family": "generative", "intensity": "featured",
+      "semanticJob": "Generate a repeatable background rule from the brand's geometry rather than selecting a fashionable texture.",
+      "brandSignals": ["generative", "systematic", "pattern", "mathematical", "procedural"], "blockTypes": ["thesis-hero", "procedural-brand-field", "brand-story"],
+      "requires": { "components": [], "primitives": ["solid-field"], "capabilities": ["match-media-context"], "experiences": [], "specialists": [] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["particle-brand-world", "webgl-fluid-field"],
+      "performance": "variable", "mobile": "Lower density and preserve copy safe zones.", "motionOff": "Static generated field.", "fallback": "Simplified registered surface recipe.",
+      "proof": ["brand parameter source", "safe zones", "density tiers", "deterministic output"]
+    },
+    {
+      "id": "physics-brand-playground", "name": "Physics brand playground", "status": "specialist-adapter", "family": "physics", "intensity": "signature",
+      "semanticJob": "Let brand objects collide, stack, attract, or settle when physical behavior expresses the subject.",
+      "brandSignals": ["playful", "physical", "kinetic", "objects", "collision"], "blockTypes": ["interactive-demo", "procedural-brand-field", "thesis-hero"],
+      "requires": { "components": ["button"], "primitives": [], "capabilities": ["observer", "match-media-context"], "experiences": [], "specialists": ["matter-js"] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["spatial-product-reveal", "particle-brand-world", "full-page-smooth-scroll"],
+      "performance": "high", "mobile": "Fewer bodies and explicit start/reset controls.", "motionOff": "Stable arranged objects and direct controls.", "fallback": "Static branded composition.",
+      "proof": ["bounded world", "pause offscreen", "reset", "keyboard control", "reduced motion"]
+    },
+    {
+      "id": "rive-state-machine", "name": "Rive state-machine feature", "status": "specialist-adapter", "family": "authored-motion", "intensity": "featured",
+      "semanticJob": "Use a compact authored vector state machine for a character, product, or explanatory control.",
+      "brandSignals": ["character", "illustration", "playful", "state machine", "interactive vector"], "blockTypes": ["thesis-hero", "interactive-demo", "state-boundary", "how-it-works"],
+      "requires": { "components": ["button"], "primitives": [], "capabilities": ["match-media-context"], "experiences": [], "specialists": ["rive"] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["lottie-explainer", "spatial-product-reveal"],
+      "performance": "medium", "mobile": "Use the same state model with reduced autoplay and bounded canvas.", "motionOff": "Set a meaningful state and keep direct controls.", "fallback": "Static SVG/poster plus equivalent controls.",
+      "proof": ["asset ownership", "state labels", "keyboard input", "cleanup", "fallback"]
+    },
+    {
+      "id": "lottie-explainer", "name": "Lottie explanatory loop", "status": "specialist-adapter", "family": "authored-motion", "intensity": "quiet",
+      "semanticJob": "Play a short vector explanation at the relevant reading moment.",
+      "brandSignals": ["illustration", "diagram", "friendly", "loop", "vector"], "blockTypes": ["how-it-works", "capability-overview", "state-boundary"],
+      "requires": { "components": ["responsive-media"], "primitives": [], "capabilities": ["scroll-trigger", "match-media-context"], "experiences": [], "specialists": ["lottie"] },
+      "affinities": ["entrance-hierarchy"], "conflicts": ["rive-state-machine", "spatial-product-reveal"],
+      "performance": "medium", "mobile": "Load only when near view and avoid continuous background loops.", "motionOff": "Poster or final vector frame.", "fallback": "SVG/poster and text explanation.",
+      "proof": ["JSON size", "renderer choice", "pause offscreen", "poster", "cleanup"]
+    },
+    {
+      "id": "data-story-stage", "name": "Data story stage", "status": "specialist-adapter", "family": "data", "intensity": "featured",
+      "semanticJob": "Coordinate real chart states with narrative chapters while preserving access to the underlying values.",
+      "brandSignals": ["data", "evidence", "analysis", "measurement", "change over time"], "blockTypes": ["metric-proof", "case-study", "dashboard-overview", "sticky-scrollytelling"],
+      "requires": { "components": ["chart"], "primitives": [], "capabilities": ["scroll-trigger", "timeline", "match-media-context"], "experiences": [], "specialists": ["echarts"] },
+      "affinities": ["pinned-mechanism-story"], "conflicts": ["particle-brand-world", "continuous-marquee-field"],
+      "performance": "medium", "mobile": "Use discrete chart states and a table or summary beneath.", "motionOff": "Direct state controls and complete data access.", "fallback": "SystemChart plus accessible data table.",
+      "proof": ["real data", "chart semantics", "keyboard state controls", "resize", "cleanup"]
+    },
+    {
+      "id": "interactive-map-story", "name": "Interactive map story", "status": "specialist-adapter", "family": "spatial-data", "intensity": "signature",
+      "semanticJob": "Explain location, route, distribution, or geographic change through a controlled map narrative.",
+      "brandSignals": ["location", "travel", "route", "geographic", "place"], "blockTypes": ["case-study", "interactive-demo", "sticky-scrollytelling"],
+      "requires": { "components": ["map"], "primitives": [], "capabilities": ["scroll-trigger", "match-media-context"], "experiences": [], "specialists": ["maplibre"] },
+      "affinities": ["pinned-mechanism-story"], "conflicts": ["spatial-product-reveal", "full-page-smooth-scroll"],
+      "performance": "high", "mobile": "Use discrete locations, direct controls, and a corresponding list.", "motionOff": "Jump between labeled map states.", "fallback": "Static map/diagram and location list.",
+      "proof": ["keyboard map alternative", "location list", "token attribution", "lazy load", "cleanup"]
+    },
+    {
+      "id": "text-scramble-system", "name": "Text scramble system", "status": "ready-template", "family": "typography", "intensity": "quiet",
+      "semanticJob": "Use a brief decode or text replacement where language transformation belongs to the product or identity.",
+      "brandSignals": ["coded", "technical", "terminal", "translation", "decode"], "blockTypes": ["thesis-hero", "interactive-demo", "state-boundary"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["text-effects", "timeline", "match-media-context"], "experiences": ["text-scramble-system"], "specialists": [] },
+      "affinities": ["svg-route-explainer"], "conflicts": ["kinetic-editorial-hero", "continuous-marquee-field"],
+      "performance": "low", "mobile": "Shorter duration; never scramble essential controls.", "motionOff": "Final text appears immediately.", "fallback": "Normal text.",
+      "proof": ["accessible name stability", "final text timing", "no essential label delay", "cleanup"]
+    },
+    {
+      "id": "continuous-marquee-field", "name": "Continuous marquee field", "status": "ready-template", "family": "typography", "intensity": "quiet",
+      "semanticJob": "Carry nonessential repeated identity, inventory, or partner context across a bounded strip.",
+      "brandSignals": ["editorial", "culture", "fashion", "broadcast", "continuous"], "blockTypes": ["customer-logo-wall", "brand-story", "immediate-proof"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["modifiers-snap", "match-media-context"], "experiences": ["continuous-marquee-field"], "specialists": [] },
+      "affinities": ["entrance-hierarchy"], "conflicts": ["kinetic-editorial-hero", "text-scramble-system", "data-story-stage"],
+      "performance": "low", "mobile": "Slow or replace with wrapping static list.", "motionOff": "Wrapped static list.", "fallback": "Semantic list.",
+      "proof": ["seamless loop", "duplicate aria-hidden content", "pause control where needed", "reduced motion"]
+    },
+    {
+      "id": "magnetic-action-cluster", "name": "Magnetic action cluster", "status": "ready-template", "family": "component-effect", "intensity": "quiet",
+      "semanticJob": "Give one primary action cluster a small bounded attraction response that matches a tactile brand.",
+      "brandSignals": ["tactile", "playful", "responsive", "physical"], "blockTypes": ["thesis-hero", "primary-conversion", "final-cta"],
+      "requires": { "components": ["button"], "primitives": [], "capabilities": ["observer", "quick-setters", "match-media-context"], "experiences": ["magnetic-action-cluster"], "specialists": [] },
+      "affinities": ["pointer-depth-stage"], "conflicts": ["physics-brand-playground"],
+      "performance": "low", "mobile": "Normal button behavior.", "motionOff": "Normal SystemButton states.", "fallback": "Brand treatment and registered micro-effect only.",
+      "proof": ["small displacement", "focus unaffected", "touch disabled", "settle on leave"]
+    },
+    {
+      "id": "full-page-smooth-scroll", "name": "Full-page smooth-scroll owner", "status": "supported-composition", "family": "scroll", "intensity": "signature",
+      "semanticJob": "Adopt one deliberate page-wide scroll owner when cinematic pacing is part of the experience.",
+      "brandSignals": ["cinematic", "portfolio", "immersive", "paced"], "blockTypes": ["brand-story", "sticky-scrollytelling", "interactive-3d-stage"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["scroll-smoother", "scroll-trigger", "match-media-context"], "experiences": [], "specialists": [] },
+      "affinities": ["kinetic-editorial-hero"], "conflicts": ["pinned-mechanism-story", "interactive-map-story", "physics-brand-playground"],
+      "performance": "medium", "mobile": "Prefer native scrolling unless the mobile direction proves a need.", "motionOff": "Native scrolling.", "fallback": "Native document scroll.",
+      "proof": ["single scroll owner", "anchor restoration", "focus navigation", "nested scrollers", "route cleanup"]
+    },
+    {
+      "id": "page-transition-continuity", "name": "Page transition continuity", "status": "supported-composition", "family": "navigation", "intensity": "featured",
+      "semanticJob": "Preserve one real object or surface relationship across route changes without delaying navigation.",
+      "brandSignals": ["continuity", "portfolio", "editorial", "product browsing"], "blockTypes": ["product-grid", "product-detail", "resource-discovery", "case-study"],
+      "requires": { "components": [], "primitives": [], "capabilities": ["flip", "timeline", "match-media-context"], "experiences": [], "specialists": [] },
+      "affinities": ["flip-filtered-collection"], "conflicts": ["full-page-smooth-scroll"],
+      "performance": "medium", "mobile": "Short fade/continuity move or immediate route change.", "motionOff": "Immediate navigation and focus restoration.", "fallback": "Normal router navigation.",
+      "proof": ["router lifecycle", "focus restoration", "load failure", "history navigation"]
+    }
+  ]
+}

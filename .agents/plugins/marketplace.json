@@ -1,0 +1,20 @@
+{
+  "name": "dysium",
+  "interface": {
+    "displayName": "Dysium"
+  },
+  "plugins": [
+    {
+      "name": "dysium",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dysium"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

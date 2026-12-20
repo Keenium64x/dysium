@@ -1,0 +1,2247 @@
+{
+  "schemaVersion": 2,
+  "evidence": {
+    "uswds-card": {
+      "title": "USWDS Card",
+      "url": "https://designsystem.digital.gov/components/card/",
+      "supports": "A card is a flexible content container and must not imply one frozen page section design."
+    },
+    "uswds-button": {
+      "title": "USWDS Button",
+      "url": "https://designsystem.digital.gov/components/button/",
+      "supports": "Clear action hierarchy and restrained button use."
+    },
+    "govuk-details": {
+      "title": "GOV.UK Details",
+      "url": "https://design-system.service.gov.uk/components/details/",
+      "supports": "Disclosure is for optional content and should not hide information most users need."
+    },
+    "carbon-patterns": {
+      "title": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/",
+      "supports": "Reusable component and pattern taxonomy for application experiences."
+    },
+    "polaris-components": {
+      "title": "Shopify Polaris components",
+      "url": "https://polaris-react.shopify.com/components",
+      "supports": "Commerce and application component/pattern coverage."
+    },
+    "desyium-block-contract": {
+      "title": "Desyium block contract",
+      "url": "https://www.npmjs.com/package/@keenium86x/desyium",
+      "supports": "Blocks own communication/action jobs, content contracts, and handoffs while visual realization stays brand-controlled."
+    }
+  },
+  "contract": {
+    "hierarchy": [
+      "page purpose",
+      "ordered block types",
+      "content contract",
+      "component jobs",
+      "primitive roles",
+      "executable block implementation"
+    ],
+    "rule": "A block type specifies what must be communicated, caused, and handed off. It does not prescribe one layout, provider, visual style, or animation.",
+    "layoutOwnerRule": "The block type names purpose, content, responsive behavior, and connection behavior. The page or executable block owns the selected layout record, grid strategy, spacing, and implementation details.",
+    "handoffRule": "Every block begins with an audience state and ends with a different understanding, confidence, choice, or action that the next block can receive.",
+    "connectionRule": "Desyium compiles each block description into an entry and exit profile. The adjacent-pair resolver combines both profiles before choosing a boundary, material, gradient, lighting source, field depth, geometry, or motion treatment."
+  },
+  "types": [
+    {
+      "id": "global-navigation",
+      "category": "Orientation",
+      "job": "Orient the visitor, expose primary destinations, and preserve access to the main action.",
+      "whenToUse": "On multi-destination websites or applications where visitors need persistent orientation.",
+      "whenNotToUse": "Do not add complex navigation to a single-purpose flow that needs one obvious path.",
+      "incomingState": "The visitor needs to know where they are and what destinations exist.",
+      "outgoingState": "The visitor can move to a destination or continue the current page with confidence.",
+      "contentContract": [
+        "brand identity",
+        "primary destinations",
+        "current location",
+        "primary action",
+        "mobile navigation control"
+      ],
+      "primaryAction": "Navigate to a chosen destination.",
+      "secondaryAction": "Invoke the site or product primary action.",
+      "componentRoles": ["logo", "link", "navigation-menu", "button", "drawer"],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Use the 12-column large and 8-column intermediate systems; recompose destinations into an accessible mobile disclosure without changing their information order.",
+      "accessibilityPerformance": "Semantic navigation, current-page indication, keyboard operation, focus management, and no layout-blocking decorative runtime.",
+      "successMeasure": "Visitors can identify the site, current area, and next destination quickly.",
+      "failureModes": [
+        "Too many equal-priority destinations.",
+        "Mobile menu loses actions or focus."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "thesis-hero",
+      "category": "Opening",
+      "job": "State the page's dominant promise, relevance, and immediate next action.",
+      "whenToUse": "At the start of a page that must establish one clear thesis.",
+      "whenNotToUse": "Do not use multiple hero-like openings or delay the thesis behind atmosphere.",
+      "incomingState": "The visitor has a broad question about relevance and value.",
+      "outgoingState": "The visitor understands the promise and chooses to explore evidence or act.",
+      "contentContract": [
+        "eyebrow or context",
+        "one claim",
+        "supporting meaning",
+        "primary action",
+        "optional secondary action",
+        "optional proof or media"
+      ],
+      "primaryAction": "Take the page's highest-value next step.",
+      "secondaryAction": "Explore supporting evidence or detail.",
+      "componentRoles": ["button", "link", "responsive-media"],
+      "primitiveRoles": ["foundation", "lighting", "structure"],
+      "responsiveBehaviour": "Compose on 12 columns at large, 8 at intermediate, and one semantic reading-order column on mobile; the claim precedes supporting media.",
+      "accessibilityPerformance": "Heading hierarchy and actions remain readable without the visual surface; hero effects must have static fallbacks.",
+      "successMeasure": "The core promise and next action are understood without relying on decoration.",
+      "failureModes": [
+        "Several competing claims.",
+        "Visual effect becomes the message.",
+        "Vague action label."
+      ],
+      "sourceIds": ["desyium-block-contract", "uswds-button"]
+    },
+    {
+      "id": "immediate-proof",
+      "category": "Evidence",
+      "job": "Support the opening claim with compact credible evidence before skepticism grows.",
+      "whenToUse": "Immediately after or within an opening when trust is a primary barrier.",
+      "whenNotToUse": "Do not use unsourced vanity numbers or logo decoration without a claim relationship.",
+      "incomingState": "The visitor understands the claim but has not yet trusted it.",
+      "outgoingState": "The visitor has a concrete reason to continue.",
+      "contentContract": [
+        "proof heading",
+        "metrics, logos, ratings, or source-backed statement",
+        "qualification or source"
+      ],
+      "primaryAction": "Continue to the mechanism or evidence detail.",
+      "secondaryAction": "Inspect the evidence source when useful.",
+      "componentRoles": ["stat", "logo", "link"],
+      "primitiveRoles": ["structure"],
+      "responsiveBehaviour": "Keep each value attached to its label and source; stack rather than squeeze on mobile.",
+      "accessibilityPerformance": "Text alternatives for logos, semantic values, and no count-up dependency for comprehension.",
+      "successMeasure": "Evidence is specific, legible, and adjacent to the claim it supports.",
+      "failureModes": [
+        "Proof is generic or unsourced.",
+        "Too many unrelated metrics."
+      ],
+      "artifactEvidence": {
+        "rule": "Used when the project brand declares truth.evidencePolicy artifact-only: it has no sourced numbers, logos or customer results, so the proof is something the visitor can inspect.",
+        "contentContract": [
+          "proof heading",
+          "inspectable artifact, mechanism demonstration, or process step",
+          "what it shows and where it can be inspected"
+        ],
+        "componentRoles": ["responsive-media", "link"],
+        "successMeasure": "The visitor can inspect a concrete artifact or mechanism adjacent to the claim it supports."
+      },
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "problem-mechanism",
+      "category": "Understanding",
+      "job": "Name the audience problem and explain the mechanism causing it.",
+      "whenToUse": "When the visitor must recognize a problem before the solution makes sense.",
+      "whenNotToUse": "Do not manufacture anxiety for a problem the audience already understands.",
+      "incomingState": "The visitor senses a difficulty but may not understand its cause or stakes.",
+      "outgoingState": "The visitor can name the problem and why the current approach fails.",
+      "contentContract": [
+        "problem statement",
+        "audience consequence",
+        "causal mechanism",
+        "optional evidence",
+        "bridge to solution"
+      ],
+      "primaryAction": "Continue to the proposed solution.",
+      "secondaryAction": "Inspect supporting evidence.",
+      "componentRoles": ["stat", "responsive-media", "link"],
+      "primitiveRoles": ["structure", "transition"],
+      "responsiveBehaviour": "Preserve cause-before-consequence ordering and reduce parallel comparisons to a mobile sequence.",
+      "accessibilityPerformance": "Meaning remains in text; diagrams need text equivalents.",
+      "successMeasure": "The audience can explain why the problem occurs and why it matters.",
+      "failureModes": [
+        "Problem is exaggerated.",
+        "Symptoms are confused with causes."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "product-demonstration",
+      "category": "Understanding",
+      "job": "Show the product, service, or mechanism performing the promised task.",
+      "whenToUse": "When seeing operation will resolve more doubt than additional claims.",
+      "whenNotToUse": "Do not use decorative mockups that reveal no useful behavior.",
+      "incomingState": "The visitor understands the promise but needs to see how it works.",
+      "outgoingState": "The visitor can picture the solution in actual use.",
+      "contentContract": [
+        "scenario",
+        "demonstrated input",
+        "observable behavior",
+        "result",
+        "explanation or annotation"
+      ],
+      "primaryAction": "Try, request, or inspect the solution.",
+      "secondaryAction": "Continue to capabilities or workflow.",
+      "componentRoles": ["responsive-media", "button", "tabs", "dialog"],
+      "primitiveRoles": ["frame", "lighting"],
+      "responsiveBehaviour": "Reframe media rather than scaling illegibly; provide a mobile sequence or alternate crop.",
+      "accessibilityPerformance": "Captions/transcript for video, pause controls, reduced-motion alternative, and a textual explanation.",
+      "successMeasure": "The audience understands one real workflow or result.",
+      "failureModes": [
+        "Demo is too small to read.",
+        "Animation has no explanatory purpose."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "sequential-features",
+      "category": "Capabilities",
+      "job": "Explain a small ordered series of capabilities as one developing story.",
+      "whenToUse": "When capabilities build on one another or map to a workflow.",
+      "whenNotToUse": "Do not force unrelated features into an artificial sequence.",
+      "incomingState": "The visitor understands the overall solution but not its important stages.",
+      "outgoingState": "The visitor can connect each capability to a step or outcome.",
+      "contentContract": [
+        "sequence thesis",
+        "ordered feature items",
+        "benefit per item",
+        "optional media or proof",
+        "sequence conclusion"
+      ],
+      "primaryAction": "Explore the relevant capability or proceed to conversion.",
+      "secondaryAction": "Move between feature steps.",
+      "componentRoles": ["tabs", "accordion", "responsive-media", "link"],
+      "primitiveRoles": ["structure", "transition"],
+      "responsiveBehaviour": "Use 12/8-column composition for related media and text; preserve the explicit order as a mobile stack.",
+      "accessibilityPerformance": "Do not require scroll-jacking; active sequence state must be announced and keyboard accessible.",
+      "successMeasure": "Visitors remember the ordered capability story, not a disconnected feature list.",
+      "failureModes": ["Too many steps.", "Sticky treatment traps the user."],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "capability-overview",
+      "category": "Capabilities",
+      "job": "Provide a scannable map of the solution's major capability groups.",
+      "whenToUse": "When visitors need breadth before choosing a deeper path.",
+      "whenNotToUse": "Do not turn every minor feature into an equal card.",
+      "incomingState": "The visitor understands the thesis but needs an overview of coverage.",
+      "outgoingState": "The visitor can select the capability most relevant to them.",
+      "contentContract": [
+        "overview heading",
+        "capability groups",
+        "one outcome per group",
+        "optional link per group"
+      ],
+      "primaryAction": "Choose a capability path.",
+      "secondaryAction": "Continue to a recommended use case.",
+      "componentRoles": ["card", "link", "icon-button"],
+      "primitiveRoles": ["pattern"],
+      "responsiveBehaviour": "Use meaningful 12/8-column grouping and reduce to a scannable mobile list without hiding essential items.",
+      "accessibilityPerformance": "Semantic headings and links; cards are not giant nested controls.",
+      "successMeasure": "Visitors can locate the relevant capability without reading every item.",
+      "failureModes": [
+        "Everything has equal emphasis.",
+        "Card grid replaces information architecture."
+      ],
+      "sourceIds": ["uswds-card", "desyium-block-contract"]
+    },
+    {
+      "id": "use-case-chapter",
+      "category": "Relevance",
+      "job": "Translate capabilities into one audience, scenario, and desired outcome.",
+      "whenToUse": "When different audiences need distinct relevance paths.",
+      "whenNotToUse": "Do not create near-duplicate chapters that differ only by audience label.",
+      "incomingState": "The visitor knows the capabilities but needs proof they fit their situation.",
+      "outgoingState": "The visitor can picture applying the solution in their own context.",
+      "contentContract": [
+        "audience or scenario",
+        "starting condition",
+        "applied capabilities",
+        "outcome",
+        "proof or example"
+      ],
+      "primaryAction": "Explore or start the relevant solution.",
+      "secondaryAction": "Compare another use case.",
+      "componentRoles": ["tabs", "card", "responsive-media", "button"],
+      "primitiveRoles": ["foundation", "transition"],
+      "responsiveBehaviour": "Keep scenario, action, and result in reading order; replace dense tab sets with disclosures on mobile when necessary.",
+      "accessibilityPerformance": "Selected audience is explicit; content is reachable without pointer-only interaction.",
+      "successMeasure": "The target audience recognizes their situation and next step.",
+      "failureModes": [
+        "Generic copy with audience labels swapped.",
+        "Too many audiences in one block."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "how-it-works",
+      "category": "Understanding",
+      "job": "Explain the minimum sequence required to achieve the promised result.",
+      "whenToUse": "When process uncertainty blocks adoption.",
+      "whenNotToUse": "Do not add steps merely to fill a standard layout.",
+      "incomingState": "The visitor understands value but not the path to receiving it.",
+      "outgoingState": "The visitor can anticipate the process, effort, and result.",
+      "contentContract": [
+        "process promise",
+        "ordered steps",
+        "actor and action per step",
+        "result",
+        "time or requirement when relevant"
+      ],
+      "primaryAction": "Begin the process.",
+      "secondaryAction": "Inspect implementation detail.",
+      "componentRoles": ["stat", "responsive-media", "button", "accordion"],
+      "primitiveRoles": ["structure"],
+      "responsiveBehaviour": "Maintain explicit order; transform horizontal steps into a vertical mobile sequence.",
+      "accessibilityPerformance": "Use an ordered list and avoid animation-only step meaning.",
+      "successMeasure": "Visitors can retell the process and know what is expected of them.",
+      "failureModes": [
+        "Steps describe product features instead of actions.",
+        "Critical requirements are hidden."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "case-study",
+      "category": "Evidence",
+      "job": "Prove a transformation through a specific customer, context, intervention, and result.",
+      "whenToUse": "When a credible analogous outcome will reduce risk.",
+      "whenNotToUse": "Do not disguise a testimonial as a case study without context or results.",
+      "incomingState": "The visitor understands the mechanism but needs real-world proof.",
+      "outgoingState": "The visitor sees an analogous path from problem to measurable result.",
+      "contentContract": [
+        "customer or scenario",
+        "starting condition",
+        "intervention",
+        "result",
+        "metrics or evidence",
+        "attribution"
+      ],
+      "primaryAction": "Read the full case or start a similar path.",
+      "secondaryAction": "Inspect related proof.",
+      "componentRoles": ["quote", "stat", "responsive-media", "link"],
+      "primitiveRoles": ["foundation", "material"],
+      "responsiveBehaviour": "Keep problem-intervention-result order and attach metrics to their qualifications.",
+      "accessibilityPerformance": "Media alternatives and readable source attribution.",
+      "successMeasure": "The visitor can identify the analogous problem and credible result.",
+      "failureModes": [
+        "No measurable or observable result.",
+        "Customer logo carries all credibility."
+      ],
+      "artifactEvidence": {
+        "rule": "Used when the project brand declares truth.evidencePolicy artifact-only: the case is told through what was built and how, not through numbers or a customer nobody can name.",
+        "contentContract": [
+          "scenario",
+          "starting condition",
+          "intervention and the author's own role",
+          "observable outcome: the artifact, its before and after state, or the process record",
+          "where the artifact can be inspected"
+        ],
+        "componentRoles": ["responsive-media", "link"],
+        "successMeasure": "The visitor can identify the analogous problem and inspect what was built to address it."
+      },
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "testimonial",
+      "category": "Evidence",
+      "job": "Provide attributed human testimony supporting one relevant claim.",
+      "whenToUse": "When audience language or human experience adds proof not captured by metrics.",
+      "whenNotToUse": "Do not use anonymous or generic praise.",
+      "incomingState": "The visitor wants human reassurance or contextual experience.",
+      "outgoingState": "The visitor has a credible peer perspective on the claim.",
+      "contentContract": [
+        "specific quotation",
+        "person",
+        "role or context",
+        "organization when relevant",
+        "optional portrait"
+      ],
+      "primaryAction": "Continue to the supported decision.",
+      "secondaryAction": "Inspect the full story.",
+      "componentRoles": ["quote", "avatar", "link"],
+      "primitiveRoles": ["material"],
+      "responsiveBehaviour": "Keep quote and attribution together; avoid carousels that hide essential testimony.",
+      "accessibilityPerformance": "Quotation semantics, meaningful attribution, and manual controls if a carousel is used.",
+      "successMeasure": "The testimony is specific enough to support a named claim.",
+      "failureModes": [
+        "Generic praise.",
+        "Auto-rotating carousel hides content."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "metric-proof",
+      "category": "Evidence",
+      "job": "Support a claim through comparable, sourced quantitative results.",
+      "whenToUse": "When numbers genuinely explain scale, performance, or outcome.",
+      "whenNotToUse": "Do not use vanity metrics or unsourced precision.",
+      "incomingState": "The visitor needs objective evidence for a claim.",
+      "outgoingState": "The visitor can compare concrete outcomes and their context.",
+      "contentContract": [
+        "metric values",
+        "units",
+        "labels",
+        "timeframe or basis",
+        "source or qualification"
+      ],
+      "primaryAction": "Proceed with increased confidence.",
+      "secondaryAction": "Inspect methodology or source.",
+      "componentRoles": ["stat", "link"],
+      "primitiveRoles": ["structure"],
+      "responsiveBehaviour": "Keep units and qualifications attached to values; stack comparisons on mobile.",
+      "accessibilityPerformance": "Readable numbers without count-up animation dependency.",
+      "successMeasure": "Each number has a clear claim, unit, and source.",
+      "failureModes": [
+        "Large numbers without context.",
+        "Animated counts delay comprehension."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "customer-logo-wall",
+      "category": "Evidence",
+      "job": "Demonstrate recognizable adoption or affiliation through an honest set of customer identities.",
+      "whenToUse": "When recognizable customer relationships are relevant proof.",
+      "whenNotToUse": "Do not use logos as decoration or imply endorsement beyond permission.",
+      "incomingState": "The visitor is checking whether credible organizations use or trust the offering.",
+      "outgoingState": "The visitor recognizes adoption among relevant peers.",
+      "contentContract": [
+        "proof heading",
+        "approved logos",
+        "relationship qualifier when necessary"
+      ],
+      "primaryAction": "Continue to deeper evidence.",
+      "secondaryAction": "Open a related case study.",
+      "componentRoles": ["logo", "link"],
+      "primitiveRoles": ["pattern"],
+      "responsiveBehaviour": "Maintain legible logos and balanced grouping; reduce columns without shrinking marks excessively.",
+      "accessibilityPerformance": "Accessible organization names and optimized image assets.",
+      "successMeasure": "The set communicates relevant credibility rather than quantity.",
+      "failureModes": [
+        "Tiny unreadable logo grid.",
+        "Unclear relationship or permission."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "comparison",
+      "category": "Decision",
+      "job": "Help the visitor choose by comparing meaningful alternatives against explicit criteria.",
+      "whenToUse": "When a real decision depends on differences between options.",
+      "whenNotToUse": "Do not invent biased criteria or compare incomparable products.",
+      "incomingState": "The visitor understands alternatives but cannot yet choose.",
+      "outgoingState": "The visitor can select an option based on criteria they understand.",
+      "contentContract": [
+        "alternatives",
+        "decision criteria",
+        "values or evidence",
+        "recommended fit",
+        "qualification"
+      ],
+      "primaryAction": "Choose or explore the best-fit option.",
+      "secondaryAction": "Ask for help or inspect detail.",
+      "componentRoles": ["data-table", "card", "badge", "button"],
+      "primitiveRoles": ["structure"],
+      "responsiveBehaviour": "Use a true table for cross-comparison where possible; on mobile preserve criteria within each option or offer focused comparison.",
+      "accessibilityPerformance": "Correct table headers, no color-only wins, and horizontal scroll with context when unavoidable.",
+      "successMeasure": "Visitors understand why one option fits them.",
+      "failureModes": [
+        "Too many criteria.",
+        "Recommended option is visually coerced rather than justified."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "pricing",
+      "category": "Decision",
+      "job": "Explain price, included value, billing conditions, and the path to purchase or contact.",
+      "whenToUse": "When pricing is a meaningful decision input or conversion point.",
+      "whenNotToUse": "Do not show misleading starting prices without conditions.",
+      "incomingState": "The visitor understands value and needs cost and package clarity.",
+      "outgoingState": "The visitor can choose a plan or know how pricing will be determined.",
+      "contentContract": [
+        "plans or pricing method",
+        "price and interval",
+        "included value",
+        "limits",
+        "recommended fit",
+        "action",
+        "qualification"
+      ],
+      "primaryAction": "Select a plan, buy, or request pricing.",
+      "secondaryAction": "Compare features or contact sales.",
+      "componentRoles": ["price", "card", "badge", "button", "tooltip"],
+      "primitiveRoles": ["foundation", "frame"],
+      "responsiveBehaviour": "Preserve comparable fields and put the action after plan meaning; stack without hiding differences.",
+      "accessibilityPerformance": "Unambiguous price reading order and no tooltip-only terms.",
+      "successMeasure": "Visitors know cost, fit, and the next commercial step.",
+      "failureModes": [
+        "Hidden qualifications.",
+        "Every plan is visually dominant."
+      ],
+      "sourceIds": ["desyium-block-contract", "uswds-button"]
+    },
+    {
+      "id": "faq",
+      "category": "Objection handling",
+      "job": "Resolve recurring non-primary questions that block action.",
+      "whenToUse": "Near a decision point when specific unanswered questions remain.",
+      "whenNotToUse": "Do not hide essential product, legal, or process information inside an FAQ.",
+      "incomingState": "The visitor is nearly ready but has recognizable questions or objections.",
+      "outgoingState": "The visitor has answers and can proceed or seek support.",
+      "contentContract": [
+        "real questions in audience language",
+        "direct answers",
+        "links to deeper policy or support when necessary"
+      ],
+      "primaryAction": "Proceed to the next decision or action.",
+      "secondaryAction": "Contact support or inspect detail.",
+      "componentRoles": ["accordion", "link"],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Maintain question-answer association and usable tap targets at every width.",
+      "accessibilityPerformance": "Accessible disclosure semantics and essential content kept outside optional details.",
+      "successMeasure": "The block reduces known support or conversion objections.",
+      "failureModes": [
+        "Marketing copy posed as questions.",
+        "Critical information is hidden."
+      ],
+      "sourceIds": ["govuk-details", "desyium-block-contract"]
+    },
+    {
+      "id": "trust-security",
+      "category": "Objection handling",
+      "job": "Explain concrete security, privacy, compliance, reliability, or guarantee evidence.",
+      "whenToUse": "When risk, data handling, reliability, or policy is a material decision barrier.",
+      "whenNotToUse": "Do not display security theater without verifiable substance.",
+      "incomingState": "The visitor needs risk evidence before committing.",
+      "outgoingState": "The visitor understands the relevant protections and where to verify them.",
+      "contentContract": [
+        "risk topic",
+        "specific controls or commitments",
+        "certification or policy evidence",
+        "scope and limitations",
+        "verification link"
+      ],
+      "primaryAction": "Proceed with confidence or inspect documentation.",
+      "secondaryAction": "Contact security, legal, or support.",
+      "componentRoles": ["badge", "accordion", "link", "alert"],
+      "primitiveRoles": ["structure"],
+      "responsiveBehaviour": "Keep evidence and scope adjacent and use readable disclosure on mobile.",
+      "accessibilityPerformance": "Evidence conveyed in text rather than badges alone.",
+      "successMeasure": "The visitor can name the protections relevant to their risk.",
+      "failureModes": [
+        "Logo-only compliance claims.",
+        "No scope or limitations."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "primary-conversion",
+      "category": "Conversion",
+      "job": "Collect or trigger the minimum information required for the page's primary conversion.",
+      "whenToUse": "When the visitor has enough understanding and confidence to begin the intended workflow.",
+      "whenNotToUse": "Do not request unnecessary data or interrupt before value is established.",
+      "incomingState": "The visitor is ready to take the primary action.",
+      "outgoingState": "The visitor has entered or completed the conversion workflow with clear feedback.",
+      "contentContract": [
+        "conversion promise",
+        "minimum fields or action",
+        "privacy or expectation statement",
+        "success state",
+        "error recovery"
+      ],
+      "primaryAction": "Submit, start, book, buy, or request.",
+      "secondaryAction": "Use an alternate contact or learn what happens next.",
+      "componentRoles": [
+        "form-control",
+        "text-input",
+        "select",
+        "date-picker",
+        "button",
+        "alert",
+        "progress"
+      ],
+      "primitiveRoles": ["foundation", "frame"],
+      "responsiveBehaviour": "Use the 12/8-column systems for context and form; on mobile preserve field order and full-width action territory.",
+      "accessibilityPerformance": "Labels, errors, focus movement, autocomplete, status announcements, and no visual effects that impede input.",
+      "successMeasure": "Eligible visitors can complete the action with minimal uncertainty and errors.",
+      "failureModes": [
+        "Too many fields.",
+        "No post-submit expectation.",
+        "Error state loses user input."
+      ],
+      "sourceIds": ["desyium-block-contract", "uswds-button"]
+    },
+    {
+      "id": "final-cta",
+      "category": "Conversion",
+      "job": "Conclude the narrative with one specific action and enough context to commit.",
+      "whenToUse": "After the page has provided the understanding and proof needed for action.",
+      "whenNotToUse": "Do not repeat the hero without incorporating the page's accumulated meaning.",
+      "incomingState": "The visitor has sufficient understanding or evidence to act.",
+      "outgoingState": "The visitor enters the next workflow or deliberately declines.",
+      "contentContract": [
+        "decision summary",
+        "specific action",
+        "expectation or reassurance",
+        "optional alternate path"
+      ],
+      "primaryAction": "Enter the conversion workflow.",
+      "secondaryAction": "Choose a legitimate lower-commitment next step.",
+      "componentRoles": ["button", "link"],
+      "primitiveRoles": ["foundation", "lighting"],
+      "responsiveBehaviour": "Keep action after explanation and give it sufficient mobile territory.",
+      "accessibilityPerformance": "Action is specific, keyboard accessible, and readable without animation.",
+      "successMeasure": "There is one dominant low-ambiguity next step.",
+      "failureModes": [
+        "Several equal actions.",
+        "Generic repeat of opening copy."
+      ],
+      "sourceIds": ["desyium-block-contract", "uswds-button"]
+    },
+    {
+      "id": "footer",
+      "category": "Orientation",
+      "job": "Close the site experience with durable navigation, identity, legal, and contact routes.",
+      "whenToUse": "On sites with supporting destinations and organization information.",
+      "whenNotToUse": "Do not turn the footer into an unstructured duplicate sitemap.",
+      "incomingState": "The visitor reached the page end or is looking for a secondary route.",
+      "outgoingState": "The visitor can navigate, verify identity, or find required policy/contact information.",
+      "contentContract": [
+        "brand identity",
+        "grouped supporting navigation",
+        "contact or location",
+        "legal and policy links",
+        "copyright or ownership"
+      ],
+      "primaryAction": "Navigate to a supporting destination.",
+      "secondaryAction": "Contact, subscribe, or return to primary navigation.",
+      "componentRoles": ["logo", "link", "button"],
+      "primitiveRoles": ["transition", "material"],
+      "responsiveBehaviour": "Use meaningful 12/8-column groups and recompose into labeled mobile groups without changing information hierarchy.",
+      "accessibilityPerformance": "Semantic footer/navigation, clear link text, and no excessive asset load.",
+      "successMeasure": "Visitors can locate secondary and required information efficiently.",
+      "failureModes": [
+        "Unlabeled columns.",
+        "Essential contact or policy routes missing."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "contact-lead-form",
+      "category": "Conversion",
+      "job": "Collect a qualified inquiry while setting response expectations.",
+      "whenToUse": "When a conversation, quote, or service inquiry is the appropriate next step.",
+      "whenNotToUse": "Do not ask for qualification data that will not be used.",
+      "incomingState": "The visitor wants human follow-up or a tailored response.",
+      "outgoingState": "The organization has enough information to respond and the visitor knows what happens next.",
+      "contentContract": [
+        "contact purpose",
+        "minimum identity and contact fields",
+        "inquiry context",
+        "privacy statement",
+        "response expectation",
+        "success/error states"
+      ],
+      "primaryAction": "Submit the inquiry.",
+      "secondaryAction": "Use an alternate contact route.",
+      "componentRoles": [
+        "form-control",
+        "text-input",
+        "textarea",
+        "select",
+        "button",
+        "alert"
+      ],
+      "primitiveRoles": ["frame"],
+      "responsiveBehaviour": "Keep labels and fields in semantic order; do not create dense multi-column forms on mobile.",
+      "accessibilityPerformance": "Autocomplete, validation association, status messages, and preserved input after errors.",
+      "successMeasure": "Qualified visitors submit successfully and know the response timeframe.",
+      "failureModes": ["Unnecessary fields.", "No response expectation."],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "brand-story",
+      "category": "Brand and editorial",
+      "job": "Explain the origin, motivation, and enduring relevance of the organization or product.",
+      "whenToUse": "When provenance or human motive materially supports trust and differentiation.",
+      "whenNotToUse": "Do not substitute chronology for a relevant present-day story.",
+      "incomingState": "The visitor knows what is offered but not why this organization exists.",
+      "outgoingState": "The visitor understands the origin and its connection to current value.",
+      "contentContract": [
+        "origin context",
+        "motivating tension",
+        "decisive action",
+        "evolution",
+        "present relevance"
+      ],
+      "primaryAction": "Continue to evidence, people, or offering.",
+      "secondaryAction": "Explore the full history.",
+      "componentRoles": ["responsive-media", "quote", "timeline"],
+      "primitiveRoles": ["material", "transition"],
+      "responsiveBehaviour": "Preserve narrative order and deliberate media crops; avoid horizontal chronology on mobile.",
+      "accessibilityPerformance": "Meaning is available without motion or decorative media.",
+      "successMeasure": "The visitor connects the origin to current identity and value.",
+      "failureModes": [
+        "Self-congratulatory chronology.",
+        "Story has no audience relevance."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "manifesto",
+      "category": "Brand and editorial",
+      "job": "State a distinctive belief system and the behavior it commits the brand to.",
+      "whenToUse": "When clear beliefs genuinely differentiate strategy or community.",
+      "whenNotToUse": "Do not use abstract slogans without demonstrated commitments.",
+      "incomingState": "The visitor understands the offer but not the worldview guiding it.",
+      "outgoingState": "The visitor can identify the brand's position and decide whether it resonates.",
+      "contentContract": [
+        "central belief",
+        "tension or rejection",
+        "principles",
+        "commitment",
+        "invitation or consequence"
+      ],
+      "primaryAction": "Join, explore, or evaluate the commitment.",
+      "secondaryAction": "See evidence of the principles in practice.",
+      "componentRoles": ["quote", "link", "button"],
+      "primitiveRoles": ["foundation", "material", "lighting"],
+      "responsiveBehaviour": "Preserve strong typographic hierarchy and breathing room at all widths.",
+      "accessibilityPerformance": "Text remains the authority; effects never gate reading.",
+      "successMeasure": "The brand position is memorable, specific, and credible.",
+      "failureModes": [
+        "Generic inspirational language.",
+        "Visual drama exceeds substance."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "editorial-feature",
+      "category": "Brand and editorial",
+      "job": "Develop one important idea through a deliberate relationship between narrative copy and media.",
+      "whenToUse": "When one idea deserves more depth than a capability summary.",
+      "whenNotToUse": "Do not use repeated editorial layouts for unrelated bullet points.",
+      "incomingState": "The visitor is ready to understand one aspect in depth.",
+      "outgoingState": "The visitor carries one developed idea into evidence, comparison, or action.",
+      "contentContract": [
+        "context",
+        "one thesis",
+        "body explanation",
+        "media",
+        "supporting content"
+      ],
+      "primaryAction": "Continue to the next narrative beat.",
+      "secondaryAction": "Inspect a supporting resource.",
+      "componentRoles": ["responsive-media", "quote", "link"],
+      "primitiveRoles": ["material", "foundation"],
+      "responsiveBehaviour": "Preserve semantic copy before dependent media and crop media deliberately.",
+      "accessibilityPerformance": "Reading order and media alternatives remain clear.",
+      "successMeasure": "Copy and media explain one idea together rather than competing.",
+      "failureModes": [
+        "Media is decorative filler.",
+        "Several ideas compete in one chapter."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "team",
+      "category": "Brand and editorial",
+      "job": "Introduce the people relevant to trust, expertise, or contact.",
+      "whenToUse": "When named people materially support credibility or relationship.",
+      "whenNotToUse": "Do not publish an exhaustive directory when roles are irrelevant to visitors.",
+      "incomingState": "The visitor wants to know who is responsible or qualified.",
+      "outgoingState": "The visitor understands the relevant people, roles, and credibility.",
+      "contentContract": [
+        "team purpose",
+        "person name",
+        "role",
+        "relevant expertise or responsibility",
+        "portrait",
+        "optional contact or profile"
+      ],
+      "primaryAction": "Contact or inspect a relevant person.",
+      "secondaryAction": "Continue to organization evidence.",
+      "componentRoles": ["avatar", "card", "link"],
+      "primitiveRoles": ["pattern"],
+      "responsiveBehaviour": "Use consistent image crops and reduce columns while preserving name-role association.",
+      "accessibilityPerformance": "Meaningful names and roles; portraits use appropriate alt handling.",
+      "successMeasure": "Visitors can identify who is relevant and why.",
+      "failureModes": [
+        "Portrait grid without useful roles.",
+        "Inconsistent crop and hierarchy."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "timeline-history",
+      "category": "Brand and editorial",
+      "job": "Explain meaningful change across time through selected milestones.",
+      "whenToUse": "When sequence and evolution help explain credibility or strategy.",
+      "whenNotToUse": "Do not include every date or use time as decoration.",
+      "incomingState": "The visitor needs to understand how the organization or product evolved.",
+      "outgoingState": "The visitor recognizes the key stages and their present consequence.",
+      "contentContract": [
+        "time range",
+        "selected milestones",
+        "change or consequence per milestone",
+        "present state"
+      ],
+      "primaryAction": "Continue to the present offering or evidence.",
+      "secondaryAction": "Inspect a milestone in more detail.",
+      "componentRoles": ["responsive-media", "accordion", "link"],
+      "primitiveRoles": ["structure", "transition"],
+      "responsiveBehaviour": "Use ordered vertical chronology on mobile and avoid horizontal drag as the only route.",
+      "accessibilityPerformance": "Ordered semantic list and no scroll animation dependency.",
+      "successMeasure": "Visitors remember the few stages that explain today's position.",
+      "failureModes": ["Too many dates.", "Milestones lack consequence."],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "values-principles",
+      "category": "Brand and editorial",
+      "job": "Translate stated values into observable operating principles or commitments.",
+      "whenToUse": "When principles help customers, partners, or employees predict behavior.",
+      "whenNotToUse": "Do not list generic virtues without evidence or implication.",
+      "incomingState": "The visitor wants to understand how the brand behaves.",
+      "outgoingState": "The visitor can name the commitments and what they mean in practice.",
+      "contentContract": [
+        "principle",
+        "behavioral meaning",
+        "example or evidence",
+        "tradeoff or boundary when relevant"
+      ],
+      "primaryAction": "Inspect evidence or continue to engagement.",
+      "secondaryAction": "Explore related policy or story.",
+      "componentRoles": ["card", "accordion", "link"],
+      "primitiveRoles": ["structure"],
+      "responsiveBehaviour": "Preserve principle-to-behavior relationships; avoid a dense equal card wall.",
+      "accessibilityPerformance": "Textual meaning does not rely on iconography.",
+      "successMeasure": "Principles are specific enough to predict action.",
+      "failureModes": ["Generic value words.", "No evidence or tradeoff."],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "resource-discovery",
+      "category": "Content discovery",
+      "job": "Help visitors find relevant articles, guides, cases, downloads, or media.",
+      "whenToUse": "When a useful resource library exists and needs structured discovery.",
+      "whenNotToUse": "Do not expose empty filters or a card grid without information architecture.",
+      "incomingState": "The visitor wants to learn or find a specific content resource.",
+      "outgoingState": "The visitor has chosen a relevant resource or narrowed the set.",
+      "contentContract": [
+        "collection purpose",
+        "search or filters when justified",
+        "resource title",
+        "type",
+        "summary",
+        "metadata",
+        "destination"
+      ],
+      "primaryAction": "Open a resource.",
+      "secondaryAction": "Search, filter, or subscribe.",
+      "componentRoles": [
+        "text-input",
+        "select",
+        "tabs",
+        "card",
+        "pagination",
+        "link"
+      ],
+      "primitiveRoles": ["pattern"],
+      "responsiveBehaviour": "Move filters into an accessible mobile disclosure and preserve result count and active state.",
+      "accessibilityPerformance": "Search/filter labels, announced result changes, semantic article links, and optimized media.",
+      "successMeasure": "Visitors can identify a relevant resource with minimal scanning.",
+      "failureModes": [
+        "Filters do not reflect real audience needs.",
+        "Cards hide useful metadata."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "newsletter",
+      "category": "Conversion",
+      "job": "Explain the value and frequency of an ongoing content subscription and collect consent.",
+      "whenToUse": "When a sustained useful publication exists.",
+      "whenNotToUse": "Do not request email without a clear content promise and cadence.",
+      "incomingState": "The visitor values the content and may want future updates.",
+      "outgoingState": "The visitor subscribes with informed expectations or declines.",
+      "contentContract": [
+        "subscription value",
+        "content examples or topics",
+        "frequency",
+        "email field",
+        "consent/privacy",
+        "success/error state"
+      ],
+      "primaryAction": "Subscribe.",
+      "secondaryAction": "Inspect a sample or privacy terms.",
+      "componentRoles": ["text-input", "button", "link", "alert"],
+      "primitiveRoles": ["foundation", "frame"],
+      "responsiveBehaviour": "Keep promise before field and use full-width mobile control territory.",
+      "accessibilityPerformance": "Labeled email input, autocomplete, consent clarity, and announced status.",
+      "successMeasure": "Subscribers understand what they will receive and how often.",
+      "failureModes": ["No content promise.", "Manipulative consent."],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "product-grid",
+      "category": "Commerce",
+      "job": "Support browsing and comparison across a product collection.",
+      "whenToUse": "When shoppers need to discover multiple products in a category.",
+      "whenNotToUse": "Do not use a grid when one guided recommendation or search is the actual task.",
+      "incomingState": "The shopper has a category interest but no selected product.",
+      "outgoingState": "The shopper chooses a product or narrows the collection.",
+      "contentContract": [
+        "collection identity",
+        "search/filter/sort when justified",
+        "product media",
+        "name",
+        "price",
+        "key distinction",
+        "availability",
+        "destination"
+      ],
+      "primaryAction": "Open a product.",
+      "secondaryAction": "Filter, compare, or add a clear simple item.",
+      "componentRoles": [
+        "card",
+        "responsive-media",
+        "price",
+        "badge",
+        "select",
+        "checkbox",
+        "pagination"
+      ],
+      "primitiveRoles": ["pattern"],
+      "responsiveBehaviour": "Use responsive columns and accessible mobile filters; keep product identity and price attached.",
+      "accessibilityPerformance": "Descriptive product links, optimized images, filter announcements, and no hover-only data.",
+      "successMeasure": "Shoppers can identify and compare relevant products efficiently.",
+      "failureModes": [
+        "Every card has too much detail.",
+        "Filters hide products without clear active state."
+      ],
+      "sourceIds": ["polaris-components", "desyium-block-contract"]
+    },
+    {
+      "id": "product-detail",
+      "category": "Commerce",
+      "job": "Explain and enable purchase of one product with all decision-critical information.",
+      "whenToUse": "For a distinct purchasable product or package.",
+      "whenNotToUse": "Do not split minor variants into misleading separate detail experiences.",
+      "incomingState": "The shopper is evaluating one product.",
+      "outgoingState": "The shopper purchases, adds to cart, saves, or deliberately continues comparison.",
+      "contentContract": [
+        "product identity",
+        "media",
+        "price",
+        "variants",
+        "availability",
+        "core benefit",
+        "details",
+        "delivery/returns",
+        "purchase action",
+        "status feedback"
+      ],
+      "primaryAction": "Add to cart or buy.",
+      "secondaryAction": "Save, compare, or ask a question.",
+      "componentRoles": [
+        "responsive-media",
+        "price",
+        "select",
+        "radio-group",
+        "button",
+        "accordion",
+        "alert"
+      ],
+      "primitiveRoles": ["frame", "lighting"],
+      "responsiveBehaviour": "Use 12/8-column media-detail composition and a semantic mobile sequence with action near required selections.",
+      "accessibilityPerformance": "Variant labels, gallery keyboard controls, stock status, and no color-only swatches.",
+      "successMeasure": "The shopper understands product, price, availability, and purchase requirements.",
+      "failureModes": [
+        "Purchase action detached from variants.",
+        "Essential delivery information hidden."
+      ],
+      "sourceIds": ["polaris-components", "desyium-block-contract"]
+    },
+    {
+      "id": "cart-summary",
+      "category": "Commerce",
+      "job": "Review selected items, costs, adjustments, and the path to checkout.",
+      "whenToUse": "After one or more items have been selected for purchase.",
+      "whenNotToUse": "Do not use a blocking cart step when instant purchase is intentionally simpler.",
+      "incomingState": "The shopper has selected items and needs to verify the order.",
+      "outgoingState": "The shopper proceeds to checkout with a correct cart or returns to edit it.",
+      "contentContract": [
+        "line items",
+        "quantity",
+        "variant",
+        "price",
+        "adjustments",
+        "subtotal",
+        "estimated total",
+        "removal/edit controls",
+        "checkout action"
+      ],
+      "primaryAction": "Proceed to checkout.",
+      "secondaryAction": "Edit or continue shopping.",
+      "componentRoles": [
+        "responsive-media",
+        "price",
+        "select",
+        "button",
+        "alert"
+      ],
+      "primitiveRoles": ["frame"],
+      "responsiveBehaviour": "Preserve item-price-control association and keep total/action visible without obscuring content.",
+      "accessibilityPerformance": "Announce quantity/total changes and provide labeled remove controls.",
+      "successMeasure": "The shopper can verify and correct the cart before checkout.",
+      "failureModes": [
+        "Unexpected costs appear late.",
+        "Item controls are ambiguous."
+      ],
+      "sourceIds": ["polaris-components", "desyium-block-contract"]
+    },
+    {
+      "id": "dashboard-overview",
+      "category": "Application",
+      "job": "Summarize current operational state, priorities, and routes into deeper work.",
+      "whenToUse": "At an application landing area where users need situational awareness.",
+      "whenNotToUse": "Do not fill the dashboard with every available metric or chart.",
+      "incomingState": "The user has entered the product and needs to know what matters now.",
+      "outgoingState": "The user understands current state and chooses the next task.",
+      "contentContract": [
+        "page identity",
+        "priority status",
+        "key measures",
+        "exceptions or alerts",
+        "recent/relevant work",
+        "task routes"
+      ],
+      "primaryAction": "Open the highest-priority task or area.",
+      "secondaryAction": "Inspect a metric, alert, or recent record.",
+      "componentRoles": ["stat", "chart", "card", "alert", "button", "link"],
+      "primitiveRoles": ["structure"],
+      "responsiveBehaviour": "Use 12 columns large, 8 intermediate, and prioritized mobile stacking; do not shrink dense charts blindly.",
+      "accessibilityPerformance": "Text summaries for charts, semantic headings, and keyboard-accessible routes.",
+      "successMeasure": "Users identify current priorities and begin work quickly.",
+      "failureModes": ["Metric wall without decisions.", "Decorative charts."],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "operational-list",
+      "category": "Application",
+      "job": "Find, compare, select, and act on a collection of records.",
+      "whenToUse": "For repeated operational work over many structured records.",
+      "whenNotToUse": "Do not use a dense table when only a small narrative list is needed.",
+      "incomingState": "The user needs to locate or manage one or more records.",
+      "outgoingState": "The user opens, selects, or completes a record action.",
+      "contentContract": [
+        "collection identity",
+        "search",
+        "filters",
+        "sort",
+        "record fields",
+        "selection",
+        "row/bulk actions",
+        "empty/loading/error states"
+      ],
+      "primaryAction": "Open or act on a record.",
+      "secondaryAction": "Search, filter, sort, select, or create.",
+      "componentRoles": [
+        "data-table",
+        "text-input",
+        "select",
+        "checkbox",
+        "dropdown-menu",
+        "pagination",
+        "button",
+        "skeleton"
+      ],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Preserve task-critical fields; use responsive row layouts or controlled horizontal scroll rather than unreadable compression.",
+      "accessibilityPerformance": "Table/list semantics, labeled sort/filter, keyboard actions, and announced state changes.",
+      "successMeasure": "Users find and act on the intended records efficiently.",
+      "failureModes": ["Too many columns.", "Actions are hidden or ambiguous."],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "record-detail",
+      "category": "Application",
+      "job": "Present one record's identity, current state, related information, and available actions.",
+      "whenToUse": "When users need to inspect or manage a specific entity.",
+      "whenNotToUse": "Do not fragment one simple form into unnecessary panels and tabs.",
+      "incomingState": "The user selected a record and needs its current truth.",
+      "outgoingState": "The user understands the record and performs an appropriate action or returns.",
+      "contentContract": [
+        "record identity",
+        "status",
+        "primary fields",
+        "related data",
+        "history when relevant",
+        "actions",
+        "loading/error/permission state"
+      ],
+      "primaryAction": "Perform the record's main context-sensitive action.",
+      "secondaryAction": "Edit, navigate related records, or return.",
+      "componentRoles": [
+        "badge",
+        "tabs",
+        "card",
+        "data-table",
+        "button",
+        "dropdown-menu",
+        "alert"
+      ],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Use 12/8-column detail regions and preserve identity-status-action order on mobile.",
+      "accessibilityPerformance": "Heading and landmark structure, explicit status, and keyboard-operable actions.",
+      "successMeasure": "Users can identify the record state and next valid action.",
+      "failureModes": [
+        "Actions detached from state.",
+        "Tabs hide essential information."
+      ],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "system-form",
+      "category": "Application",
+      "job": "Create or edit a structured record with validation, recovery, and clear completion state.",
+      "whenToUse": "For operational data entry that maps to a record or transaction.",
+      "whenNotToUse": "Do not use one huge form when the task is genuinely staged or conditional.",
+      "incomingState": "The user intends to create or change structured data.",
+      "outgoingState": "Valid data is saved or the user understands what blocks completion.",
+      "contentContract": [
+        "form purpose",
+        "field groups",
+        "labels/help",
+        "validation",
+        "save/cancel",
+        "unsaved state",
+        "success/error state"
+      ],
+      "primaryAction": "Save or submit the record.",
+      "secondaryAction": "Cancel, save draft, or reset where safe.",
+      "componentRoles": [
+        "form-control",
+        "text-input",
+        "textarea",
+        "select",
+        "combobox",
+        "checkbox",
+        "radio-group",
+        "switch",
+        "date-picker",
+        "time-picker",
+        "file-uploader",
+        "button",
+        "alert"
+      ],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Use readable field widths in 12/8-column layouts and a semantic single-column mobile flow.",
+      "accessibilityPerformance": "Labels, groups, errors, focus to invalid fields, preserved values, and explicit unsaved-change handling.",
+      "successMeasure": "Users complete valid records with minimal avoidable error.",
+      "failureModes": [
+        "Field grouping follows database order rather than task order.",
+        "Validation arrives too late."
+      ],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "workflow-stepper",
+      "category": "Application",
+      "job": "Guide a user through a necessary multi-stage task while preserving progress and context.",
+      "whenToUse": "When later inputs depend on earlier decisions or the task is too complex for one coherent form.",
+      "whenNotToUse": "Do not split a short simple form merely to appear easier.",
+      "incomingState": "The user is beginning a structured multi-stage task.",
+      "outgoingState": "The user completes the workflow or safely resumes it later.",
+      "contentContract": [
+        "workflow purpose",
+        "step identity",
+        "progress",
+        "current fields/actions",
+        "validation",
+        "back/next",
+        "save/resume when needed",
+        "completion state"
+      ],
+      "primaryAction": "Complete the current step or workflow.",
+      "secondaryAction": "Go back, save, or exit safely.",
+      "componentRoles": ["progress", "form-control", "button", "alert"],
+      "primitiveRoles": ["structure"],
+      "responsiveBehaviour": "Keep progress compact and step content in one semantic mobile column.",
+      "accessibilityPerformance": "Announce current step and errors; preserve data and focus through transitions.",
+      "successMeasure": "Users know where they are, what is required, and how to finish.",
+      "failureModes": [
+        "Artificially many steps.",
+        "Back navigation loses data."
+      ],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "calendar-schedule",
+      "category": "Application",
+      "job": "Inspect and manage events in a time-based operational context.",
+      "whenToUse": "When spatial relationships across dates or times are central to the task.",
+      "whenNotToUse": "Do not force calendar view for tasks better served by an agenda or list.",
+      "incomingState": "The user needs to understand or change scheduled work.",
+      "outgoingState": "The user identifies a time/event and views, creates, or changes it.",
+      "contentContract": [
+        "date range",
+        "view controls",
+        "events",
+        "filters",
+        "selection detail",
+        "create/edit action",
+        "empty/loading/error states"
+      ],
+      "primaryAction": "Open, create, or edit an event.",
+      "secondaryAction": "Change view, date, or filters.",
+      "componentRoles": [
+        "calendar",
+        "date-picker",
+        "select",
+        "button",
+        "dialog",
+        "drawer"
+      ],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Offer an agenda/list mobile form rather than shrinking a dense desktop calendar.",
+      "accessibilityPerformance": "Keyboard operation and a structured list alternative.",
+      "successMeasure": "Users can locate and manage scheduled items without losing time context.",
+      "failureModes": [
+        "Dense events become unreadable.",
+        "No accessible list alternative."
+      ],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "state-boundary",
+      "category": "Application",
+      "job": "Explain and recover from empty, loading, error, offline, or permission states.",
+      "whenToUse": "Whenever a product region can lack data, wait, fail, disconnect, or deny access.",
+      "whenNotToUse": "Do not replace actual error detail or recovery with generic illustration.",
+      "incomingState": "The user cannot yet access normal content or complete the expected task.",
+      "outgoingState": "The user understands the state and can wait, retry, create, navigate, or request access.",
+      "contentContract": [
+        "state identity",
+        "plain-language explanation",
+        "recovery or next action",
+        "support/reference detail when useful"
+      ],
+      "primaryAction": "Recover, create, retry, or request access.",
+      "secondaryAction": "Navigate back or contact support.",
+      "componentRoles": ["skeleton", "progress", "alert", "button", "link"],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Keep explanation and recovery action together at every width.",
+      "accessibilityPerformance": "Appropriate status/live-region behavior, focus strategy, and no animation-only loading meaning.",
+      "successMeasure": "Users know what happened and what they can do next.",
+      "failureModes": [
+        "Generic message with no recovery.",
+        "Loading state never exposes progress or timeout."
+      ],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "authentication-entry",
+      "category": "Application",
+      "job": "Authenticate or begin account access with minimal friction and clear recovery.",
+      "whenToUse": "At sign-in, registration, password, verification, or identity-provider entry points.",
+      "whenNotToUse": "Do not mix unrelated marketing or dense onboarding into authentication.",
+      "incomingState": "The user wants secure access or account creation.",
+      "outgoingState": "The user is authenticated, continues verification, or understands recovery.",
+      "contentContract": [
+        "identity and purpose",
+        "credentials or provider choices",
+        "primary action",
+        "recovery",
+        "registration/sign-in alternate",
+        "security/error status"
+      ],
+      "primaryAction": "Authenticate or continue account setup.",
+      "secondaryAction": "Recover access or switch entry path.",
+      "componentRoles": [
+        "form-control",
+        "text-input",
+        "button",
+        "separator",
+        "link",
+        "alert"
+      ],
+      "primitiveRoles": ["foundation", "material"],
+      "responsiveBehaviour": "Use a focused readable form and preserve alternate routes without crowding mobile.",
+      "accessibilityPerformance": "Autocomplete, password manager compatibility, labeled errors, focus handling, and no disabled paste.",
+      "successMeasure": "Eligible users gain access or recover without confusion.",
+      "failureModes": [
+        "Ambiguous account route.",
+        "Errors reveal sensitive account truth."
+      ],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "settings",
+      "category": "Application",
+      "job": "Inspect and change persistent preferences, configuration, and account controls.",
+      "whenToUse": "When users need durable control over product behavior or identity.",
+      "whenNotToUse": "Do not place frequent primary tasks inside settings.",
+      "incomingState": "The user wants to understand or change configuration.",
+      "outgoingState": "The user saves a valid preference change or leaves unchanged with confidence.",
+      "contentContract": [
+        "setting categories",
+        "current values",
+        "explanation and consequence",
+        "controls",
+        "save behavior",
+        "danger zone when relevant",
+        "feedback"
+      ],
+      "primaryAction": "Save or apply settings.",
+      "secondaryAction": "Cancel, reset, or perform a separately confirmed destructive action.",
+      "componentRoles": [
+        "tabs",
+        "navigation-menu",
+        "form-control",
+        "switch",
+        "select",
+        "button",
+        "dialog",
+        "alert"
+      ],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Transform side navigation into accessible mobile navigation while retaining current category context.",
+      "accessibilityPerformance": "Explicit labels, immediate-vs-submit behavior, confirmation for consequential actions, and focus feedback.",
+      "successMeasure": "Users understand current configuration and consequences of changes.",
+      "failureModes": [
+        "Unclear auto-save behavior.",
+        "Destructive actions visually resemble ordinary settings."
+      ],
+      "sourceIds": ["carbon-patterns", "desyium-block-contract"]
+    },
+    {
+      "id": "docked-panel",
+      "category": "Application",
+      "job": "Keep a list, inspector or tool set beside the work it acts on, so the user changes the work without leaving it.",
+      "whenToUse": "In a desktop tool where the user repeatedly reads or edits records that belong to the object on the main canvas, such as a takeoff list beside a drawing or properties beside a selection.",
+      "whenNotToUse": "Do not dock a panel on a website or on narrow screens, and do not dock content the user reads once; use a drawer or a page instead.",
+      "incomingState": "The user is working on the main canvas and needs the records or tools that belong to it.",
+      "outgoingState": "The user has read or changed a record and the canvas reflects it.",
+      "contentContract": [
+        "panel title and the object it belongs to",
+        "records, properties or tools",
+        "the current selection, kept in step with the canvas",
+        "resize and collapse control",
+        "empty/loading/error states"
+      ],
+      "primaryAction": "Select or edit a record belonging to the canvas object.",
+      "secondaryAction": "Resize, collapse, filter or sort the panel.",
+      "componentRoles": [
+        "tabs",
+        "data-table",
+        "tree",
+        "search-field",
+        "filter-bar",
+        "icon-button",
+        "tooltip",
+        "empty-state"
+      ],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "Dock at desktop widths with a user-resizable edge and a remembered width; below the tablet breakpoint the panel becomes a drawer over the canvas rather than squeezing it.",
+      "accessibilityPerformance": "A labelled complementary region, a keyboard-operable resize handle with announced size, and selection announced when it changes from the canvas.",
+      "successMeasure": "The user acts on the canvas object's records without losing their place on the canvas.",
+      "failureModes": [
+        "The panel's selection and the canvas selection disagree.",
+        "The panel cannot be resized or collapsed, so it takes the canvas's room."
+      ],
+      "sourceIds": [
+        "carbon-patterns",
+        "desyium-block-contract"
+      ]
+    },
+    {
+      "id": "canvas-viewer",
+      "category": "Application",
+      "job": "Show the document, drawing or image the work happens on, with the marks the user places on it, at any zoom.",
+      "whenToUse": "When the work is spatial: measuring or marking a drawing, annotating an image, or inspecting a plan.",
+      "whenNotToUse": "Do not use for a picture that is only looked at; use responsive media. Do not use when the task is a list of records with no spatial meaning.",
+      "incomingState": "The user has a document open and needs to read, measure or mark it.",
+      "outgoingState": "The user has placed, moved or inspected marks, and each mark is tied to the record it represents.",
+      "contentContract": [
+        "the document or drawing",
+        "marks and annotations tied to records",
+        "zoom, pan and fit controls",
+        "the current tool and selection",
+        "scale or calibration when measurements are taken",
+        "loading and error states for the document"
+      ],
+      "primaryAction": "Place, select or adjust a mark.",
+      "secondaryAction": "Zoom, pan, fit, change tool or change page.",
+      "componentRoles": [
+        "button-group",
+        "icon-button",
+        "tooltip",
+        "slider",
+        "progress",
+        "error-state"
+      ],
+      "primitiveRoles": [
+        "structure"
+      ],
+      "responsiveBehaviour": "Fill the space the docked panels leave; zoom and pan by pointer, wheel and keyboard; on touch, pinch zooms and a mode switch separates panning from marking.",
+      "accessibilityPerformance": "Every mark is reachable and operable from the keyboard and listed as text in the docked panel; render off the main thread or by tiles so a large drawing does not block input.",
+      "successMeasure": "The user places and finds marks accurately, and every mark maps to one record.",
+      "failureModes": [
+        "Marks drift from the drawing at another zoom level.",
+        "A mark exists only as pixels with no record behind it."
+      ],
+      "sourceIds": [
+        "desyium-block-contract"
+      ]
+    },
+    {
+      "id": "status-bar",
+      "category": "Application",
+      "job": "Report the tool's current state at a glance: what is selected, the scale or units, save and sync state, and background work.",
+      "whenToUse": "In a desktop tool where state changes without a page load and the user needs to trust it, such as unsaved changes, a running import, or the current measurement scale.",
+      "whenNotToUse": "Do not use as a second navigation bar or a place for actions the user needs often; do not use on a website.",
+      "incomingState": "The user has changed something or started background work and needs to know where it stands.",
+      "outgoingState": "The user knows the state without opening anything.",
+      "contentContract": [
+        "selection summary",
+        "units or scale",
+        "save and sync state",
+        "background work with progress",
+        "the one action a state needs, such as retry"
+      ],
+      "primaryAction": "Read the current state.",
+      "secondaryAction": "Retry, open details or change units.",
+      "componentRoles": [
+        "badge",
+        "progress",
+        "tooltip",
+        "button"
+      ],
+      "primitiveRoles": [],
+      "responsiveBehaviour": "One line pinned to the bottom of the window; items drop in reverse priority as width shrinks, and save state is always the last to go.",
+      "accessibilityPerformance": "A status live region announces changes politely, never steals focus, and does not rely on colour alone.",
+      "successMeasure": "The user can say whether their work is saved and what is running without opening a menu.",
+      "failureModes": [
+        "Save state is shown only by colour.",
+        "Status messages change so often that the live region floods a screen reader."
+      ],
+      "sourceIds": [
+        "carbon-patterns",
+        "desyium-block-contract"
+      ]
+    },
+    {
+      "id": "sticky-scrollytelling",
+      "category": "Conditional signature",
+      "job": "Synchronize a long narrative sequence with a persistent visual explanation.",
+      "whenToUse": "Only when scroll progression materially improves understanding of a multi-stage story.",
+      "whenNotToUse": "Do not use for ordinary feature lists, short pages, or decoration.",
+      "incomingState": "The visitor needs to understand a sequence that benefits from persistent visual context.",
+      "outgoingState": "The visitor comprehends each stage and retains the relationship between them.",
+      "contentContract": [
+        "sequence thesis",
+        "ordered narrative beats",
+        "one visual state per beat",
+        "completion handoff",
+        "static fallback"
+      ],
+      "primaryAction": "Continue through or exit the narrative.",
+      "secondaryAction": "Use direct navigation when provided.",
+      "componentRoles": ["responsive-media", "progress", "link"],
+      "primitiveRoles": ["transition", "lighting", "structure"],
+      "responsiveBehaviour": "Disable sticky choreography when viewport or content makes it awkward; use a normal ordered mobile story.",
+      "accessibilityPerformance": "No scroll-jacking, reduced-motion static form, keyboard-readable sequence, and paused offscreen runtime.",
+      "successMeasure": "The synchronized visual makes the sequence easier to understand than ordinary sections would.",
+      "failureModes": [
+        "Sticky region traps scrolling.",
+        "Motion is decorative rather than explanatory."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "interactive-demo",
+      "category": "Conditional signature",
+      "job": "Let the visitor perform a bounded version of the product's core value loop.",
+      "whenToUse": "When direct interaction can prove value safely and quickly.",
+      "whenNotToUse": "Do not recreate a fragile fake product or require extensive setup.",
+      "incomingState": "The visitor understands the claim but wants direct evidence.",
+      "outgoingState": "The visitor has experienced a meaningful input-action-result loop.",
+      "contentContract": [
+        "demo purpose",
+        "starting state",
+        "allowed input",
+        "observable result",
+        "reset",
+        "next action",
+        "fallback explanation"
+      ],
+      "primaryAction": "Complete the demo or start the real product.",
+      "secondaryAction": "Reset or inspect explanation.",
+      "componentRoles": ["form-control", "button", "tabs", "progress", "alert"],
+      "primitiveRoles": ["frame", "lighting"],
+      "responsiveBehaviour": "Simplify controls and preserve the essential loop on mobile; offer media fallback if interaction is unsuitable.",
+      "accessibilityPerformance": "Keyboard operation, announced results, reset, reduced-motion handling, and bounded asset/runtime cost.",
+      "successMeasure": "The demo proves a core benefit in a short understandable loop.",
+      "failureModes": [
+        "Demo differs materially from real behavior.",
+        "Interaction fails without recovery."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "interactive-3d-stage",
+      "category": "Conditional signature",
+      "job": "Explain or explore an intrinsically spatial subject through controlled 3D interaction.",
+      "whenToUse": "Only when spatial form, material, assembly, or environment is essential to understanding.",
+      "whenNotToUse": "Do not use 3D as generic visual prestige.",
+      "incomingState": "The visitor needs to understand or explore a spatial subject.",
+      "outgoingState": "The visitor understands the relevant spatial relationship and can continue or act.",
+      "contentContract": [
+        "spatial subject",
+        "camera purpose",
+        "allowed controls",
+        "annotations or states",
+        "loading/error",
+        "static fallback",
+        "next action"
+      ],
+      "primaryAction": "Explore or select the relevant spatial state.",
+      "secondaryAction": "Use a guided or static alternative.",
+      "componentRoles": ["button", "progress", "tooltip", "responsive-media"],
+      "primitiveRoles": ["spatial", "lighting", "structure"],
+      "responsiveBehaviour": "Reframe or replace with guided/static media on constrained mobile devices.",
+      "accessibilityPerformance": "Keyboard controls where practical, text explanation, reduced-motion/static fallback, DPR cap, visibility pause, context-loss recovery, and disposal.",
+      "successMeasure": "3D makes a spatial fact easier to understand than 2D media would.",
+      "failureModes": [
+        "Generic rotating object.",
+        "No accessible or low-power fallback."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "procedural-brand-field",
+      "category": "Conditional signature",
+      "job": "Express a brand-specific generative rule as a controlled visual field behind meaningful content.",
+      "whenToUse": "When the brand has a defined procedural motif that can be parameterized and reused.",
+      "whenNotToUse": "Do not adopt a fashionable generative background without a brand relationship.",
+      "incomingState": "The visitor encounters a focal brand moment that benefits from a distinctive visual signature.",
+      "outgoingState": "The visitor recognizes the brand character while retaining content comprehension.",
+      "contentContract": [
+        "brand concept",
+        "primitive recipe",
+        "safe zones",
+        "parameter limits",
+        "responsive forms",
+        "fallback",
+        "performance budget"
+      ],
+      "primaryAction": "Continue the content action supported by the field.",
+      "secondaryAction": "None unless the field itself communicates interactive meaning.",
+      "componentRoles": [],
+      "primitiveRoles": ["foundation", "structure", "material", "lighting"],
+      "responsiveBehaviour": "Recompose recipe anchors and density for 12-column, 8-column, and reduced mobile forms.",
+      "accessibilityPerformance": "Decorative layer is hidden from assistive tech; contrast, reduced motion, lifecycle, and fallback are explicit.",
+      "successMeasure": "The field is recognizable, brand-specific, and subordinate to content.",
+      "failureModes": [
+        "Recipe is a copied trend.",
+        "Too many primitive families compete."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    },
+    {
+      "id": "block-transition",
+      "category": "Conditional signature",
+      "job": "Manage the visual and semantic handoff between two adjacent blocks.",
+      "whenToUse": "Only when the handoff owns meaningful narrative, content, or an intermediate audience state that cannot live in the ending and starting edges of the adjacent blocks.",
+      "whenNotToUse": "Do not insert this block for gradient alignment, surface matching, masks, primitive continuation, spacing, or decorative seams. Those belong to adjacent block edges.",
+      "incomingState": "The visitor is completing one narrative beat.",
+      "outgoingState": "The visitor understands the shift into the next beat without losing flow.",
+      "contentContract": [
+        "outgoing block state",
+        "incoming block state",
+        "relationship concept",
+        "transition primitive or composition",
+        "responsive form",
+        "fallback"
+      ],
+      "primaryAction": "Continue reading or acting through the handoff.",
+      "secondaryAction": "None.",
+      "componentRoles": [],
+      "primitiveRoles": ["transition", "mask", "structure"],
+      "responsiveBehaviour": "Reduce geometry depth and preserve normal document flow on mobile.",
+      "accessibilityPerformance": "No essential information in the transition; static and no-effect fallback preserves order.",
+      "successMeasure": "The transition clarifies a relationship rather than merely adding spectacle.",
+      "failureModes": [
+        "Every boundary is different.",
+        "Transition creates layout shift or scroll friction.",
+        "A dedicated block is inserted for a handoff that the adjacent start and end edges already own."
+      ],
+      "sourceIds": ["desyium-block-contract"]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-transition",
+      "name": "Block transition",
+      "job": "Own an exceptional semantic bridge between two adjacent content blocks when that bridge has meaningful content, narrative, or an intermediate audience state.",
+      "category": "Transition",
+      "source": "@/blocks/block-transition/BlockTransition.vue",
+      "public": "SystemBlockTransition",
+      "bundledSource": "assets/blocks/block-transition",
+      "projectSource": "src/blocks/block-transition",
+      "components": [],
+      "primitives": ["gradient-seam", "wave-seam"],
+      "layoutContract": {
+        "strategy": "overlay",
+        "pageAlignment": "flow",
+        "padding": "0",
+        "gap": "0",
+        "containment": "normal document flow is preserved and the seam cannot overlap adjacent content"
+      },
+      "surfaceContract": {
+        "placement": "background",
+        "semanticOwner": "[data-block='block-transition']",
+        "scope": "full-owner-field",
+        "edgeTreatment": "continuous",
+        "boundaryReason": null,
+        "contentSeparation": "The transition field is independent from adjacent content padding.",
+        "rule": "Continue the actual neighboring fields without creating an isolated panel. Do not use this block for ordinary gradient or primitive edge continuity."
+      },
+      "actionContract": { "primaryPreset": null, "secondaryPreset": null },
+      "motionContract": {
+        "mode": "still",
+        "justification": "The semantic seam has a static reduced-motion form; an explicit transition experience may be selected by the page."
+      },
+      "incomingHandoff": "One block has completed its audience-state change and must hand meaning into the next block.",
+      "outgoingHandoff": "The visitor understands the relationship or shift and enters the next block in normal document flow.",
+      "responsiveBehaviour": "Preserve semantic order, reduce geometry depth at intermediate widths, and use a static low-height form on mobile and under reduced motion.",
+      "content": [
+        "transition role",
+        "optional semantic label or slot",
+        "optional registered VisualSurface recipe"
+      ],
+      "success": "The bridge communicates a real intermediate meaning or state. If removing the block and joining the adjacent edges produces the same result, the block is unnecessary."
+    },
+    {
+      "id": "global-navigation",
+      "name": "Global navigation",
+      "job": "Orient visitors, expose primary destinations, and preserve access to the main action.",
+      "category": "Orientation",
+      "source": "@/blocks/global-navigation/GlobalNavigation.vue",
+      "public": "SystemGlobalNavigation",
+      "bundledSource": "assets/blocks/global-navigation",
+      "projectSource": "src/blocks/global-navigation",
+      "components": ["button", "drawer", "link", "logo", "navigation-menu"],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "flex",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-s) 0",
+        "gap": "var(--grid-gutter)",
+        "containment": "identity, destinations, and action wrap or collapse before collision"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='global-navigation']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "No primitive surface is mounted in this block."
+      },
+      "actionContract": {
+        "primaryPreset": "primary-action",
+        "secondaryPreset": "quiet-action"
+      },
+      "motionContract": {
+        "mode": "still",
+        "justification": "Immediate orientation with component micro-interactions only."
+      },
+      "incomingHandoff": "The visitor has entered the site and needs immediate identity, orientation, and available routes.",
+      "outgoingHandoff": "The visitor can continue the current page, choose a destination, or enter the primary action.",
+      "responsiveBehaviour": "Use 12 columns at large and 8 at intermediate; recompose the identical ordered destinations into an accessible provider-owned drawer on mobile.",
+      "content": [
+        "brand identity",
+        "ordered primary destinations",
+        "current location",
+        "optional grouped subnavigation",
+        "primary action",
+        "mobile navigation label"
+      ],
+      "success": "Visitors can identify the site, current area, destinations, and primary action without losing routes or focus on mobile."
+    },
+    {
+      "id": "hero-split",
+      "name": "Split hero",
+      "job": "Open the page with one dominant claim, supporting meaning, action, and a related media territory.",
+      "category": "Opening",
+      "source": "@/blocks/hero-split/HeroSplit.vue",
+      "public": "SystemHeroSplit",
+      "bundledSource": "assets/blocks/hero-split",
+      "projectSource": "src/blocks/hero-split",
+      "components": ["button"],
+      "primitives": ["tonal-radial", "focal-glow"],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--grid-gutter)",
+        "containment": "content and media remain separate territories; media is never the background-surface owner"
+      },
+      "surfaceContract": {
+        "placement": "background",
+        "semanticOwner": "[data-block='hero-split']",
+        "scope": "full-owner-field",
+        "edgeTreatment": "fade",
+        "boundaryReason": null,
+        "contentSeparation": "The primitive fills the semantic hero owner while hero content uses its own inset.",
+        "rule": "Mount the ambient recipe at the hero root and let it fade through the field."
+      },
+      "actionContract": {
+        "primaryPreset": "primary-action",
+        "secondaryPreset": "secondary-action"
+      },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor arrives with a broad question about relevance and value.",
+      "outgoingHandoff": "The visitor understands the promise and chooses to explore evidence or act.",
+      "responsiveBehaviour": "Use 12 columns at large, 8 at intermediate, and one reading-order column on mobile; media follows the claim.",
+      "content": [
+        "eyebrow",
+        "title",
+        "summary",
+        "primary action",
+        "secondary action",
+        "media"
+      ],
+      "success": "The core promise and next action are understood without relying on decoration."
+    },
+    {
+      "id": "proof-band",
+      "name": "Proof band",
+      "job": "Convert a claim into confidence through compact, comparable evidence.",
+      "category": "Evidence",
+      "source": "@/blocks/proof-band/ProofBand.vue",
+      "public": "SystemProofBand",
+      "bundledSource": "assets/blocks/proof-band",
+      "projectSource": "src/blocks/proof-band",
+      "components": [],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--spacing-m)",
+        "containment": "evidence values remain attached to labels"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='proof-band']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "No primitive surface is mounted in this block."
+      },
+      "actionContract": { "primaryPreset": null, "secondaryPreset": null },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor has encountered a claim but still needs evidence.",
+      "outgoingHandoff": "The visitor has a concrete reason to trust the next claim or action.",
+      "responsiveBehaviour": "Keep evidence labels attached to values; stack rather than squeeze comparisons on mobile.",
+      "content": ["evidence heading", "proof items", "source or qualification"],
+      "success": "Evidence is specific, legible, and adjacent to the claim it supports."
+    },
+    {
+      "id": "editorial-feature",
+      "name": "Editorial feature",
+      "job": "Develop one important idea through a deliberate relationship between narrative copy and media.",
+      "category": "Story",
+      "source": "@/blocks/editorial-feature/EditorialFeature.vue",
+      "public": "SystemEditorialFeature",
+      "bundledSource": "assets/blocks/editorial-feature",
+      "projectSource": "src/blocks/editorial-feature",
+      "components": [],
+      "primitives": ["grain"],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--grid-gutter)",
+        "containment": "copy and media own distinct territories and recompose by reading order"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='editorial-feature']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "No primitive surface is mounted in this block."
+      },
+      "actionContract": { "primaryPreset": null, "secondaryPreset": null },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor is ready to understand one aspect in more depth.",
+      "outgoingHandoff": "The visitor carries one developed idea into evidence, comparison, or action.",
+      "responsiveBehaviour": "Preserve semantic copy before media and crop media deliberately for each layout.",
+      "content": ["eyebrow", "title", "body", "media", "supporting content"],
+      "success": "Copy and media explain one idea together rather than competing."
+    },
+    {
+      "id": "action-band",
+      "name": "Action band",
+      "job": "Conclude a narrative beat with one clear action and enough context to commit.",
+      "category": "Conversion",
+      "source": "@/blocks/action-band/ActionBand.vue",
+      "public": "SystemActionBand",
+      "bundledSource": "assets/blocks/action-band",
+      "projectSource": "src/blocks/action-band",
+      "components": ["button", "link"],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "flex",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-l-xl)",
+        "gap": "var(--spacing-l)",
+        "containment": "copy and action wrap before collision"
+      },
+      "surfaceContract": {
+        "placement": "background",
+        "semanticOwner": "[data-block='action-band']",
+        "scope": "full-owner-field",
+        "edgeTreatment": "fade",
+        "boundaryReason": null,
+        "contentSeparation": "The action content inset remains independent from the ambient field.",
+        "rule": "Mount the ambient recipe at the full action-band owner and fade its edges into the page field."
+      },
+      "actionContract": {
+        "primaryPreset": "primary-action",
+        "secondaryPreset": null
+      },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor has sufficient understanding or evidence to act.",
+      "outgoingHandoff": "The visitor enters the next workflow or conversion step.",
+      "responsiveBehaviour": "Keep the action after its explanatory content and give it full-width territory when needed on mobile.",
+      "content": ["title", "summary", "primary action"],
+      "success": "There is one dominant, specific, low-ambiguity next step."
+    },
+    {
+      "id": "problem-mechanism",
+      "name": "Problem mechanism",
+      "job": "Name the audience problem, reveal its cause, and bridge toward the solution.",
+      "category": "Understanding",
+      "source": "@/blocks/problem-mechanism/ProblemMechanism.vue",
+      "public": "SystemProblemMechanism",
+      "bundledSource": "assets/blocks/problem-mechanism",
+      "projectSource": "src/blocks/problem-mechanism",
+      "components": ["link", "stat"],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--grid-gutter)",
+        "containment": "cause, consequence, and evidence remain ordered and bounded"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='problem-mechanism']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "No primitive surface is mounted in this block."
+      },
+      "actionContract": { "primaryPreset": null, "secondaryPreset": null },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor senses a difficulty but may not understand its cause or consequence.",
+      "outgoingHandoff": "The visitor can name the mechanism and is ready to inspect the proposed path forward.",
+      "responsiveBehaviour": "Use 12 columns for heading, causal sequence, evidence, and media; use 8 columns at intermediate width and preserve cause-before-consequence in one mobile sequence.",
+      "content": [
+        "problem statement",
+        "causal mechanism",
+        "consequence",
+        "optional evidence",
+        "optional media",
+        "bridge to solution"
+      ],
+      "success": "The audience can explain why the problem happens and why the next section matters."
+    },
+    {
+      "id": "how-it-works",
+      "name": "How it works",
+      "job": "Explain the minimum ordered sequence required to achieve the promised result.",
+      "category": "Understanding",
+      "source": "@/blocks/how-it-works/HowItWorks.vue",
+      "public": "SystemHowItWorks",
+      "bundledSource": "assets/blocks/how-it-works",
+      "projectSource": "src/blocks/how-it-works",
+      "components": ["button"],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--spacing-m)",
+        "containment": "every step card owns intrinsic padding and overflow containment"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='how-it-works']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "No primitive surface is mounted in this block."
+      },
+      "actionContract": {
+        "primaryPreset": "primary-action",
+        "secondaryPreset": null
+      },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor understands the value but not the process or effort required.",
+      "outgoingHandoff": "The visitor can anticipate the ordered path and decide whether to begin.",
+      "responsiveBehaviour": "Distribute a short process across the 12/8-column systems and recompose it as an explicit vertical ordered list on mobile.",
+      "content": [
+        "process promise",
+        "ordered steps",
+        "actor and action per step",
+        "requirement or timing",
+        "result",
+        "optional action"
+      ],
+      "success": "Visitors can retell the process and know what is expected of them."
+    },
+    {
+      "id": "case-study",
+      "name": "Case study",
+      "job": "Prove a transformation through context, intervention, measured results, and attribution.",
+      "category": "Evidence",
+      "source": "@/blocks/case-study/CaseStudy.vue",
+      "public": "SystemCaseStudy",
+      "bundledSource": "assets/blocks/case-study",
+      "projectSource": "src/blocks/case-study",
+      "components": ["link", "quote", "stat"],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--grid-gutter)",
+        "containment": "story and proof territories preserve context-to-result reading order"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='case-study']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "No primitive surface is mounted in this block."
+      },
+      "actionContract": { "primaryPreset": null, "secondaryPreset": null },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor understands the mechanism but still needs analogous real-world proof.",
+      "outgoingHandoff": "The visitor sees a credible path from a comparable starting condition to an observable result.",
+      "responsiveBehaviour": "Use 12/8-column story and proof territories; preserve context, intervention, result, and attribution order on mobile.",
+      "content": [
+        "customer or scenario",
+        "starting condition",
+        "intervention",
+        "results",
+        "attributed quote",
+        "optional media",
+        "full-case link"
+      ],
+      "success": "The visitor can identify the analogous problem, intervention, and credible result."
+    },
+    {
+      "id": "site-footer",
+      "name": "Site footer",
+      "job": "Close the experience with durable identity, grouped navigation, legal routes, and an optional project-owned action.",
+      "category": "Orientation",
+      "source": "@/blocks/site-footer/SiteFooter.vue",
+      "public": "SystemSiteFooter",
+      "bundledSource": "assets/blocks/site-footer",
+      "projectSource": "src/blocks/site-footer",
+      "components": ["link", "logo"],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0 var(--spacing-m)",
+        "gap": "var(--spacing-m)",
+        "containment": "groups own padding; utility rows use wrapping flex"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='site-footer']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "No primitive surface is mounted in this block."
+      },
+      "actionContract": { "primaryPreset": null, "secondaryPreset": null },
+      "motionContract": {
+        "mode": "still",
+        "justification": "Durable navigation remains immediately readable."
+      },
+      "incomingHandoff": "The visitor reaches the page end or needs a durable secondary route.",
+      "outgoingHandoff": "The visitor can navigate, verify identity, find policy/contact information, or enter a supplied action.",
+      "responsiveBehaviour": "Use 12/8-column identity and labeled navigation groups; preserve group labels and legal hierarchy in the mobile stack.",
+      "content": [
+        "brand identity",
+        "brand summary",
+        "grouped supporting navigation",
+        "optional action slot",
+        "legal links",
+        "copyright"
+      ],
+      "success": "Visitors can locate secondary and required information efficiently without an unstructured sitemap."
+    },
+    {
+      "id": "statement",
+      "name": "Statement",
+      "job": "Say one thing, large, with nothing competing beside it.",
+      "category": "Story",
+      "source": "@/blocks/statement/Statement.vue",
+      "public": "SystemStatement",
+      "bundledSource": "assets/blocks/statement",
+      "projectSource": "src/blocks/statement",
+      "components": [],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--spacing-l)",
+        "containment": "content keeps to the page grid; the page owns the ground behind it"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='statement']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "The page mounts this block's primitives behind it; the block mounts none."
+      },
+      "actionContract": {
+        "primaryPreset": null,
+        "secondaryPreset": null
+      },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor is ready for a point of view.",
+      "outgoingHandoff": "The visitor can repeat the one thing said.",
+      "responsiveBehaviour": "The line keeps its size relationship and wraps in balance on a phone.",
+      "content": [
+        "title",
+        "summary",
+        "points"
+      ],
+      "success": "The line is remembered without the rest of the page."
+    },
+    {
+      "id": "stage",
+      "name": "Stage",
+      "job": "Let what is seen carry the message, with the words standing clear of it.",
+      "category": "Opening",
+      "source": "@/blocks/stage/Stage.vue",
+      "public": "SystemStage",
+      "bundledSource": "assets/blocks/stage",
+      "projectSource": "src/blocks/stage",
+      "components": [],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--spacing-l)",
+        "containment": "content keeps to the page grid; the page owns the ground behind it"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='stage']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "The page mounts this block's primitives behind it; the block mounts none."
+      },
+      "actionContract": {
+        "primaryPreset": null,
+        "secondaryPreset": null
+      },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor will look before they read.",
+      "outgoingHandoff": "The visitor has seen the thing the words are about.",
+      "responsiveBehaviour": "Words come first on a phone, then the scene; chapters stack under it.",
+      "content": [
+        "title",
+        "summary",
+        "media",
+        "chapters"
+      ],
+      "success": "The message survives with the words covered."
+    },
+    {
+      "id": "index-list",
+      "name": "Index list",
+      "job": "Present several things of one kind so each is found at a glance.",
+      "category": "Content discovery",
+      "source": "@/blocks/index-list/IndexList.vue",
+      "public": "SystemIndexList",
+      "bundledSource": "assets/blocks/index-list",
+      "projectSource": "src/blocks/index-list",
+      "components": [],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--spacing-l)",
+        "containment": "content keeps to the page grid; the page owns the ground behind it"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='index-list']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "The page mounts this block's primitives behind it; the block mounts none."
+      },
+      "actionContract": {
+        "primaryPreset": null,
+        "secondaryPreset": null
+      },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor wants to see the range and pick.",
+      "outgoingHandoff": "The visitor opens the one that is theirs.",
+      "responsiveBehaviour": "Name and line sit beside each other, then stack on a phone.",
+      "content": [
+        "title",
+        "summary",
+        "items"
+      ],
+      "success": "A visitor finds the right entry without reading every line."
+    },
+    {
+      "id": "comparison",
+      "name": "Comparison",
+      "job": "Put two ways side by side so the difference is seen.",
+      "category": "Decision",
+      "source": "@/blocks/comparison/Comparison.vue",
+      "public": "SystemComparison",
+      "bundledSource": "assets/blocks/comparison",
+      "projectSource": "src/blocks/comparison",
+      "components": [],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--spacing-l)",
+        "containment": "content keeps to the page grid; the page owns the ground behind it"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='comparison']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "The page mounts this block's primitives behind it; the block mounts none."
+      },
+      "actionContract": {
+        "primaryPreset": null,
+        "secondaryPreset": null
+      },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor already knows one way of doing this.",
+      "outgoingHandoff": "The visitor can say what changes.",
+      "responsiveBehaviour": "The pair stacks in the same order on a phone.",
+      "content": [
+        "title",
+        "summary",
+        "before",
+        "after"
+      ],
+      "success": "The difference is clear from the pair alone."
+    },
+    {
+      "id": "testimonial",
+      "name": "Testimonial",
+      "job": "Let someone else say what would sound like boasting from the owner.",
+      "category": "Evidence",
+      "source": "@/blocks/testimonial/Testimonial.vue",
+      "public": "SystemTestimonial",
+      "bundledSource": "assets/blocks/testimonial",
+      "projectSource": "src/blocks/testimonial",
+      "components": [],
+      "primitives": [],
+      "layoutContract": {
+        "strategy": "grid",
+        "pageAlignment": "grid",
+        "padding": "var(--spacing-xl-2xl) 0",
+        "gap": "var(--spacing-l)",
+        "containment": "content keeps to the page grid; the page owns the ground behind it"
+      },
+      "surfaceContract": {
+        "placement": "none",
+        "semanticOwner": "[data-block='testimonial']",
+        "scope": "none",
+        "edgeTreatment": "none",
+        "contentSeparation": "Content padding does not define primitive bounds.",
+        "rule": "The page mounts this block's primitives behind it; the block mounts none."
+      },
+      "actionContract": {
+        "primaryPreset": null,
+        "secondaryPreset": null
+      },
+      "motionContract": {
+        "mode": "experience",
+        "experienceId": "entrance-hierarchy"
+      },
+      "incomingHandoff": "The visitor has heard the claim from its owner.",
+      "outgoingHandoff": "The visitor has it from someone with no reason to flatter.",
+      "responsiveBehaviour": "The quotation keeps its measure and its attribution on a phone.",
+      "content": [
+        "title",
+        "quote",
+        "who",
+        "role"
+      ],
+      "success": "The person and their role are as readable as the words."
+    }
+  ]
+}

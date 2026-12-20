@@ -1,0 +1,750 @@
+{
+  "reason": "A stock and point of sale app for a bar, planned data first",
+  "purpose": "the bar's stock and point of sale: know what stock there is, sell it in person, and hand the accountant clean reports.",
+  "kind": "system",
+  "context": {
+    "1": "Names the project"
+  },
+  "people": [
+    {
+      "id": "staff",
+      "name": "Counter staff",
+      "permissions": [
+        "sell",
+        "count stock"
+      ],
+      "features": [
+        "Sell",
+        "Stock reconciliation",
+        "Stock view"
+      ],
+      "goesTo": [
+        "Point of sale",
+        "Stock"
+      ],
+      "facts": [
+        "Use an iPad at the counter"
+      ],
+      "from": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": "owner",
+      "name": "Owner",
+      "permissions": [
+        "everything"
+      ],
+      "features": [
+        "Reports",
+        "Items",
+        "Stock view"
+      ],
+      "goesTo": [
+        "Stock",
+        "Reports"
+      ],
+      "facts": []
+    },
+    {
+      "id": "accountant",
+      "name": "Accountant",
+      "permissions": [
+        "read reports"
+      ],
+      "features": [
+        "Accountant export"
+      ],
+      "goesTo": [
+        "Reports"
+      ],
+      "facts": [],
+      "from": [
+        5
+      ]
+    }
+  ],
+  "globals": [
+    {
+      "part": "brand",
+      "answer": "The bar's own brand",
+      "basis": "assumed"
+    },
+    {
+      "part": "seo",
+      "answer": "Private app: not indexed",
+      "basis": "assumed"
+    },
+    {
+      "part": "mobile",
+      "answer": "iPad first, phone works",
+      "from": [
+        8
+      ]
+    },
+    {
+      "part": "ui",
+      "answer": "Calm and plain: one action that matters most on each screen",
+      "basis": "assumed"
+    },
+    {
+      "part": "components",
+      "answer": "Catalogue components from @/desyium; anything else says why",
+      "basis": "assumed"
+    },
+    {
+      "part": "routing",
+      "answer": "One address per page; an address nobody planned goes home",
+      "basis": "assumed"
+    },
+    {
+      "part": "layout",
+      "answer": "The Dysium page templates, twelve columns down to one on a phone",
+      "basis": "assumed"
+    },
+    {
+      "part": "typography",
+      "answer": "One family, sizes from the fluid scale",
+      "basis": "assumed"
+    },
+    {
+      "part": "forms",
+      "answer": "The Dysium form standard, each field checked as it is filled in",
+      "basis": "assumed"
+    }
+  ],
+  "doctypes": [
+    {
+      "id": "item",
+      "name": "Item",
+      "main": true,
+      "purpose": "What is sold, with its price",
+      "from": [
+        2
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "price",
+          "type": "currency",
+          "required": true
+        },
+        {
+          "name": "barcode",
+          "type": "text"
+        }
+      ],
+      "stations": {
+        "create": {
+          "answers": [
+            {
+              "response": "dialogue"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "view": {
+          "answers": [
+            {
+              "response": "table"
+            }
+          ],
+          "from": [
+            2
+          ]
+        },
+        "manage": {
+          "answers": [
+            {
+              "response": "on-click"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "use": {
+          "answers": [
+            {
+              "response": "display"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "state": {
+          "answers": [
+            {
+              "response": "none"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "type": {
+          "answers": [
+            {
+              "response": "none"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "security": {
+          "answers": [
+            {
+              "response": "role",
+              "detail": "owner edits, staff read"
+            }
+          ],
+          "basis": "assumed"
+        }
+      }
+    },
+    {
+      "id": "transaction",
+      "name": "Transaction",
+      "main": true,
+      "purpose": "A sale or stock movement at a point in time",
+      "from": [
+        2,
+        3,
+        4
+      ],
+      "fields": [
+        {
+          "name": "item",
+          "type": "link Item",
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "sale|receipt|adjustment"
+        }
+      ],
+      "logic": [
+        "A sale lowers stock on hand",
+        "A receipt raises it"
+      ],
+      "relations": [
+        {
+          "to": "item",
+          "kind": "many-to-one"
+        }
+      ],
+      "stations": {
+        "create": {
+          "answers": [
+            {
+              "response": "form"
+            }
+          ],
+          "from": [
+            3
+          ]
+        },
+        "view": {
+          "answers": [
+            {
+              "response": "list",
+              "detail": "filter by day"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "manage": {
+          "answers": [
+            {
+              "response": "document-page"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "use": {
+          "answers": [
+            {
+              "response": "report"
+            }
+          ],
+          "from": [
+            5
+          ]
+        },
+        "state": {
+          "answers": [
+            {
+              "response": "none"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "type": {
+          "answers": [
+            {
+              "response": "none"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "security": {
+          "answers": [
+            {
+              "response": "everyone"
+            }
+          ],
+          "basis": "assumed"
+        }
+      }
+    },
+    {
+      "id": "stock-count",
+      "name": "Stock count",
+      "main": true,
+      "purpose": "How much stock there is, reconciled by counting",
+      "from": [
+        6,
+        7
+      ],
+      "fields": [
+        {
+          "name": "item",
+          "type": "link Item",
+          "required": true
+        },
+        {
+          "name": "counted",
+          "type": "number"
+        },
+        {
+          "name": "on hand",
+          "type": "number"
+        }
+      ],
+      "relations": [
+        {
+          "to": "item",
+          "kind": "many-to-one"
+        }
+      ],
+      "stations": {
+        "create": {
+          "answers": [
+            {
+              "response": "custom",
+              "detail": "scan items, each scan auto-adds"
+            }
+          ],
+          "from": [
+            7
+          ]
+        },
+        "view": {
+          "answers": [
+            {
+              "response": "table"
+            }
+          ],
+          "from": [
+            6
+          ]
+        },
+        "manage": {
+          "answers": [
+            {
+              "response": "next-to-list"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "use": {
+          "answers": [
+            {
+              "response": "report"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "state": {
+          "answers": [
+            {
+              "response": "follow-up"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "type": {
+          "answers": [
+            {
+              "response": "none"
+            }
+          ],
+          "basis": "assumed"
+        },
+        "security": {
+          "answers": [
+            {
+              "response": "everyone"
+            }
+          ],
+          "basis": "assumed"
+        }
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "sell",
+      "name": "Sell at the counter",
+      "value": "A sale in as few taps as possible",
+      "stations": [
+        "transaction.create",
+        "item.use"
+      ],
+      "flow": "Scan or pick items, take payment, the sale records itself",
+      "facts": [
+        "iPad at the counter",
+        "a customer is waiting"
+      ],
+      "ui": {
+        "layout": "Large item buttons, running total, one pay button",
+        "generators": [
+          "form"
+        ]
+      },
+      "entries": [
+        {
+          "from": "open-app",
+          "likelihood": "high"
+        }
+      ],
+      "exits": [
+        {
+          "to": "stock-view",
+          "likelihood": "low"
+        }
+      ],
+      "people": [
+        "staff"
+      ],
+      "from": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "reconcile",
+      "name": "Stock reconciliation",
+      "value": "Counting is scanning: every scan adds one",
+      "stations": [
+        "stock-count.create",
+        "stock-count.manage",
+        "stock-count.state"
+      ],
+      "flow": "Start a count, scan each item, review differences, confirm",
+      "facts": [
+        "iPad",
+        "done after closing"
+      ],
+      "ui": {
+        "layout": "Scan field on top, counted list below, differences highlighted",
+        "generators": [
+          "layout"
+        ]
+      },
+      "entries": [
+        {
+          "from": "stock-view",
+          "likelihood": "medium"
+        }
+      ],
+      "exits": [
+        {
+          "to": "stock-view",
+          "likelihood": "high"
+        }
+      ],
+      "people": [
+        "staff"
+      ],
+      "from": [
+        7
+      ],
+      "exploration": {
+        "why": {
+          "trigger": "The weekly count is due",
+          "today": "Counted on paper and typed in later, so losses surface a month late",
+          "success": "Every item counted every week, losses seen the same day",
+          "measure": "All items, under 15 minutes"
+        },
+        "realities": [
+          {
+            "id": "r1",
+            "person": "staff",
+            "frequency": "Weekly, start of shift",
+            "place": "Store room, poor light",
+            "device": "Phone in one hand",
+            "posture": "Standing, the other hand holds bottles",
+            "mind": "Rushed, customers waiting",
+            "skill": "Uses a phone daily, no systems training",
+            "incentive": "May want to hide a loss; bored by item forty",
+            "interruptions": [
+              "Customers",
+              "Deliveries"
+            ]
+          }
+        ],
+        "loop": [
+          {
+            "id": "l1",
+            "action": "Scan or pick the item",
+            "sees": "The item's name, never the expected quantity",
+            "taps": 1
+          },
+          {
+            "id": "l2",
+            "action": "Type how many",
+            "sees": "A keypad with tenths",
+            "taps": 2
+          },
+          {
+            "id": "l3",
+            "action": "Submit when every line is filled",
+            "sees": "Progress, then a receipt",
+            "taps": 1
+          }
+        ],
+        "variants": [
+          {
+            "id": "v1",
+            "kind": "interrupted",
+            "case": "A customer comes in halfway",
+            "handling": "Every line saves as it is entered; the count resumes where it stopped"
+          },
+          {
+            "id": "v2",
+            "kind": "mistake",
+            "case": "A wrong number",
+            "handling": "Edit the line before Submit"
+          },
+          {
+            "id": "v3",
+            "kind": "missing-data",
+            "case": "The label will not scan",
+            "handling": "Pick it from the checklist"
+          },
+          {
+            "id": "v4",
+            "kind": "offline",
+            "case": "Wi-Fi drops in the store room",
+            "handling": "Lines queue on the device and sync when back"
+          },
+          {
+            "id": "v5",
+            "kind": "first-time",
+            "case": "A new barman",
+            "handling": "The checklist follows the shelves, so the order teaches the room"
+          }
+        ],
+        "notApplicable": [
+          {
+            "kind": "concurrent",
+            "why": "One count runs at a time; a second device joins the same draft"
+          }
+        ],
+        "misuse": [
+          {
+            "id": "m1",
+            "how": "Copy last week's numbers",
+            "by": "staff hiding a loss",
+            "cost": "Losses vanish from the books",
+            "caughtBy": "The count-copied detection method"
+          }
+        ],
+        "consequences": [
+          {
+            "id": "c1",
+            "writes": "The counted quantity per item",
+            "readBy": [
+              "stock-view",
+              "reports"
+            ],
+            "ifWrong": "False alarms, and buying from a wrong usage rate"
+          }
+        ],
+        "decisions": [
+          {
+            "id": "d1",
+            "decision": "Never show the expected quantity",
+            "because": [
+              "r1",
+              "m1"
+            ],
+            "beat": [
+              {
+                "option": "showing expected beside the count",
+                "why": "a counter who sees it copies it"
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "decision": "The checklist follows the shelves, not the alphabet",
+            "because": [
+              "r1",
+              "v5"
+            ],
+            "beat": [
+              {
+                "option": "alphabetical",
+                "why": "the counter walks the room, not the alphabet"
+              }
+            ],
+            "new": true
+          }
+        ],
+        "measures": [
+          {
+            "id": "x1",
+            "measure": "Minutes per full count",
+            "target": "Under 15"
+          }
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "kind": "draft",
+            "by": "planner"
+          },
+          {
+            "round": 2,
+            "kind": "challenge",
+            "by": "someone other than the planner",
+            "as": [
+              "a rushed barman",
+              "a barman hiding a loss",
+              "the owner reading it"
+            ],
+            "findings": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "stock-view",
+      "name": "Stock view",
+      "value": "Know at a glance how much stock there is",
+      "stations": [
+        "stock-count.view",
+        "transaction.view",
+        "stock-count.use"
+      ],
+      "flow": "Open stock, see on hand per item, low stock first",
+      "facts": [
+        "owner checks it daily"
+      ],
+      "ui": {
+        "layout": "Table, low stock first, filter"
+      },
+      "entries": [
+        {
+          "from": "open-app",
+          "likelihood": "medium"
+        }
+      ],
+      "exits": [
+        {
+          "to": "reconcile",
+          "likelihood": "medium"
+        },
+        {
+          "to": "items",
+          "likelihood": "low"
+        }
+      ],
+      "people": [
+        "staff",
+        "owner"
+      ],
+      "from": [
+        6
+      ]
+    },
+    {
+      "id": "items",
+      "name": "Items and prices",
+      "value": "One place to keep what is sold and its price",
+      "stations": [
+        "item.create",
+        "item.view",
+        "item.manage",
+        "item.state",
+        "item.type",
+        "item.security"
+      ],
+      "flow": "Add or change an item and its price",
+      "facts": [
+        "owner does it"
+      ],
+      "ui": {
+        "layout": "Table with a dialogue for add and edit"
+      },
+      "entries": [
+        {
+          "from": "stock-view",
+          "likelihood": "low"
+        }
+      ],
+      "exits": [
+        {
+          "to": "stock-view",
+          "likelihood": "medium"
+        }
+      ],
+      "people": [
+        "owner"
+      ],
+      "from": [
+        2
+      ]
+    },
+    {
+      "id": "reports",
+      "name": "Accountant reports",
+      "value": "The accountant gets clean exports without asking",
+      "stations": [
+        "transaction.use",
+        "transaction.manage",
+        "transaction.state",
+        "transaction.type",
+        "transaction.security"
+      ],
+      "flow": "Pick a period, see the report, export",
+      "facts": [
+        "the accountant does not use the app daily"
+      ],
+      "ui": {
+        "layout": "Period picker, report, export button"
+      },
+      "entries": [
+        {
+          "from": "open-app",
+          "likelihood": "low"
+        }
+      ],
+      "exitsNone": true,
+      "people": [
+        "owner",
+        "accountant"
+      ],
+      "from": [
+        4,
+        5
+      ]
+    }
+  ]
+}

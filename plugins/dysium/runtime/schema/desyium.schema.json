@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "desyium.schema.json",
+  "title": "Desyium project configuration",
+  "type": "object",
+  "required": ["schemaVersion", "systemVersion", "framework", "paths", "components", "primitives", "blocks", "theme", "themeSelection", "surfaces", "architecture", "experiences"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "systemVersion": { "type": "string" },
+    "framework": { "const": "vue" },
+    "packageManager": { "enum": ["npm", "pnpm", "yarn", "bun"] },
+    "profile": { "enum": ["vue", "doppio"] },
+    "preset": { "enum": ["minimal", "website", "app"] },
+    "aliases": {
+      "type": "object",
+      "properties": { "source": { "type": "string" } },
+      "required": ["source"]
+    },
+    "paths": {
+      "type": "object",
+      "required": ["source", "system", "styles"],
+      "properties": {
+        "source": { "type": "string" },
+        "system": { "type": "string" },
+        "styles": { "type": "string" }
+      }
+    },
+    "components": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "primitives": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "blocks": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "theme": { "type": ["string", "null"] },
+    "themeSelection": {
+      "type": ["object", "null"],
+      "properties": {
+        "id": { "type": "string" },
+        "scope": { "enum": ["builtin", "user", "project"] },
+        "status": { "enum": ["approved", "reference"] },
+        "referenceAcknowledged": { "type": "boolean" }
+      },
+      "required": ["id", "scope", "status", "referenceAcknowledged"],
+      "additionalProperties": false
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
+          "source": { "type": "string" },
+          "target": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "required": ["id", "status"],
+      "properties": { "id": { "type": "string" }, "status": { "enum": ["ready", "integration-contract", "unsupported-gap"] } },
+      "additionalProperties": false
+    },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "status", "engine"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
+          "source": { "type": "string" }, "target": { "type": "string" },
+          "status": { "const": "ready" }, "engine": { "enum": ["gsap", "three", "anime"] },
+          "mountExport": { "type": "string", "pattern": "^mount[A-Z][A-Za-z0-9]+$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "stack": {
+      "description": "Stack targets from catalogue/targets.json. Omit to detect from the project's files. See STACK_TARGETS.md.",
+      "type": "object",
+      "properties": {
+        "ui": { "type": "string", "description": "ui target id: vue-vite, static-web or flutter" },
+        "data": { "type": "string", "description": "data target id: frappe-jwt, local or frappe-session" },
+        "server": { "type": "string", "description": "server target id: frappe-server" },
+        "appModule": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$", "description": "Frappe app package that holds hooks.py" },
+        "serverRoot": { "type": "string", "description": "Path to the Frappe app repository" }
+      },
+      "additionalProperties": false
+    },
+    "disclosure": {
+      "type": "object",
+      "description": "Prohibited tokens (client names, hostnames, internal codenames) that must not appear in built output; desyium doctor reads the output directory against them. Keep tokensFile outside the repository: a committed list of client names is itself the disclosure.",
+      "additionalProperties": false,
+      "properties": {
+        "output": { "type": "string", "description": "Built output directory, relative to the project. Default dist." },
+        "tokensFile": { "type": "string", "description": "One token per line; lines starting with # are comments. Absolute or project-relative." },
+        "tokens": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "applicationFeatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "runtime", "appId", "appName", "productionOrigin", "apiNamespace", "rootRoute", "scheme", "roles", "refreshEvent"],
+        "properties": {
+          "id": { "const": "native-mobile-runtime" },
+          "status": { "const": "ready" },
+          "runtime": { "const": "capacitor" },
+          "appId": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){2,}$" },
+          "appName": { "type": "string", "minLength": 1 },
+          "productionOrigin": { "type": "string", "pattern": "^https://" },
+          "apiNamespace": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*(?:\\.[a-z_][a-z0-9_]*)+$" },
+          "rootRoute": { "type": "string", "pattern": "^/" },
+          "scheme": { "type": "string", "minLength": 1 },
+          "roles": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+          "refreshEvent": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      },
+      "maxItems": 1
+    }
+  },
+  "additionalProperties": false
+}

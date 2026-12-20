@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dysium-projects": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/runtime/bin/desyium.mjs",
+        "project",
+        "mcp"
+      ]
+    }
+  }
+}
